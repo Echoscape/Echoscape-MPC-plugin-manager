@@ -47,6 +47,28 @@ Commit and push. The website and the desktop app read the catalog from GitHub, s
 
 **Selling a plugin:** set `"price": "$15", "buy": "<Ko-fi or Bandcamp link>"` in `tools/store.json`. The button becomes **Get it**, and the buyer installs the zip they receive with **＋ Install a zip**. Leave a paid plugin's zip out of `plugins/` so it isn't public.
 
+## On the MPC itself: the Plugin Store plugin
+
+The store also runs **as a plugin on standalone MPCs** (MPC OS 3.10.1 or later), so
+plugins can be installed straight over the MPC's Wi-Fi, with no computer.
+
+![Plugin Store on the MPC touch screen](mpc-plugin/screens/discover.png)
+
+- Download [`plugin-store-1.0.0-mpc.zip`](mpc-plugin/release/plugin-store-1.0.0-mpc.zip)
+  and copy its `ECHOSCAPE - VST - Plugin Store` folder into `VST2 Plugins` on the MPC drive.
+- Turn on third-party plugins (Preferences > Enhancements), restart, and load
+  **Plugin Store** as an insert effect on any track (audio passes through untouched).
+- **DISCOVER** lists every ECHOSCAPE plugin, **INSTALLED** what is on the drive,
+  **UPDATES** newer versions. Tap a card, then INSTALL / UPDATE / REMOVE (remove takes two
+  taps and keeps the plugin's `Content` folder). New plugins appear after an MPC restart.
+- **CONTACT** shows the QR code for emailing feedback and bug reports.
+- Q-Links 13 / 14 / 15 = select / page / view.
+
+It reads the same `catalog.json` as this site, over HTTPS with certificate checks, and checks
+each zip's SHA-256 before writing anything. Source and build script: [`mpc-plugin/`](mpc-plugin/)
+(`sh mpc-plugin/build.sh`, needs zig). It has been tested with a desktop test host, not yet on
+MPC hardware: please report anything odd through the CONTACT page.
+
 ## Desktop app
 
 `desktop/` is an Electron shell around the same page, with a small file bridge that can only write inside the drive the user picked.

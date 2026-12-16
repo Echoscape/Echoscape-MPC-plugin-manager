@@ -1,0 +1,16 @@
+ECHOSCAPE Plugin Store for Akai MPC standalone (MPC OS 3.10.1 or later)
+=======================================================================
+
+1. Copy the folder "ECHOSCAPE - VST - Plugin Store" into the "VST2 Plugins" folder
+   on your MPC's drive (internal, SD card or USB). Create "VST2 Plugins" if it is missing.
+2. On the MPC: Menu > Preferences > Enhancements > turn on third-party plugins. Restart the MPC.
+3. Make sure the MPC is on Wi-Fi (Menu > Preferences > Wi-Fi).
+4. Load "Plugin Store" (ECHOSCAPE) as an insert effect on any track. It passes audio
+   through untouched, so it is safe to load anywhere.
+5. Tap DISCOVER, pick a plugin, tap INSTALL. Restart the MPC to see new plugins in the
+   plugin list. UPDATES shows newer versions of what you have; REMOVE needs two taps and
+   keeps your files in the plugin's Content folder.
+
+Q-Links: 13 = select, 14 = page, 15 = view.
+CONTACT page: scan the QR code with your phone to email ThumperMusic86@gmail.com
+with feedback, ideas or bug reports.

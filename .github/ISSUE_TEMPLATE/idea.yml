@@ -9,6 +9,7 @@ body:
       label: For which plugin?
       options:
         - "Chop Lab"
+        - "Plugin Store"
         - "Drop Zone"
         - "Fatal Error"
         - "Ghost Echoes"

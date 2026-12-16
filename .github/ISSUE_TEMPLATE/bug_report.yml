@@ -12,6 +12,7 @@ body:
       label: Plugin
       options:
         - "Chop Lab"
+        - "Plugin Store"
         - "Drop Zone"
         - "Fatal Error"
         - "Ghost Echoes"

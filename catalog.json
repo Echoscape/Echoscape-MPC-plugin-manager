@@ -59,6 +59,49 @@
    "badge": "NEW"
   },
   {
+   "id": "plugin-store",
+   "repo": "Echoscape/Echoscape-MPC-plugin-manager",
+   "tags": [
+    "store",
+    "installer",
+    "updates",
+    "utility"
+   ],
+   "status": "available",
+   "folder": "ECHOSCAPE - VST - Plugin Store",
+   "download": {
+    "url": "plugins/plugin-store/plugin-store-1.0.0-mpc.zip",
+    "size": 3027887,
+    "sha256": "30f199e188758b2bede8510dc0e059d3628e45eef2d2985965f7d91540515c97",
+    "files": 32
+   },
+   "builds": [
+    "mpc-arm32",
+    "mpc-arm64"
+   ],
+   "userData": [],
+   "name": "Plugin Store",
+   "manufacturer": "ECHOSCAPE",
+   "version": "1.0.0",
+   "kind": "effect",
+   "category": "Utility",
+   "uid": "EcPS",
+   "summary": "Browse ECHOSCAPE plugins and install, update or remove them over Wi-Fi, right on the MPC. Its CONTACT page has a QR code for feedback and bug reports.",
+   "released": "2026-12-16",
+   "changelog": "1.0: browse, install, update and remove ECHOSCAPE plugins over Wi-Fi on the MPC itself. CONTACT page with a QR code for feedback.",
+   "tile": "plugins/plugin-store/tile.png",
+   "images": [
+    "plugins/plugin-store/shot1.jpg",
+    "plugins/plugin-store/shot2.jpg",
+    "plugins/plugin-store/shot3.jpg",
+    "plugins/plugin-store/shot4.jpg"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "badge": "NEW",
+   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-plugin"
+  },
+  {
    "id": "drop-zone",
    "repo": "Echoscape/DROP-ZONE-MPC-VST",
    "tags": [

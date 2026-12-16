@@ -1,41 +1,45 @@
 {
- "_comment": "Store settings. 'price' is 'free', 'pay-what-you-want' or a price like '$15'. For anything not free, 'buy' is where people pay (Ko-fi / Bandcamp); after paying they get the zip and use 'Install a zip' in the app. 'featured' puts a plugin in the hero spot.",
- "store": {
-  "name": "ECHOSCAPE",
-  "tagline": "Plugins for the Akai MPC",
-  "website": "https://www.thumpermusic.us/",
-  "bandcamp": "https://thumper1.bandcamp.com/",
-  "kofi": "https://ko-fi.com/jamiestarrmusic",
-  "github": "https://github.com/Echoscape",
-  "catalogUrl": "https://raw.githubusercontent.com/Echoscape/Echoscape-MPC-plugin-manager/main/",
-  "issues": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/issues",
-  "feedbackEmail": "ThumperMusic86@gmail.com"
- },
- "defaults": {
-  "price": "free",
-  "tip": "https://ko-fi.com/jamiestarrmusic"
- },
- "plugins": {
-  "chop-lab": {
-   "featured": true,
-   "badge": "NEW"
+  "_comment": "Store settings. 'price' is 'free', 'pay-what-you-want' or a price like '$15'. For anything not free, 'buy' is where people pay (Ko-fi / Bandcamp); after paying they get the zip and use 'Install a zip' in the app. 'featured' puts a plugin in the hero spot.",
+  "store": {
+    "name": "ECHOSCAPE",
+    "tagline": "Plugins for the Akai MPC",
+    "website": "https://www.thumpermusic.us/",
+    "bandcamp": "https://thumper1.bandcamp.com/",
+    "kofi": "https://ko-fi.com/jamiestarrmusic",
+    "github": "https://github.com/Echoscape",
+    "catalogUrl": "https://raw.githubusercontent.com/Echoscape/Echoscape-MPC-plugin-manager/main/",
+    "issues": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/issues",
+    "feedbackEmail": "ThumperMusic86@gmail.com"
   },
-  "series-9": {
-   "badge": "NEW",
-   "source": "https://github.com/Echoscape/SERIES-9-MPC-VST"
+  "defaults": {
+    "price": "free",
+    "tip": "https://ko-fi.com/jamiestarrmusic"
   },
-  "drop-zone": {
-   "badge": "UPDATED"
+  "plugins": {
+    "chop-lab": {
+      "featured": true,
+      "badge": "NEW"
+    },
+    "series-9": {
+      "badge": "NEW",
+      "source": "https://github.com/Echoscape/SERIES-9-MPC-VST"
+    },
+    "drop-zone": {
+      "badge": "UPDATED"
+    },
+    "seedbank": {
+      "source": "https://github.com/Echoscape/SEEDBANK-MPC-VST"
+    },
+    "pixel-pop": {
+      "source": "https://github.com/Echoscape/PIXEL-POP-MPC-VST"
+    },
+    "capsule": {
+      "source": "https://github.com/Echoscape/CAPSULE-MPC-VST"
+    },
+    "plugin-store": {
+      "badge": "NEW",
+      "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-plugin"
+    }
   },
-  "seedbank": {
-   "source": "https://github.com/Echoscape/SEEDBANK-MPC-VST"
-  },
-  "pixel-pop": {
-   "source": "https://github.com/Echoscape/PIXEL-POP-MPC-VST"
-  },
-  "capsule": {
-   "source": "https://github.com/Echoscape/CAPSULE-MPC-VST"
-  }
- },
- "_comment_feedback": "Feedback goes to GitHub Issues (forms in .github/ISSUE_TEMPLATE). Put an address in store.feedbackEmail to also offer 'Send by email' for people without a GitHub account."
+  "_comment_feedback": "Feedback goes to GitHub Issues (forms in .github/ISSUE_TEMPLATE). Put an address in store.feedbackEmail to also offer 'Send by email' for people without a GitHub account."
 }
