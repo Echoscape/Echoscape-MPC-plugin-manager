@@ -1,0 +1,78 @@
+name: "🐞 Bug report"
+description: Something in an ECHOSCAPE plugin or the Plugin Store isn't working
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for taking the time! The more detail, the faster it gets fixed. Screenshots or a short video of the MPC screen help a lot."
+  - type: dropdown
+    id: plugin
+    attributes:
+      label: Plugin
+      options:
+        - "Chop Lab"
+        - "Drop Zone"
+        - "Fatal Error"
+        - "Ghost Echoes"
+        - "Seedbank"
+        - "Pixel Pop"
+        - "Glaze"
+        - "Capsule"
+        - "Series 9"
+        - "Akiba"
+        - "Constellation"
+        - "Contour"
+        - "Loop Shifter"
+        - "Glitch Grid"
+        - "The Plugin Store app"
+        - "Something else"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      placeholder: "e.g. 2.0.0 (the Plugin Store shows it under On my drive)"
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options:
+        - "MPC Live III"
+        - "MPC Live II"
+        - "MPC Live"
+        - "MPC One+"
+        - "MPC One"
+        - "MPC X SE"
+        - "MPC X"
+        - "MPC Key 37"
+        - "MPC Key 61"
+        - "MPC Sample"
+        - "Force"
+        - "MPC desktop software (Windows)"
+        - "MPC desktop software (Mac)"
+        - "Other / not on an MPC"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: MPC OS / software version
+      placeholder: "e.g. 3.10.2"
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen again
+      placeholder: "1. Load the plugin on a track\n2. Press pad 1\n3. ..."
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else (system info, screenshots, project files)

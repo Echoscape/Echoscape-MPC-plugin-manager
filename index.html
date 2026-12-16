@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECHOSCAPE Plugin Store — MPC plugin manager</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/chakra-petch@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/chakra-petch@5/500.css">
+<style>
+:root{
+  --bg:#06060b; --panel:rgba(13,15,28,.78); --panel2:rgba(20,23,42,.9); --line:rgba(120,140,255,.18);
+  --ink:#eef0ff; --dim:#9aa1c7; --mute:#646a8f;
+  --cy:#3ff2ff; --bl:#4f6bff; --vi:#8a5cff; --mg:#ff3fb4; --dot:#f0a6c8; --ok:#5cffb0; --warn:#ffcf4a; --bad:#ff5468;
+  --r:14px; --disp:"Chakra Petch",system-ui,sans-serif;
+}
+*{box-sizing:border-box} html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--cy);text-decoration:none} a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+img{display:block;max-width:100%}
+.bgfx{position:fixed;inset:0;z-index:-2;background:radial-gradient(1200px 600px at 80% -10%,rgba(79,107,255,.22),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgba(255,63,180,.12),transparent 60%),var(--bg)}
+.dots{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;background-image:radial-gradient(rgba(240,166,200,.35) 1px,transparent 1.4px);background-size:14px 14px;mask-image:linear-gradient(180deg,#000,transparent 70%)}
+.wrap{max-width:1260px;margin:0 auto;padding:0 22px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(6,6,11,.72);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 18px rgba(63,242,255,.35)}
+.word{font-family:var(--disp);font-weight:700;font-size:22px;letter-spacing:.14em;position:relative;line-height:1}
+.word::before,.word::after{content:attr(data-t);position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none}
+.word::before{color:var(--mg);transform:translate(-2px,0);opacity:.75}
+.word::after{color:var(--cy);transform:translate(2px,0);opacity:.75;animation:glitch 5s infinite steps(1)}
+@keyframes glitch{0%,92%,100%{clip-path:inset(0 0 0 0);transform:translate(2px,0)}93%{clip-path:inset(20% 0 55% 0);transform:translate(6px,0)}95%{clip-path:inset(65% 0 10% 0);transform:translate(-5px,0)}97%{clip-path:inset(40% 0 35% 0);transform:translate(3px,0)}}
+.brand small{display:block;font-family:var(--disp);font-size:11px;letter-spacing:.32em;color:var(--dim);margin-top:5px}
+#marquee{flex:1;height:30px;min-width:60px;opacity:.9}
+.drivebtn{display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-family:var(--disp);font-size:14px;white-space:nowrap}
+.drivebtn:hover{border-color:var(--cy)}
+.led{width:9px;height:9px;border-radius:50%;background:var(--mute);box-shadow:0 0 0 2px rgba(255,255,255,.05)}
+.led.on{background:var(--ok);box-shadow:0 0 10px var(--ok)} .led.warn{background:var(--warn);box-shadow:0 0 10px var(--warn)}
+.iconbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);display:grid;place-items:center}
+.iconbtn:hover{border-color:var(--cy)}
+
+/* hero */
+.hero{position:relative;margin:22px 0 8px;border-radius:22px;overflow:hidden;min-height:380px;border:1px solid var(--line);isolation:isolate}
+.hero .slides{position:absolute;inset:0;z-index:-2}
+.hero .slides div{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease;transform:scale(1.04)}
+.hero .slides div.on{opacity:1;animation:kb 12s ease-out forwards}
+@keyframes kb{to{transform:scale(1.12)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,6,11,.95) 0%,rgba(6,6,11,.75) 42%,rgba(6,6,11,.15) 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
+.hero .in{padding:40px 44px;max-width:620px}
+.kicker{font-family:var(--disp);letter-spacing:.3em;font-size:12px;color:var(--cy)}
+.hero h1{font-family:var(--disp);font-size:56px;line-height:1;margin:12px 0 10px;letter-spacing:.02em;text-shadow:3px 0 rgba(255,63,180,.55),-3px 0 rgba(63,242,255,.55)}
+.hero p{color:#cfd3f3;font-size:17px;margin:0 0 22px}
+.hero .tile{position:absolute;right:40px;bottom:36px;width:300px;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);transform:perspective(900px) rotateY(-12deg) rotateX(4deg)}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:12px;font-family:var(--disp);font-weight:700;letter-spacing:.06em;font-size:15px;transition:.15s;white-space:nowrap}
+.btn.pri{background:linear-gradient(90deg,var(--bl),var(--vi) 55%,var(--mg));color:#fff;box-shadow:0 6px 26px rgba(138,92,255,.4)}
+.btn.pri:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.btn.sec{border:1px solid var(--line);background:var(--panel2)} .btn.sec:hover{border-color:var(--cy)}
+.btn.ok{border:1px solid rgba(92,255,176,.45);color:var(--ok);background:rgba(92,255,176,.07)}
+.btn.upd{background:linear-gradient(90deg,#ff9c3f,var(--mg));color:#fff}
+.btn.ghost{color:var(--dim);border:1px dashed var(--line)}
+.btn.danger{color:var(--bad);border:1px solid rgba(255,84,104,.4)}
+.btn[disabled]{opacity:.5;cursor:default;transform:none;filter:none}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:10px}
+
+/* filter bar */
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:26px 0 16px}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--panel);border:1px solid var(--line);flex-wrap:wrap}
+.tabs button{padding:8px 14px;border-radius:10px;font-family:var(--disp);font-size:14px;color:var(--dim)}
+.tabs button.on{background:rgba(79,107,255,.22);color:#fff;box-shadow:inset 0 0 0 1px rgba(63,242,255,.35)}
+.tabs .n{font-size:11px;margin-left:6px;padding:1px 6px;border-radius:8px;background:rgba(255,255,255,.08)}
+.search{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);height:44px}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--ink);font:inherit}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-bottom:40px}
+.card{position:relative;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:.2s;cursor:pointer}
+.card:hover{transform:translateY(-3px);border-color:rgba(63,242,255,.5);box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 0 1px rgba(63,242,255,.15),0 0 30px rgba(79,107,255,.18)}
+.card .art{position:relative;aspect-ratio:270/110;background:#000;overflow:hidden}
+.card .art img{width:100%;height:100%;object-fit:cover;transition:.3s}
+.card:hover .art img{filter:saturate(1.25) contrast(1.05)}
+.card:hover .art::after{content:"";position:absolute;inset:0;background:inherit;mix-blend-mode:screen}
+.card .badge{position:absolute;top:8px;left:8px;font-family:var(--disp);font-size:11px;letter-spacing:.14em;padding:3px 8px;border-radius:6px;background:var(--mg);color:#fff;box-shadow:0 0 12px rgba(255,63,180,.6)}
+.card .badge.UPDATED{background:var(--bl);box-shadow:0 0 12px rgba(79,107,255,.6)}
+.card .state{position:absolute;top:8px;right:8px;font-family:var(--disp);font-size:11px;letter-spacing:.1em;padding:3px 8px;border-radius:6px;background:rgba(0,0,0,.7);color:var(--ok);border:1px solid rgba(92,255,176,.4)}
+.card .state.u{color:var(--warn);border-color:rgba(255,207,74,.5)}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-family:var(--disp);font-size:20px;letter-spacing:.03em;display:flex;align-items:center;gap:8px}
+.card h3 .v{font-size:12px;color:var(--mute);font-weight:500}
+.card .sum{color:var(--dim);font-size:13.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:58px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.chip.k-instrument{color:var(--cy);border-color:rgba(63,242,255,.35)} .chip.k-effect{color:#c9a6ff;border-color:rgba(138,92,255,.4)}
+.card .foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px}
+.price{font-family:var(--disp);font-weight:700;letter-spacing:.08em;font-size:14px}
+.price.free{color:var(--ok)}
+.card.soon .art img{filter:grayscale(.6) brightness(.6)}
+.card.soon .art::before{content:"COMING SOON";position:absolute;z-index:2;inset:auto 0 0 0;padding:4px;text-align:center;font-family:var(--disp);letter-spacing:.3em;font-size:12px;background:repeating-linear-gradient(45deg,rgba(255,207,74,.85) 0 10px,rgba(20,20,20,.85) 10px 20px);color:#000;text-shadow:0 0 4px #fff}
+.section-h{font-family:var(--disp);letter-spacing:.24em;font-size:13px;color:var(--dim);margin:8px 0 12px;display:flex;align-items:center;gap:12px}
+.section-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+/* sheets / modals */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(2,2,6,.7);backdrop-filter:blur(6px);display:none}
+.scrim.on{display:block}
+.modal{position:fixed;z-index:41;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1060px,94vw);max-height:92vh;overflow:auto;border-radius:20px;background:linear-gradient(180deg,rgba(18,20,38,.98),rgba(9,10,20,.98));border:1px solid var(--line);box-shadow:0 30px 100px rgba(0,0,0,.7);display:none}
+.modal.on{display:block;animation:pop .22s ease}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-47%)}}
+.modal .x{position:absolute;top:14px;right:14px;z-index:3}
+.pp{display:grid;grid-template-columns:1.25fr 1fr;gap:0}
+.gal{background:#000;position:relative}
+.gal .main{aspect-ratio:16/10;display:grid;place-items:center;background:#000}
+.gal .main img{max-height:100%;object-fit:contain}
+.thumbs{display:flex;gap:6px;padding:8px;overflow:auto;background:#05050a}
+.thumbs img{width:86px;height:54px;object-fit:cover;border-radius:6px;opacity:.55;cursor:pointer;border:1px solid transparent}
+.thumbs img.on{opacity:1;border-color:var(--cy)}
+.pinfo{padding:28px 28px 24px;display:flex;flex-direction:column;gap:14px}
+.pinfo h2{font-family:var(--disp);font-size:38px;margin:0;line-height:1;text-shadow:2px 0 rgba(255,63,180,.5),-2px 0 rgba(63,242,255,.5)}
+.pinfo .sum{color:#cfd3f3}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:13.5px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.specs dt{color:var(--mute)} .specs dd{margin:0}
+.builds{display:flex;gap:6px;flex-wrap:wrap}
+.bd{font-size:11.5px;padding:2px 8px;border-radius:6px;background:rgba(63,242,255,.08);border:1px solid rgba(63,242,255,.25);color:var(--cy)}
+.bd.no{background:none;border-color:var(--line);color:var(--mute);text-decoration:line-through}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+
+.sheet{position:fixed;z-index:41;top:0;right:0;bottom:0;width:min(460px,100vw);background:linear-gradient(180deg,rgba(16,18,34,.98),rgba(8,9,18,.98));border-left:1px solid var(--line);box-shadow:-30px 0 80px rgba(0,0,0,.6);transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column}
+.sheet.on{transform:none}
+.sheet header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.sheet header h3{margin:0;font-family:var(--disp);letter-spacing:.12em}
+.sheet .sc{padding:18px 20px;overflow:auto;display:flex;flex-direction:column;gap:14px;flex:1}
+.box{padding:14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.box h4{margin:0 0 6px;font-family:var(--disp);letter-spacing:.06em}
+.muted{color:var(--dim);font-size:13.5px}
+.list{display:flex;flex-direction:column;gap:6px}
+.row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.03)}
+.row img{width:54px;height:22px;object-fit:cover;border-radius:4px}
+.row .grow{flex:1;min-width:0} .row .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .row .s{font-size:12px;color:var(--mute)}
+.pathline{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--cy);word-break:break-all}
+
+/* queue dock */
+.dock{position:fixed;z-index:30;left:50%;bottom:18px;transform:translateX(-50%);width:min(620px,94vw);border-radius:16px;background:rgba(12,14,28,.95);border:1px solid rgba(63,242,255,.35);box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 30px rgba(79,107,255,.25);padding:14px 16px;display:none}
+.dock.on{display:block;animation:up .25s ease}
+@keyframes up{from{opacity:0;transform:translate(-50%,20px)}}
+.dock .line{display:flex;align-items:center;gap:10px;font-size:13.5px;margin:6px 0}
+.dock .line .nm{width:120px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{flex:1;height:8px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--vi),var(--mg));transition:width .15s}
+.dock .st{width:120px;text-align:right;color:var(--dim);font-size:12px}
+.toast{position:fixed;z-index:60;left:50%;top:84px;transform:translateX(-50%);padding:10px 16px;border-radius:12px;background:rgba(14,16,30,.96);border:1px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.6);display:none;max-width:90vw}
+.toast.on{display:block;animation:pop2 .2s ease} @keyframes pop2{from{opacity:0;transform:translate(-50%,-8px)}}
+.toast.err{border-color:rgba(255,84,104,.6)} .toast.okk{border-color:rgba(92,255,176,.5)}
+
+.guide ol{margin:0;padding-left:20px} .guide li{margin:6px 0}
+.guide code{background:rgba(255,255,255,.07);padding:1px 6px;border-radius:5px;font-size:13px}
+.guide .gi{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.drop{border:1.5px dashed rgba(63,242,255,.4);border-radius:14px;padding:22px;text-align:center;color:var(--dim);transition:.15s}
+.drop.hot{background:rgba(63,242,255,.07);border-color:var(--cy);color:#fff}
+
+.fbtypes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fbtypes button{padding:12px 8px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-family:var(--disp);font-size:15px}
+.fbtypes button.on{border-color:var(--cy);background:rgba(63,242,255,.08);box-shadow:0 0 18px rgba(63,242,255,.15)}
+.fbtypes small{display:block;font-family:system-ui;font-size:11.5px;color:var(--mute);margin-top:2px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--dim)}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;font-size:14px;padding:9px 11px;outline:0}
+.form textarea{min-height:92px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--cy)}
+.fbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,63,180,.45);background:rgba(255,63,180,.08);font-family:var(--disp);font-size:14px;white-space:nowrap}
+.fbtn:hover{border-color:var(--mg);box-shadow:0 0 16px rgba(255,63,180,.3)}
+@media (max-width:820px){.form{grid-template-columns:1fr}.fbtn span{display:none}}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 0 90px;color:var(--mute);font-size:13.5px}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.loader{display:grid;place-items:center;padding:80px 0;gap:14px;color:var(--dim)}
+.loader img{width:90px;border-radius:12px;animation:flick 1.2s infinite steps(2)}
+@keyframes flick{50%{filter:hue-rotate(90deg) saturate(2);transform:translateX(2px)}}
+@media (max-width:820px){.pp{grid-template-columns:1fr}.hero .tile{display:none}.hero h1{font-size:40px}.hero .in{padding:28px}#marquee{display:none}.guide .gi{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bgfx"></div><div class="dots"></div>
+
+<div class="top"><div class="wrap">
+  <div class="brand">
+    <img src="assets/logo-256.png" alt="">
+    <div><div class="word" data-t="ECHOSCAPE">ECHOSCAPE</div><small>MPC PLUGIN STORE</small></div>
+  </div>
+  <canvas id="marquee"></canvas>
+  <button class="fbtn" id="fbBtn" title="Report a bug or send feedback">🐞<span> Feedback</span></button>
+  <button class="iconbtn" id="guideBtn" title="How to install on your MPC">?</button>
+  <button class="drivebtn" id="driveBtn"><span class="led" id="driveLed"></span><span id="driveLabel">Connect MPC drive</span></button>
+</div></div>
+
+<main class="wrap">
+  <section class="hero" id="hero">
+    <div class="slides" id="slides"></div>
+    <div class="in" id="heroIn"></div>
+    <img class="tile" id="heroTile" alt="">
+  </section>
+
+  <div class="bar">
+    <div class="tabs" id="tabs"></div>
+    <label class="search">⌕<input id="q" placeholder="Search plugins, effects, tags…"></label>
+    <button class="btn sec sm" id="zipBtn" title="Install a plugin zip you bought or downloaded">＋ Install a zip</button>
+  </div>
+  <div id="content"><div class="loader"><img src="assets/rabbit-glitch.jpg" alt=""><div>Loading the catalog…</div></div></div>
+</main>
+
+<footer><div class="wrap">
+  <div>© ECHOSCAPE · <span id="upd"></span></div>
+  <nav id="links"></nav>
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<div class="modal" id="product"></div>
+<div class="modal" id="guide"></div>
+<div class="modal" id="feedback" style="width:min(760px,94vw)"></div>
+<aside class="sheet" id="driveSheet"></aside>
+<div class="dock" id="dock"></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="zipInput" accept=".zip" hidden>
+
+<script>
+'use strict';
+/* =========================================================================================
+   ECHOSCAPE Plugin Store
+   - catalog.json lists the plugins (built by tools/build_catalog.py)
+   - install = download the zip, check SHA-256, unzip in the browser, write
+     "<drive>/VST2 Plugins/ECHOSCAPE - VST - <Name>/" (MPC OS 3.10.1+ plugin folder)
+   - drive access: File System Access API (Chrome / Edge) or the desktop app's native bridge
+   ========================================================================================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtMB = b => b >= 1e6 ? (b / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1e3)) + ' KB';
+const REMOTE = 'https://raw.githubusercontent.com/Echoscape/Echoscape-MPC-plugin-manager/main/';
+const NATIVE = window.echoscapeNative || null;            // desktop app bridge (Electron)
+const S = { cat: null, base: '', tab: 'all', q: '', drive: null, installed: new Map(), others: 0, busy: false };
+
+/* ---------- toast ---------- */
+let toastT;
+function toast(msg, kind = '') { const t = $('#toast'); t.className = 'toast on ' + kind; t.innerHTML = msg; clearTimeout(toastT); toastT = setTimeout(() => t.className = 'toast', kind === 'err' ? 6000 : 3200); }
+
+/* ---------- dot-matrix marquee (the pink LED dots) ---------- */
+const FONT = {A:'0e11111f1111',B:'1e11111e11111e',C:'0e11101010110e',D:'1c12111111121c',E:'1f10101e10101f',F:'1f10101e101010',G:'0e1110171111 0f',H:'1111111f111111',I:'0e04040404040e',J:'07020202021 20c',K:'11121418141211',L:'1010101010101f',M:'111b1515111111',N:'11111915131111',O:'0e11111111110e',P:'1e11111e101010',Q:'0e111111150e01',R:'1e11111e141211',S:'0f10100e01011e',T:'1f040404040404',U:'1111111111110e',V:'11111111110a04',W:'11111115151b11',X:'11110a040a1111',Y:'11110a04040404',Z:'1f01020408101f','0':'0e11131519110e','1':'040c040404040e','2':'0e11010204081f','3':'1f02040201110e','4':'02060a121f0202','5':'1f101e0101110e','6':'0608101e11110e','7':'1f010204080808','8':'0e11110e11110e','9':'0e11110f01020c',' ':'00000000000000','-':'0000001f000000','.':'0000000000000c','/':'01010204081010','+':'0004041f040400','>':'08040201020408','·':'00000004000000',':':'000c0c000c0c00'};
+function glyph(ch) { const h = (FONT[ch] || FONT[' ']).replace(/ /g, ''); const rows = []; for (let i = 0; i < 7; i++) rows.push(parseInt(h.substr(i * 2, 2), 16) || 0); return rows; }
+function startMarquee(text) {
+  const cv = $('#marquee'), ctx = cv.getContext('2d'); let off = 0;
+  const cols = []; for (const ch of text.toUpperCase()) { const g = glyph(ch); for (let x = 4; x >= 0; x--) cols.push(g.map(r => (r >> x) & 1)); cols.push([0,0,0,0,0,0,0]); }
+  function draw() {
+    const w = cv.clientWidth, h = cv.clientHeight; if (cv.width !== w * 2) { cv.width = w * 2; cv.height = h * 2; }
+    ctx.setTransform(2, 0, 0, 2, 0, 0); ctx.clearRect(0, 0, w, h);
+    const p = h / 7.4, n = Math.ceil(w / p) + 1;
+    for (let c = 0; c < n; c++) { const col = cols[(c + Math.floor(off)) % cols.length];
+      for (let r = 0; r < 7; r++) { ctx.beginPath(); ctx.arc(c * p + p / 2 - (off % 1) * p, r * p + p / 2 + 1, p * 0.3, 0, 6.283);
+        ctx.fillStyle = col[r] ? '#f0a6c8' : 'rgba(240,166,200,.08)'; ctx.fill(); } }
+    // fade edges
+    const g1 = ctx.createLinearGradient(0, 0, w, 0); g1.addColorStop(0, 'rgba(6,6,11,1)'); g1.addColorStop(.08, 'rgba(6,6,11,0)'); g1.addColorStop(.92, 'rgba(6,6,11,0)'); g1.addColorStop(1, 'rgba(6,6,11,1)');
+    ctx.fillStyle = g1; ctx.fillRect(0, 0, w, h);
+    off += 0.09; requestAnimationFrame(draw);
+  }
+  if (cv.clientWidth) draw();
+}
+
+/* ---------- catalog ---------- */
+async function loadCatalog() {
+  const tries = [];
+  // Fresh catalog from GitHub first (so new plugins show up without updating the app), then the local copy.
+  if (!location.href.startsWith(REMOTE)) tries.push(REMOTE);
+  tries.push(new URL('.', location.href).href);
+  if (NATIVE && NATIVE.bundledBase) tries.push(NATIVE.bundledBase);
+  for (const base of tries) {
+    try {
+      const r = await fetch(base + 'catalog.json', { cache: 'no-store' });
+      if (!r.ok) continue;
+      const cat = await r.json(); if (!cat.plugins) continue;
+      S.cat = cat; S.base = base; return;
+    } catch (e) { /* try the next one */ }
+  }
+  throw new Error('Could not load the plugin catalog. Check your internet connection.');
+}
+const url = rel => /^https?:|^data:/.test(rel) ? rel : S.base + rel;
+const plugins = () => S.cat.plugins;
+const byId = id => plugins().find(p => p.id === id);
+const priceLabel = p => !p.price || p.price === 'free' ? 'FREE' : p.price === 'pay-what-you-want' ? 'NAME YOUR PRICE' : p.price;
+function cmpVer(a, b) { const x = String(a || '0').split('.').map(Number), y = String(b || '0').split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); } return 0; }
+function stateOf(p) {
+  const inst = S.installed.get(p.folder);
+  if (p.status !== 'available') return { s: 'soon' };
+  if (!inst) return { s: 'none' };
+  return cmpVer(p.version, inst.version) > 0 ? { s: 'update', inst } : { s: 'installed', inst };
+}
+
+/* ---------- drive access: one interface, two backends ---------- */
+// path = array of names under the "VST2 Plugins" folder
+class FsaDrive {
+  constructor(root, vst, label) { this.root = root; this.vst = vst; this.label = label; this.kind = 'fsa'; }
+  async dir(path, create = false) { let d = this.vst; for (const n of path) d = await d.getDirectoryHandle(n, { create }); return d; }
+  async list(path = []) { const d = await this.dir(path); const out = []; for await (const [n, h] of d.entries()) out.push({ name: n, dir: h.kind === 'directory' }); return out; }
+  async readText(path) { const d = await this.dir(path.slice(0, -1)); const f = await (await d.getFileHandle(path.at(-1))).getFile(); return f.text(); }
+  async write(path, bytes) { const d = await this.dir(path.slice(0, -1), true); const fh = await d.getFileHandle(path.at(-1), { create: true }); const w = await fh.createWritable(); await w.write(bytes); await w.close(); }
+  async mkdirRoot(name) { await this.root.getDirectoryHandle(name, { create: true }); }
+  async remove(path) { const d = await this.dir(path.slice(0, -1)); await d.removeEntry(path.at(-1), { recursive: true }); }
+}
+class NativeDrive {
+  constructor(rootPath, vstPath, label) { this.rootPath = rootPath; this.vstPath = vstPath; this.label = label; this.kind = 'native'; }
+  p(path) { return NATIVE.join(this.vstPath, ...path); }
+  list(path = []) { return NATIVE.list(this.p(path)); }
+  readText(path) { return NATIVE.readText(this.p(path)); }
+  write(path, bytes) { return NATIVE.write(this.p(path), bytes); }
+  mkdirRoot(name) { return NATIVE.mkdir(NATIVE.join(this.rootPath, name)); }
+  remove(path) { return NATIVE.remove(this.p(path)); }
+}
+
+const idb = { // remember the chosen drive between visits (FS handles can be stored)
+  db() { return new Promise((res, rej) => { const r = indexedDB.open('echoscape-store', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); },
+  async get(k) { const db = await this.db(); return new Promise(res => { const t = db.transaction('kv').objectStore('kv').get(k); t.onsuccess = () => res(t.result); t.onerror = () => res(null); }); },
+  async set(k, v) { const db = await this.db(); return new Promise(res => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = res; t.onerror = res; }); },
+  async del(k) { const db = await this.db(); return new Promise(res => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').delete(k); t.oncomplete = res; t.onerror = res; }); },
+};
+const canInstall = () => !!(NATIVE || window.showDirectoryPicker);
+
+async function useFsaHandle(h, fromPicker) {
+  // Accept the drive root, the "VST2 Plugins" folder itself, or "Documents/MPC 3".
+  let vst = h, root = h, label = h.name;
+  if (h.name.toLowerCase() !== 'vst2 plugins') {
+    let found = null;
+    for await (const [n, c] of h.entries()) if (c.kind === 'directory' && n.toLowerCase() === 'vst2 plugins') found = c;
+    if (!found) {
+      if (!fromPicker) return false;
+      if (!confirm(`"${h.name}" has no "VST2 Plugins" folder yet.\n\nCreate "VST2 Plugins" in "${h.name}"? (Pick the root of your MPC's USB drive or SD card, or Documents/MPC 3 for the MPC desktop software.)`)) return false;
+      found = await h.getDirectoryHandle('VST2 Plugins', { create: true });
+    }
+    vst = found; label = h.name + ' / VST2 Plugins';
+  } else {
+    root = null; label = 'VST2 Plugins';
+  }
+  S.drive = new FsaDrive(root || h, vst, label);
+  S.drive.rootIsVst = !root;
+  await idb.set('drive', h);
+  await scanDrive();
+  return true;
+}
+
+async function pickDrive() {
+  if (NATIVE) {
+    const r = await NATIVE.pickFolder(); if (!r) return;
+    return useNativePath(r);
+  }
+  if (!window.showDirectoryPicker) { openGuide('browser'); return; }
+  try {
+    const h = await window.showDirectoryPicker({ id: 'mpc-drive', mode: 'readwrite' });
+    await useFsaHandle(h, true);
+  } catch (e) { if (e.name !== 'AbortError') toast('Could not open that folder: ' + esc(e.message), 'err'); }
+}
+async function useNativePath(path) {
+  const info = await NATIVE.resolveDrive(path);          // {root, vst, label, created}
+  if (!info) return;
+  S.drive = new NativeDrive(info.root, info.vst, info.label);
+  localStorage.setItem('echoscape-drive', path);
+  await scanDrive();
+}
+async function restoreDrive() {
+  try {
+    if (NATIVE) { const p = localStorage.getItem('echoscape-drive'); if (p && await NATIVE.exists(p)) await useNativePath(p); return; }
+    const h = await idb.get('drive'); if (!h || !h.queryPermission) return;
+    if (await h.queryPermission({ mode: 'readwrite' }) === 'granted') await useFsaHandle(h, false);
+    else S.pendingHandle = h;                              // needs a click to re-grant
+  } catch (e) { /* drive unplugged */ }
+}
+async function reconnect() {
+  const h = S.pendingHandle; if (!h) return pickDrive();
+  try { if (await h.requestPermission({ mode: 'readwrite' }) === 'granted') { S.pendingHandle = null; if (!await useFsaHandle(h, false)) pickDrive(); } }
+  catch (e) { S.pendingHandle = null; idb.del('drive'); pickDrive(); }
+}
+function disconnect() { S.drive = null; S.installed.clear(); S.others = 0; idb.del('drive'); localStorage.removeItem('echoscape-drive'); render(); renderDriveSheet(); }
+
+async function scanDrive() {
+  S.installed.clear(); S.others = 0; S.otherList = [];
+  try {
+    for (const e of await S.drive.list([])) {
+      if (!e.dir || e.name.startsWith('.')) continue;
+      let pj = null;
+      try { pj = JSON.parse(await S.drive.readText([e.name, 'plugin.json'])); } catch (err) { /* not a plugin folder */ }
+      if (!pj) continue;
+      if ((pj.manufacturer || '').toUpperCase() === 'ECHOSCAPE' || e.name.startsWith('ECHOSCAPE - VST - ')) S.installed.set(e.name, { version: pj.version, name: pj.name, folder: e.name });
+      else { S.others++; S.otherList.push(pj.name || e.name); }
+    }
+  } catch (e) { toast('Could not read the drive: ' + esc(e.message), 'err'); }
+  render(); renderDriveSheet();
+}
+
+/* ---------- zip reader (store + deflate via DecompressionStream) ---------- */
+async function inflateRaw(bytes) {
+  const ds = new DecompressionStream('deflate-raw');
+  const out = await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer();
+  return new Uint8Array(out);
+}
+function readZip(buf) {
+  const u8 = new Uint8Array(buf), dv = new DataView(buf); let eocd = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error('Not a zip file');
+  const n = dv.getUint16(eocd + 10, true); let p = dv.getUint32(eocd + 16, true); const files = [];
+  const td = new TextDecoder();
+  for (let i = 0; i < n; i++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) throw new Error('Damaged zip');
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), size = dv.getUint32(p + 24, true);
+    const nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lho = dv.getUint32(p + 42, true);
+    const name = td.decode(u8.subarray(p + 46, p + 46 + nl));
+    const dataStart = lho + 30 + dv.getUint16(lho + 26, true) + dv.getUint16(lho + 28, true);
+    files.push({ name, method, csize, size, dataStart }); p += 46 + nl + xl + cl;
+  }
+  return { files, async data(f) { const raw = u8.subarray(f.dataStart, f.dataStart + f.csize); if (f.method === 0) return raw; if (f.method === 8) return inflateRaw(raw); throw new Error('Unsupported zip compression in ' + f.name); } };
+}
+function pluginFolderOf(zip) {
+  // the folder that holds "<Vendor> - VST - <Name>/plugin.json" (may sit inside wrapper folders)
+  const pj = zip.files.find(f => / - VST - [^/]+\/plugin\.json$/.test(f.name));
+  if (!pj) return null;
+  const prefix = pj.name.slice(0, -'plugin.json'.length), folder = prefix.replace(/\/$/, '').split('/').pop();
+  return { prefix, folder, pj };
+}
+function safeParts(rel) {
+  const parts = rel.split('/').filter(Boolean);
+  if (parts.some(x => x === '..' || x === '.' || /[<>:"|?*\\]/.test(x))) throw new Error('Unsafe path in zip: ' + rel);
+  return parts;
+}
+
+/* ---------- install / update / remove ---------- */
+const jobs = [];
+function dockRender() {
+  const d = $('#dock');
+  if (!jobs.length) { d.className = 'dock'; return; }
+  d.className = 'dock on';
+  d.innerHTML = jobs.map(j => `<div class="line"><span class="nm">${esc(j.name)}</span><div class="prog"><i style="width:${(j.pct * 100).toFixed(1)}%"></i></div><span class="st">${esc(j.st)}</span></div>`).join('');
+}
+async function download(p, job) {
+  const r = await fetch(url(p.download.url)); if (!r.ok) throw new Error('Download failed (' + r.status + ')');
+  const total = +r.headers.get('content-length') || p.download.size; const rd = r.body.getReader(); const parts = []; let got = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; job.pct = 0.6 * got / total; job.st = fmtMB(got) + ' / ' + fmtMB(total); dockRender(); }
+  const buf = await new Blob(parts).arrayBuffer();
+  job.st = 'Checking…'; dockRender();
+  if (p.download.sha256 && crypto.subtle) {
+    const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))].map(b => b.toString(16).padStart(2, '0')).join('');
+    if (h !== p.download.sha256) throw new Error('The download is damaged (checksum mismatch). Try again.');
+  }
+  return buf;
+}
+async function writeZipToDrive(buf, job, expectFolder) {
+  const zip = readZip(buf), pf = pluginFolderOf(zip);
+  if (!pf) throw new Error('This zip has no MPC plugin folder ("<Maker> - VST - <Name>/plugin.json").');
+  if (expectFolder && pf.folder !== expectFolder) throw new Error('Unexpected folder in zip: ' + pf.folder);
+  const files = zip.files.filter(f => f.name.startsWith(pf.prefix) && !f.name.endsWith('/'));
+  let i = 0;
+  for (const f of files) {
+    const rel = safeParts(f.name.slice(pf.prefix.length));
+    await S.drive.write([pf.folder, ...rel], await zip.data(f));
+    i++; job.pct = 0.6 + 0.4 * i / files.length; job.st = `Writing ${i}/${files.length}`; if (i % 4 === 0 || i === files.length) dockRender();
+  }
+  return pf;
+}
+async function ensureDrive() {
+  if (S.drive) return true;
+  if (S.pendingHandle) { await reconnect(); return !!S.drive; }
+  if (!canInstall()) { openGuide('browser'); return false; }
+  toast('Pick your MPC drive (the USB stick / SD card root) first.');
+  await pickDrive(); return !!S.drive;
+}
+async function install(ids) {
+  if (S.busy) return toast('Hang on, an install is still running.');
+  if (!await ensureDrive()) return;
+  const list = ids.map(byId).filter(p => p && p.status === 'available' && (!p.price || p.price === 'free'));
+  if (!list.length) return;
+  S.busy = true; jobs.length = 0; list.forEach(p => jobs.push({ id: p.id, name: p.name, pct: 0, st: 'Waiting' })); dockRender();
+  let ok = 0;
+  for (const p of list) {
+    const job = jobs.find(j => j.id === p.id);
+    try { const buf = await download(p, job); await writeZipToDrive(buf, job, p.folder); job.pct = 1; job.st = 'Installed ✓'; ok++; }
+    catch (e) { job.st = 'Failed'; toast(esc(p.name) + ': ' + esc(e.message), 'err'); }
+    dockRender();
+  }
+  S.busy = false; await scanDrive();
+  if (ok) toast(`${ok} plugin${ok > 1 ? 's' : ''} installed. On the MPC: eject the drive, plug it in and open the plugin browser.`, 'okk');
+  setTimeout(() => { if (!S.busy) { jobs.length = 0; dockRender(); } }, 5000);
+}
+async function installZipFile(file) {
+  if (!await ensureDrive()) return;
+  S.busy = true; jobs.length = 0; const job = { id: 'zip', name: file.name, pct: 0.3, st: 'Reading…' }; jobs.push(job); dockRender();
+  try { const pf = await writeZipToDrive(await file.arrayBuffer(), job); job.pct = 1; job.st = 'Installed ✓'; toast(esc(pf.folder) + ' installed.', 'okk'); }
+  catch (e) { job.st = 'Failed'; toast(esc(e.message), 'err'); }
+  dockRender(); S.busy = false; await scanDrive(); setTimeout(() => { jobs.length = 0; dockRender(); }, 5000);
+}
+async function removePlugin(p) {
+  const inst = S.installed.get(p.folder); if (!inst || !S.drive) return;
+  const keep = p.userData || [];
+  if (!confirm(`Remove ${p.name} from ${S.drive.label}?` + (keep.length ? `\n\nYour own files in ${keep.join(', ')} are kept.` : ''))) return;
+  try {
+    const entries = await S.drive.list([p.folder]); let kept = false;
+    for (const e of entries) { if (keep.includes(e.name)) { kept = true; continue; } await S.drive.remove([p.folder, e.name]); }
+    if (!kept) await S.drive.remove([p.folder]);
+    toast(esc(p.name) + ' removed.', 'okk');
+  } catch (e) { toast('Could not remove: ' + esc(e.message), 'err'); }
+  await scanDrive(); if ($('#product').classList.contains('on')) openProduct(p.id);
+}
+
+/* ---------- rendering ---------- */
+function actionBtn(p, big) {
+  const st = stateOf(p), cls = big ? 'btn' : 'btn sm';
+  if (st.s === 'soon') return `<button class="${cls} ghost" disabled>Coming soon</button>`;
+  if (p.price && p.price !== 'free') return `<a class="${cls} pri" href="${esc(p.buy || p.tip || S.cat.store.kofi)}" target="_blank" rel="noopener" data-stop>Get it · ${esc(priceLabel(p))}</a>`;
+  if (st.s === 'installed') return `<button class="${cls} ok" data-act="reinstall" data-id="${p.id}">✓ Installed</button>`;
+  if (st.s === 'update') return `<button class="${cls} upd" data-act="install" data-id="${p.id}">Update to ${esc(p.version)}</button>`;
+  if (!canInstall()) return `<a class="${cls} pri" href="${esc(url(p.download.url))}" download data-stop>Download zip</a>`;
+  return `<button class="${cls} pri" data-act="install" data-id="${p.id}">Install</button>`;
+}
+function card(p) {
+  const st = stateOf(p);
+  const stLabel = st.s === 'installed' ? `<span class="state">ON DRIVE</span>` : st.s === 'update' ? `<span class="state u">UPDATE</span>` : '';
+  return `<article class="card ${st.s === 'soon' ? 'soon' : ''}" data-open="${p.id}">
+    <div class="art">${p.tile ? `<img src="${esc(url(p.tile))}" alt="" loading="lazy">` : ''}${p.badge && st.s !== 'soon' ? `<span class="badge ${esc(p.badge)}">${esc(p.badge)}</span>` : ''}${stLabel}</div>
+    <div class="body">
+      <h3>${esc(p.name)} <span class="v">v${esc(p.version)}</span></h3>
+      <div class="chips"><span class="chip k-${esc(p.kind)}">${esc(p.kind)}</span>${(p.tags || []).slice(0, 2).map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
+      <div class="sum">${esc(p.summary)}</div>
+      <div class="foot"><span class="price ${(!p.price || p.price === 'free') ? 'free' : ''}">${st.s === 'soon' ? '' : esc(priceLabel(p))}</span>${actionBtn(p)}</div>
+    </div></article>`;
+}
+const TABS = [['all', 'All'], ['instrument', 'Instruments'], ['effect', 'Effects'], ['installed', 'On my drive'], ['updates', 'Updates'], ['soon', 'Coming soon']];
+function filtered(tab) {
+  const q = S.q.trim().toLowerCase();
+  return plugins().filter(p => {
+    const st = stateOf(p).s;
+    if (tab === 'instrument' || tab === 'effect') { if (p.kind !== tab || st === 'soon') return false; }
+    else if (tab === 'installed') { if (!(st === 'installed' || st === 'update')) return false; }
+    else if (tab === 'updates') { if (st !== 'update') return false; }
+    else if (tab === 'soon') { if (st !== 'soon') return false; }
+    if (q && !(p.name + ' ' + p.summary + ' ' + (p.tags || []).join(' ') + ' ' + p.kind).toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+function render() {
+  if (!S.cat) return;
+  $('#tabs').innerHTML = TABS.map(([k, l]) => { const n = filtered(k).length; return (k === 'updates' && !n) ? '' : `<button data-tab="${k}" class="${S.tab === k ? 'on' : ''}">${l}<span class="n">${n}</span></button>`; }).join('');
+  const list = filtered(S.tab);
+  let html = '';
+  if (S.tab === 'all' && !S.q) {
+    const avail = list.filter(p => p.status === 'available'), soon = list.filter(p => p.status !== 'available');
+    const ups = avail.filter(p => stateOf(p).s === 'update');
+    if (ups.length) html += `<div class="section-h">UPDATES FOR YOUR DRIVE <button class="btn upd sm" data-act="updall">Update all (${ups.length})</button></div>`;
+    html += `<div class="section-h">AVAILABLE NOW · ${avail.length}</div><div class="grid">${avail.map(card).join('')}</div>`;
+    if (soon.length) html += `<div class="section-h">IN THE LAB · COMING SOON</div><div class="grid">${soon.map(card).join('')}</div>`;
+  } else {
+    html = list.length ? `<div class="grid">${list.map(card).join('')}</div>` : `<div class="loader"><img src="assets/rabbit-glitch.jpg" alt=""><div>Nothing here${S.tab === 'installed' && !S.drive ? ' — connect your MPC drive first' : ''}.</div></div>`;
+  }
+  $('#content').innerHTML = html;
+  // drive button
+  const led = $('#driveLed'), lab = $('#driveLabel');
+  if (S.drive) { led.className = 'led on'; lab.textContent = S.drive.label + ' · ' + S.installed.size + ' installed'; }
+  else if (S.pendingHandle) { led.className = 'led warn'; lab.textContent = 'Reconnect ' + S.pendingHandle.name; }
+  else { led.className = 'led'; lab.textContent = canInstall() ? 'Connect MPC drive' : 'How to install'; }
+}
+function renderHero() {
+  const f = plugins().find(p => p.featured) || plugins()[0];
+  const imgs = ['assets/hero-thumper.jpg', 'assets/bg-studio.jpg', 'assets/bg-pads.jpg', 'assets/bg-mpc.jpg', 'assets/bg-speakers.jpg', 'assets/bg-neon.jpg'];
+  $('#slides').innerHTML = imgs.map((s, i) => `<div class="${i ? '' : 'on'}" style="background-image:url('${s}')"></div>`).join('');
+  let k = 0; setInterval(() => { const d = $('#slides').children; d[k].className = ''; k = (k + 1) % d.length; d[k].className = 'on'; }, 7000);
+  const n = plugins().filter(p => p.status === 'available').length;
+  $('#heroIn').innerHTML = `<div class="kicker">◢ FEATURED · ${esc((f.badge || 'NEW').toUpperCase())}</div>
+    <h1>${esc(f.name)}</h1><p>${esc(f.summary)}</p>
+    <div class="actions"><span id="heroAct">${actionBtn(f, true)}</span><button class="btn sec" data-open="${f.id}">Details</button></div>
+    <p class="muted" style="margin:18px 0 0;font-size:13.5px">${n} ECHOSCAPE plugins for MPC standalone (MPC OS 3.10.1+) and the MPC desktop software. Free to install, tips welcome.</p>`;
+  const t = $('#heroTile'); if (f.tile) t.src = url(f.tile); else t.remove();
+}
+
+const BUILD_NAMES = { 'mpc-arm32': 'MPC Gen 1 (32-bit)', 'mpc-arm64': 'MPC Gen 2 (64-bit)', 'mac-arm64': 'MPC desktop · Mac (Apple)', 'mac-intel64': 'MPC desktop · Mac (Intel)', 'windows-x64': 'MPC desktop · Windows' };
+function openProduct(id) {
+  const p = byId(id); if (!p) return;
+  const st = stateOf(p), imgs = p.images && p.images.length ? p.images : (p.tile ? [p.tile] : []);
+  const builds = Object.entries(BUILD_NAMES).filter(([k]) => (p.builds || []).includes(k)).map(([k, v]) => `<span class="bd">${v}</span>`).join('') + ((p.builds || []).some(b => !b.startsWith('mpc')) ? '' : `<span class="muted" style="font-size:12px;align-self:center">MPC standalone only</span>`);
+  $('#product').innerHTML = `<button class="iconbtn x" data-close>✕</button>
+   <div class="pp">
+    <div class="gal"><div class="main"><img id="gmain" src="${esc(url(imgs[0] || ''))}" alt=""></div>
+      ${imgs.length > 1 ? `<div class="thumbs">${imgs.map((s, i) => `<img src="${esc(url(s))}" class="${i ? '' : 'on'}" data-g="${i}" alt="">`).join('')}</div>` : ''}</div>
+    <div class="pinfo">
+      <div class="chips"><span class="chip k-${esc(p.kind)}">${esc(p.kind)}</span>${p.category ? `<span class="chip">${esc(p.category)}</span>` : ''}${p.badge && st.s !== 'soon' ? `<span class="chip" style="color:var(--mg);border-color:rgba(255,63,180,.5)">${esc(p.badge)}</span>` : ''}</div>
+      <h2>${esc(p.name)}</h2>
+      <div class="sum">${esc(p.summary)}</div>
+      ${p.status === 'available' ? `<dl class="specs"><dt>Version</dt><dd>${esc(p.version)}${st.inst ? ` <span class="muted">(on drive: ${esc(st.inst.version)})</span>` : ''}</dd>
+        <dt>Size</dt><dd>${fmtMB(p.download.size)}</dd><dt>Price</dt><dd>${esc(priceLabel(p))}</dd>
+        ${p.released ? `<dt>Released</dt><dd>${esc(p.released)}</dd>` : ''}<dt>Folder</dt><dd class="pathline">VST2 Plugins/${esc(p.folder)}</dd></dl>
+        <div><div class="muted" style="margin-bottom:6px">Runs on</div><div class="builds">${builds}</div></div>` : `<div class="box muted">In the lab: this one is built for the MPC but not packaged for the store yet. Check back soon.</div>`}
+      ${p.changelog ? `<div class="box"><h4>What's new</h4><div class="muted">${esc(p.changelog)}</div></div>` : ''}
+      ${p.tags && p.tags.length ? `<div class="chips">${p.tags.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}
+      <div class="actions">${actionBtn(p, true)}
+        ${st.s === 'installed' || st.s === 'update' ? `<button class="btn danger" data-act="remove" data-id="${p.id}">Remove</button>` : ''}
+        ${p.status === 'available' && canInstall() && (!p.price || p.price === 'free') ? `<a class="btn sec" href="${esc(url(p.download.url))}" download>⤓ Zip</a>` : ''}
+        ${p.tip ? `<a class="btn sec" href="${esc(p.tip)}" target="_blank" rel="noopener">♥ Tip on Ko-fi</a>` : ''}
+        ${p.source ? `<a class="btn sec" href="${esc(p.source)}" target="_blank" rel="noopener">GitHub</a>` : ''}</div>
+      <div class="actions"><button class="btn ghost sm" data-fb="bug" data-id="${p.id}">🐞 Report a bug</button><button class="btn ghost sm" data-fb="feedback" data-id="${p.id}">💬 Feedback</button><button class="btn ghost sm" data-fb="idea" data-id="${p.id}">✨ Suggest an idea</button></div>
+    </div></div>`;
+  openLayer('#product');
+}
+function openLayer(sel) { $('#scrim').classList.add('on'); $(sel).classList.add('on'); }
+function closeLayers() { $('#scrim').classList.remove('on'); for (const s of ['#product', '#guide', '#driveSheet', '#feedback']) $(s).classList.remove('on'); }
+
+function renderDriveSheet() {
+  const d = S.drive, el = $('#driveSheet');
+  const inst = [...S.installed.values()];
+  const rows = inst.map(i => { const p = plugins().find(x => x.folder === i.folder); const st = p ? stateOf(p) : null;
+    return `<div class="row">${p && p.tile ? `<img src="${esc(url(p.tile))}" alt="">` : ''}<div class="grow"><div class="t">${esc(i.name || i.folder)}</div><div class="s">v${esc(i.version)}${st && st.s === 'update' ? ` → <b style="color:var(--warn)">${esc(p.version)} available</b>` : ''}</div></div>
+      ${st && st.s === 'update' ? `<button class="btn upd sm" data-act="install" data-id="${p.id}">Update</button>` : ''}${p ? `<button class="iconbtn" title="Remove" data-act="remove" data-id="${p.id}">🗑</button>` : ''}</div>`; }).join('');
+  const hasChop = S.installed.has('ECHOSCAPE - VST - Chop Lab');
+  el.innerHTML = `<header><h3>MPC DRIVE</h3><button class="iconbtn" data-close>✕</button></header><div class="sc">
+    ${d ? `<div class="box"><h4><span class="led on" style="display:inline-block;margin-right:8px"></span>${esc(d.label)}</h4>
+        <div class="muted">Plugins are written to <span class="pathline">VST2 Plugins/</span> on this drive.</div>
+        <div class="actions" style="margin-top:10px"><button class="btn sec sm" data-act="rescan">↻ Rescan</button><button class="btn sec sm" data-act="pick">Change drive</button><button class="btn ghost sm" data-act="disconnect">Disconnect</button></div></div>
+      <div class="box"><h4>ECHOSCAPE plugins on this drive · ${inst.length}</h4><div class="list">${rows || '<div class="muted">None yet. Hit Install on any plugin.</div>'}</div>
+        ${inst.length ? `<div class="actions" style="margin-top:10px">${plugins().some(p => stateOf(p).s === 'update') ? `<button class="btn upd sm" data-act="updall">Update all</button>` : ''}</div>` : ''}
+        ${S.others ? `<div class="muted" style="margin-top:10px">${S.others} plugin${S.others > 1 ? 's' : ''} from other makers on the drive — left alone.</div>` : ''}</div>
+      ${hasChop && !d.rootIsVst ? `<div class="box"><h4>Chop Lab samples</h4><div class="muted">Chop Lab reads WAVs from a <b>Chop Lab Samples</b> folder at the drive root.</div><div class="actions" style="margin-top:8px"><button class="btn sec sm" data-act="chopfolder">Create the folder</button></div></div>` : ''}`
+    : `<div class="box"><h4>Connect your drive</h4><div class="muted">Plug your MPC's USB stick or SD card into this computer (or pick <span class="pathline">Documents/MPC 3</span> for the MPC desktop software) and choose its top folder. The store puts plugins in its <span class="pathline">VST2 Plugins</span> folder.</div>
+        <div class="actions" style="margin-top:12px">${canInstall() ? `<button class="btn pri" data-act="${S.pendingHandle ? 'reconnect' : 'pick'}">${S.pendingHandle ? 'Reconnect ' + esc(S.pendingHandle.name) : 'Choose drive'}</button>` : `<button class="btn pri" data-act="guide-browser">Why can't I connect?</button>`}</div></div>
+      ${NATIVE && NATIVE.drives ? `<div class="box"><h4>Drives found</h4><div class="list" id="nativeDrives"><div class="muted">Looking…</div></div></div>` : ''}`}
+    <div class="box"><h4>Install a zip</h4><div class="drop" id="drop">Drop a plugin .zip here (one you bought, or a beta build)<br><button class="btn sec sm" style="margin-top:10px" data-act="zip">Choose zip…</button></div></div>
+    <div class="box"><h4>Something not working?</h4><div class="muted">Tell ECHOSCAPE: the report includes the versions on this drive.</div><div class="actions" style="margin-top:8px"><button class="btn sec sm" data-fb="bug">🐞 Report a bug</button><button class="btn sec sm" data-fb="feedback">💬 Send feedback</button></div></div>
+    <div class="box"><h4>First time on the MPC?</h4><div class="muted">Turn on plugins in Preferences → Enhancements (Beta). <a href="#" data-act="guide">Full steps</a></div></div>
+  </div>`;
+  if (!d && NATIVE && NATIVE.drives) NATIVE.drives().then(list => { const box = $('#nativeDrives'); if (!box) return;
+    box.innerHTML = list.length ? list.map(x => `<div class="row"><div class="grow"><div class="t">${esc(x.label)}</div><div class="s pathline">${esc(x.path)}</div></div><button class="btn sec sm" data-native="${esc(x.path)}">Use</button></div>`).join('') : '<div class="muted">No removable drives found. Use Choose drive.</div>'; });
+  wireDrop();
+}
+function wireDrop() {
+  const dz = $('#drop'); if (!dz) return;
+  dz.ondragover = e => { e.preventDefault(); dz.classList.add('hot'); };
+  dz.ondragleave = () => dz.classList.remove('hot');
+  dz.ondrop = e => { e.preventDefault(); dz.classList.remove('hot'); const f = e.dataTransfer.files[0]; if (f) installZipFile(f); };
+}
+
+function openGuide(which) {
+  const browserNote = !canInstall() ? `<div class="box" style="border-color:rgba(255,207,74,.5)"><h4>This browser can't write to drives</h4><div class="muted">One-click install needs <b>Chrome</b> or <b>Edge</b> on a computer (or the ECHOSCAPE desktop app). Here you can still press <b>Download zip</b> and copy the folder inside it to <span class="pathline">VST2 Plugins</span> on your drive yourself.</div></div>` : '';
+  $('#guide').innerHTML = `<button class="iconbtn x" data-close>✕</button><div class="pinfo guide">
+    <div class="kicker">◢ SETUP GUIDE</div><h2>Get ECHOSCAPE plugins on your MPC</h2>${which === 'browser' ? browserNote : ''}
+    <div class="gi">
+      <div class="box"><h4>MPC standalone (Live, Live II/III, One, X, Key, Force)</h4><ol>
+        <li>Update the MPC to <b>MPC OS 3.10.1</b> or later.</li>
+        <li>On the MPC: <b>Preferences → Enhancements (Beta)</b>, turn on <b>Enable Enhancements</b> and <b>External Plugin Support</b>.</li>
+        <li>Put the MPC's USB stick or SD card in this computer, press <b>Connect MPC drive</b> and pick the drive's top folder.</li>
+        <li>Press <b>Install</b> on the plugins you want. They go in <code>VST2 Plugins</code>.</li>
+        <li>Eject the drive, plug it into the MPC, add a track and pick the plugin from <b>External Plugins</b>.</li></ol>
+        <div class="muted">Instruments don't load on the MPC Sample (it takes effects only).</div></div>
+      <div class="box"><h4>MPC desktop software (3.10.2+)</h4><ol>
+        <li>Connect the folder <code>Documents/MPC 3</code> (the store makes <code>VST2 Plugins</code> in it).</li>
+        <li>Install plugins that show <b>MPC desktop</b> under “Runs on”.</li>
+        <li>In MPC: <b>Tools → Rescan 'External' Plugins</b>, or restart MPC.</li>
+        <li>Mac: if a plugin is blocked, run<br><code>xattr -dr com.apple.quarantine ~/Documents/"MPC 3"/"VST2 Plugins"</code></li></ol></div>
+    </div>
+    <div class="box"><h4>Updating & removing</h4><div class="muted">Connect the same drive: plugins with a newer version show <b>Update</b>. Removing a plugin keeps your own files (samples in its <code>Content</code> folder). Plugins from other makers are never touched.</div></div>
+    ${which !== 'browser' ? browserNote : ''}
+  </div>`;
+  openLayer('#guide');
+}
+
+/* ---------- feedback & bug reports ----------
+   Opens a GitHub issue form pre-filled with what the user typed plus the plugin version on their drive.
+   Fallbacks: copy the report (to paste in a DM) or email it when the store has an address set. */
+const DEVICES = ['MPC Live III', 'MPC Live II', 'MPC Live', 'MPC One+', 'MPC One', 'MPC X SE', 'MPC X', 'MPC Key 37', 'MPC Key 61', 'MPC Sample', 'Force', 'MPC desktop software (Windows)', 'MPC desktop software (Mac)', 'Other / not on an MPC'];
+const FB = { bug: ['🐞 Bug', 'Something broke', 'bug_report.yml', '[Bug] '], feedback: ['💬 Feedback', 'What you think', 'feedback.yml', '[Feedback] '], idea: ['✨ Idea', 'A feature or plugin', 'idea.yml', '[Idea] '] };
+function openFeedback(type = 'bug', id) {
+  const saved = JSON.parse(localStorage.getItem('echoscape-fb') || '{}');
+  const names = plugins().map(p => p.name).concat(['The Plugin Store app', 'Something else'].concat(type === 'idea' ? ['A brand-new plugin'] : []));
+  const pre = id ? byId(id).name : (saved.plugin || names[0]);
+  $('#feedback').innerHTML = `<button class="iconbtn x" data-close>✕</button><div class="pinfo">
+    <div class="kicker">◢ TALK TO ECHOSCAPE</div><h2 style="font-size:32px">Feedback & bug reports</h2>
+    <div class="fbtypes">${Object.entries(FB).map(([k, v]) => `<button data-fbtype="${k}" class="${k === type ? 'on' : ''}">${v[0]}<small>${v[1]}</small></button>`).join('')}</div>
+    <div class="form">
+      <label>Plugin<select id="fbPlugin">${names.map(n => `<option ${n === pre ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+      ${type !== 'idea' ? `<label>Device<select id="fbDevice"><option value="">Choose…</option>${DEVICES.map(d => `<option ${d === saved.device ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select></label>` : '<span></span>'}
+      ${type === 'bug' ? `<label>Plugin version<input id="fbVersion" placeholder="from your drive"></label><label>MPC OS / software version<input id="fbOs" placeholder="e.g. 3.10.2" value="${esc(saved.os || '')}"></label>` : ''}
+      <label class="full">${type === 'bug' ? 'What happened? (and what did you expect?)' : type === 'idea' ? 'Your idea' : 'Your feedback'}<textarea id="fbWhat" placeholder="${type === 'bug' ? 'When I turn the Drive knob past halfway the sound cuts out…' : ''}"></textarea></label>
+      ${type === 'bug' ? `<label class="full">Steps to make it happen again (optional)<textarea id="fbSteps" style="min-height:70px" placeholder="1. Load it on a drum track&#10;2. …"></textarea></label>` : ''}
+    </div>
+    <div class="actions">
+      <button class="btn pri" data-fbsend="github">Send on GitHub ↗</button>
+      ${S.cat.store.feedbackEmail ? `<button class="btn sec" data-fbsend="email">✉ Send by email</button>` : ''}
+      <button class="btn sec" data-fbsend="copy">⧉ Copy report</button>
+      ${S.cat.store.kofi ? `<a class="btn ghost" href="${esc(S.cat.store.kofi)}" target="_blank" rel="noopener">Message on Ko-fi</a>` : ''}
+    </div>
+    <div class="muted" style="font-size:12.5px">GitHub opens the report already filled in, so it lands straight in ECHOSCAPE's list (free GitHub account needed). No account? Copy the report and send it on Ko-fi${S.cat.store.feedbackEmail ? ' or by email' : ''}.</div>
+  </div>`;
+  const fillVersion = () => { const v = $('#fbVersion'); if (!v) return; const p = plugins().find(x => x.name === $('#fbPlugin').value); const inst = p && S.installed.get(p.folder); v.value = inst ? inst.version : (p && p.status === 'available' ? '' : ''); v.placeholder = inst ? '' : (S.drive ? 'not on this drive' : 'connect your drive to fill this in'); };
+  $('#fbPlugin').onchange = fillVersion; fillVersion();
+  S.fbType = type; openLayer('#feedback'); setTimeout(() => $('#fbWhat').focus(), 50);
+}
+function fbCollect() {
+  const v = sel => { const el = $(sel); return el ? el.value.trim() : ''; };
+  const d = { plugin: v('#fbPlugin'), device: v('#fbDevice'), version: v('#fbVersion'), os: v('#fbOs'), what: v('#fbWhat'), steps: v('#fbSteps') };
+  const p = plugins().find(x => x.name === d.plugin);
+  d.extra = [`Plugin Store: catalog ${S.cat.updated || '?'}${p ? `, latest ${p.name} ${p.version}` : ''}`,
+    S.drive ? `Drive: ${S.installed.size} ECHOSCAPE plugin(s): ${[...S.installed.values()].map(i => (i.name || i.folder) + ' ' + i.version).join(', ')}` : 'Drive: not connected',
+    `Browser: ${navigator.userAgent}`].join('\n');
+  localStorage.setItem('echoscape-fb', JSON.stringify({ plugin: d.plugin, device: d.device, os: d.os }));
+  return d;
+}
+function fbText(d) {
+  const t = FB[S.fbType];
+  return `${t[3]}${d.plugin}\n\nPlugin: ${d.plugin}${d.version ? ' ' + d.version : ''}\n${d.device ? 'Device: ' + d.device + '\n' : ''}${d.os ? 'MPC OS: ' + d.os + '\n' : ''}\n${d.what}\n${d.steps ? '\nSteps:\n' + d.steps + '\n' : ''}\n---\n${d.extra}`;
+}
+async function fbSend(how) {
+  const d = fbCollect();
+  if (!d.what) { $('#fbWhat').focus(); return toast('Write a few words first 🙂'); }
+  const t = FB[S.fbType], title = t[3] + d.plugin + ': ' + d.what.split('\n')[0].slice(0, 70);
+  if (how === 'github') {
+    const q = new URLSearchParams({ template: t[2], title, plugin: d.plugin, what: d.what });
+    if (S.fbType === 'bug') { q.set('version', d.version); q.set('os', d.os); q.set('steps', d.steps); q.set('extra', d.extra); }
+    if (d.device) q.set('device', d.device);
+    window.open((S.cat.store.issues || 'https://github.com/Echoscape/Echoscape-MPC-plugin-manager/issues') + '/new?' + q.toString(), '_blank', 'noopener');
+    toast('GitHub opened in a new tab: check it and press “Create”.', 'okk');
+  } else if (how === 'email') {
+    location.href = `mailto:${S.cat.store.feedbackEmail}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(fbText(d))}`;
+  } else {
+    try { await navigator.clipboard.writeText(fbText(d)); toast('Report copied. Paste it in a message to ECHOSCAPE.', 'okk'); }
+    catch (e) { prompt('Copy this report:', fbText(d)); }
+  }
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-fbtype],[data-fbsend]'); if (!a) return;
+  if (a.dataset.fbtype) { const keep = { what: ($('#fbWhat') || {}).value, plugin: ($('#fbPlugin') || {}).value }; openFeedback(a.dataset.fbtype); if (keep.what) $('#fbWhat').value = keep.what; const ps = $('#fbPlugin'); if ([...ps.options].some(o => o.value === keep.plugin)) { ps.value = keep.plugin; ps.onchange(); } }
+  else fbSend(a.dataset.fbsend);
+});
+
+/* ---------- events ---------- */
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-fb],[data-act],[data-open],[data-tab],[data-close],[data-g],[data-native],[data-stop]');
+  if (!t) { if (e.target.id === 'scrim') closeLayers(); return; }
+  if (t.hasAttribute('data-stop')) { e.stopPropagation(); return; }
+  if (t.dataset.close !== undefined && t.hasAttribute('data-close')) return closeLayers();
+  if (t.dataset.fb) { e.preventDefault(); e.stopPropagation(); closeLayers(); return openFeedback(t.dataset.fb, t.dataset.id); }
+  if (t.dataset.tab) { S.tab = t.dataset.tab; return render(); }
+  if (t.dataset.g) { $('#gmain').src = t.src; document.querySelectorAll('.thumbs img').forEach(x => x.classList.toggle('on', x === t)); return; }
+  if (t.dataset.native) { await useNativePath(t.dataset.native); return; }
+  const a = t.dataset.act;
+  if (a) e.stopPropagation();
+  switch (a) {
+    case 'install': return install([t.dataset.id]);
+    case 'reinstall': return openProduct(t.dataset.id);
+    case 'remove': return removePlugin(byId(t.dataset.id));
+    case 'updall': return install(plugins().filter(p => stateOf(p).s === 'update').map(p => p.id));
+    case 'pick': return pickDrive();
+    case 'reconnect': return reconnect();
+    case 'rescan': return scanDrive();
+    case 'disconnect': return disconnect();
+    case 'zip': return $('#zipInput').click();
+    case 'guide': e.preventDefault(); closeLayers(); return openGuide();
+    case 'guide-browser': closeLayers(); return openGuide('browser');
+    case 'chopfolder': try { await S.drive.mkdirRoot('Chop Lab Samples'); toast('Made "Chop Lab Samples" on the drive. Drop your WAVs in it.', 'okk'); } catch (err) { toast(esc(err.message), 'err'); } return;
+  }
+  if (t.dataset.open) openProduct(t.dataset.open);
+});
+$('#driveBtn').onclick = () => { renderDriveSheet(); openLayer('#driveSheet'); };
+$('#guideBtn').onclick = () => openGuide();
+$('#fbBtn').onclick = () => openFeedback('bug');
+$('#zipBtn').onclick = () => $('#zipInput').click();
+$('#zipInput').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) installZipFile(f); };
+$('#q').oninput = e => { S.q = e.target.value; render(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLayers(); });
+window.addEventListener('dragover', e => e.preventDefault());
+window.addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer && e.dataTransfer.files[0]; if (f && /\.zip$/i.test(f.name)) installZipFile(f); });
+
+(async function boot() {
+  startMarquee('ECHOSCAPE · MPC PLUGIN STORE · CHOP LAB 2.0 IS OUT · INSTALL STRAIGHT TO YOUR DRIVE · ');
+  try { await loadCatalog(); } catch (e) { $('#content').innerHTML = `<div class="loader"><img src="assets/rabbit-glitch.jpg" alt=""><div>${esc(e.message)}</div></div>`; return; }
+  const s = S.cat.store || {};
+  $('#links').innerHTML = `<a href="#" data-fb="bug">Report a bug</a><a href="#" data-fb="feedback">Feedback</a>` + [['Website', s.website], ['Bandcamp', s.bandcamp], ['Ko-fi', s.kofi], ['GitHub', s.github]].filter(x => x[1]).map(([l, h]) => `<a href="${esc(h)}" target="_blank" rel="noopener">${l}</a>`).join('');
+  $('#upd').textContent = 'Catalog updated ' + (S.cat.updated || '');
+  renderHero(); render();
+  await restoreDrive(); render();
+})();
+</script>
+</body>
+</html>

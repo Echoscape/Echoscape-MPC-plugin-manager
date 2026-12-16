@@ -1,0 +1,5 @@
+desktop/node_modules
+desktop/dist
+desktop/app/web
+*.keystore
+.DS_Store

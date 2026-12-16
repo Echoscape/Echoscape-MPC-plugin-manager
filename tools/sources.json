@@ -1,0 +1,229 @@
+{
+ "_comment": "One entry per ECHOSCAPE plugin. 'zip' is a path or glob inside the plugin's repo (cloned into the sources folder); leave it out for a plugin that is not built yet (listed as Coming soon). 'images' are globs for screenshots, 'tile' for the 270x110 card art.",
+ "plugins": [
+  {
+   "id": "chop-lab",
+   "repo": "Echoscape/MPC-Chop-Lab",
+   "zip": "../ChopLab-MPC-Plugin-2.0.zip",
+   "images": [
+    "../choplab2/edit.png",
+    "../choplab2/seq.png"
+   ],
+   "tags": [
+    "sampler",
+    "chopper",
+    "flip"
+   ],
+   "released": "2026-12-16",
+   "changelog": "2.0: new native plugin. Tempo, key and transient detection, 7 chop modes, 8 banks of 16 pads, Flip rearranger, lo-fi FX."
+  },
+  {
+   "id": "drop-zone",
+   "repo": "Echoscape/DROP-ZONE-MPC-VST",
+   "zip": "download/*.zip",
+   "images": [
+    "images/drop_zone.png",
+    "images/rise.png",
+    "images/impacts.png",
+    "images/glitch.png",
+    "images/ear_candy.png",
+    "images/shouts.png"
+   ],
+   "tags": [
+    "fills",
+    "drops",
+    "risers",
+    "ear candy"
+   ],
+   "released": "2026-12-11"
+  },
+  {
+   "id": "fatal-error",
+   "repo": "Echoscape/FATAL-ERROR-MPC-VST",
+   "zip": "releases/Fatal_Error_*.zip",
+   "tile": "art/tile.png",
+   "images": [
+    "docs/img/fatal-error.png",
+    "docs/img/fatal-error-chain.png",
+    "docs/img/banner.png"
+   ],
+   "tags": [
+    "distortion",
+    "vapor pack"
+   ],
+   "released": "2026-12-11"
+  },
+  {
+   "id": "ghost-echoes",
+   "repo": "Echoscape/GHOST-ECHOES-MPC-VST",
+   "zip": "releases/Ghost_Echoes_*.zip",
+   "tile": "art/tile.png",
+   "images": [
+    "docs/img/ghost-echoes.png",
+    "docs/img/ghost-echoes-chain.png",
+    "docs/img/banner.png"
+   ],
+   "tags": [
+    "delay",
+    "vapor pack"
+   ],
+   "released": "2026-12-11"
+  },
+  {
+   "id": "seedbank",
+   "repo": "Echoscape/SEEDBANK-MPC-VST",
+   "zip": "download/*.zip",
+   "images": [
+    "images/seedbank.png",
+    "images/parts.png",
+    "images/fx.png",
+    "images/setup.png",
+    "images/sends.png"
+   ],
+   "tags": [
+    "generative",
+    "synth",
+    "one button"
+   ],
+   "released": "2026-12-08"
+  },
+  {
+   "id": "pixel-pop",
+   "repo": "Echoscape/PIXEL-POP-MPC-VST",
+   "zip": "download/*.zip",
+   "images": [
+    "images/presets.png",
+    "images/steps_1_32.png",
+    "images/gate.png",
+    "images/rtrg.png",
+    "images/lofi.png",
+    "images/random.png"
+   ],
+   "tags": [
+    "glitch",
+    "step sequencer"
+   ],
+   "released": "2026-12-08"
+  },
+  {
+   "id": "glaze",
+   "repo": "Echoscape/GLAZE-MPC-VST",
+   "zip": "download/*.zip",
+   "images": [
+    "images/main-neo.png",
+    "images/main-retro.png",
+    "images/main-dynamo.png",
+    "images/main-boost.png",
+    "images/browse.png"
+   ],
+   "tags": [
+    "finisher",
+    "one knob"
+   ],
+   "released": "2026-12-08"
+  },
+  {
+   "id": "capsule",
+   "repo": "Echoscape/CAPSULE-MPC-VST",
+   "zip": "download/*.zip",
+   "images": [
+    "images/matrix.png",
+    "images/slot.png",
+    "images/tone.png"
+   ],
+   "tags": [
+    "reverb",
+    "impulse response",
+    "xy"
+   ],
+   "released": "2026-12-08"
+  },
+  {
+   "id": "series-9",
+   "repo": "Echoscape/SERIES-9-MPC-VST",
+   "zip": "download/*.zip",
+   "images": [
+    "images/pedal.png",
+    "images/engines.png",
+    "images/trim.png"
+   ],
+   "tags": [
+    "guitar",
+    "pedal",
+    "synth"
+   ],
+   "released": "2026-12-15"
+  },
+  {
+   "id": "akiba",
+   "repo": "Echoscape/AKIBA-MPC-VST",
+   "manifest": "mpc/plugin.json",
+   "tile": "thumbnails/mpc-tile-270x110.png",
+   "images": [
+    "thumbnails/plugin-manager-1280x628.png",
+    "docs/images/*.png"
+   ],
+   "tags": [
+    "multi-fx",
+    "sequencer"
+   ]
+  },
+  {
+   "id": "constellation",
+   "repo": "Echoscape/CONSTELLATION-MPC-VST",
+   "manifest": "mpc/plugin.json",
+   "tile": "thumbnails/mpc-tile-270x110.png",
+   "images": [
+    "docs/images/*.png"
+   ],
+   "tags": [
+    "one-shots",
+    "randomiser"
+   ]
+  },
+  {
+   "id": "contour",
+   "repo": "Echoscape/COUNTOUR-MPC-VST",
+   "manifest": "mpc/plugin.json",
+   "tile": "thumbnails/mpc-tile-270x110.png",
+   "images": [
+    "thumbnails/plugin-manager-1280x628.png",
+    "docs/images/*.png"
+   ],
+   "tags": [
+    "shaper",
+    "multi-band"
+   ]
+  },
+  {
+   "id": "loop-shifter",
+   "repo": "Echoscape/LOOP-SHIFTER-MPC-VST",
+   "name": "Loop Shifter",
+   "kind": "instrument",
+   "version": "2.0.0",
+   "summary": "A 4-track loop slicer and shuffler: each track chops a loop into 8, 16 or 32 slices and plays them in sync with the MPC's tempo.",
+   "tile": "previews/mpc-browser-tile.png",
+   "images": [
+    "previews/catalog-screenshot.png",
+    "previews/banner.png"
+   ],
+   "tags": [
+    "looper",
+    "slicer"
+   ]
+  },
+  {
+   "id": "glitch-grid",
+   "repo": "Echoscape/GLITCH-GRID-MPC-VST",
+   "manifest": "plugin.json",
+   "tile": "art/tile.png",
+   "images": [
+    "docs/screenshots/*.png"
+   ],
+   "tags": [
+    "glitch",
+    "step sequencer"
+   ]
+  }
+ ]
+}

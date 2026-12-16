@@ -1,0 +1,515 @@
+{
+ "schema": 1,
+ "store": {
+  "name": "ECHOSCAPE",
+  "tagline": "Plugins for the Akai MPC",
+  "website": "https://www.thumpermusic.us/",
+  "bandcamp": "https://thumper1.bandcamp.com/",
+  "kofi": "https://ko-fi.com/jamiestarrmusic",
+  "github": "https://github.com/Echoscape",
+  "catalogUrl": "https://raw.githubusercontent.com/Echoscape/Echoscape-MPC-plugin-manager/main/",
+  "issues": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/issues",
+  "feedbackEmail": ""
+ },
+ "updated": "2026-12-16",
+ "plugins": [
+  {
+   "id": "chop-lab",
+   "repo": "Echoscape/MPC-Chop-Lab",
+   "tags": [
+    "sampler",
+    "chopper",
+    "flip"
+   ],
+   "status": "available",
+   "folder": "ECHOSCAPE - VST - Chop Lab",
+   "download": {
+    "url": "plugins/chop-lab/chop-lab-2.0.0-mpc.zip",
+    "size": 932363,
+    "sha256": "47f9d66fcc26fef599aa9f728bd9dc8a7f6d3dd1b1381e7529421a291369c11c",
+    "files": 13
+   },
+   "builds": [
+    "mpc-arm32",
+    "mpc-arm64",
+    "mac-arm64",
+    "mac-intel64",
+    "windows-x64"
+   ],
+   "userData": [
+    "Content"
+   ],
+   "name": "Chop Lab",
+   "manufacturer": "ECHOSCAPE",
+   "version": "2.0.0",
+   "kind": "instrument",
+   "category": "Sampler",
+   "uid": "EcCL",
+   "summary": "Sample chopper: finds tempo, key and transients, chops a WAV across 8 banks of 16 pads, and flips the chops in time with the sequencer.",
+   "released": "2026-12-16",
+   "changelog": "2.0: new native plugin. Tempo, key and transient detection, 7 chop modes, 8 banks of 16 pads, Flip rearranger, lo-fi FX.",
+   "tile": "plugins/chop-lab/tile.png",
+   "images": [
+    "plugins/chop-lab/shot1.jpg",
+    "plugins/chop-lab/shot2.jpg"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "featured": true,
+   "badge": "NEW"
+  },
+  {
+   "id": "drop-zone",
+   "repo": "Echoscape/DROP-ZONE-MPC-VST",
+   "tags": [
+    "fills",
+    "drops",
+    "risers",
+    "ear candy"
+   ],
+   "status": "available",
+   "folder": "ECHOSCAPE - VST - Drop Zone",
+   "download": {
+    "url": "plugins/drop-zone/drop-zone-1.2.0-mpc.zip",
+    "size": 9225777,
+    "sha256": "27d5042e2899642b8d1a973a2be9c2cc032ddcdeebf0140d010cbdc1c953b935",
+    "files": 90
+   },
+   "builds": [
+    "mpc-arm32",
+    "mpc-arm64"
+   ],
+   "userData": [
+    "Content"
+   ],
+   "name": "Drop Zone",
+   "manufacturer": "ECHOSCAPE",
+   "version": "1.2.0",
+   "kind": "effect",
+   "category": "Effect",
+   "uid": "E6KK",
+   "summary": "An ear-candy fill and drop machine. Tempo-synced risers, snare rolls, sweeps, stutters, quick switches, drop gaps, echo throws, impacts, sub drops, laser zaps, chip arps, your own WAVs (risers + impacts with thunder reverb), echoed shouts, and drawable ramp Gate / Repeat / Glitch FX.",
+   "released": "2026-12-11",
+   "changelog": "",
+   "tile": "plugins/drop-zone/tile.png",
+   "images": [
+    "plugins/drop-zone/shot1.jpg",
+    "plugins/drop-zone/shot2.jpg",
+    "plugins/drop-zone/shot3.jpg",
+    "plugins/drop-zone/shot4.jpg",
+    "plugins/drop-zone/shot5.jpg",
+    "plugins/drop-zone/shot6.jpg"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "badge": "UPDATED"
+  },
+  {
+   "id": "fatal-error",
+   "repo": "Echoscape/FATAL-ERROR-MPC-VST",
+   "tags": [
+    "distortion",
+    "vapor pack"
+   ],
+   "status": "available",
+   "folder": "ECHOSCAPE - VST - Fatal Error",
+   "download": {
+    "url": "plugins/fatal-error/fatal-error-1.2.0-mpc.zip",
+    "size": 3791320,
+    "sha256": "0a8e29429610022e9cef9145ab177e48248f774b797c71afe66181212fe34ef7",
+    "files": 85
+   },
+   "builds": [
+    "mpc-arm32",
+    "mpc-arm64"
+   ],
+   "userData": [],
+   "name": "Fatal Error",
+   "manufacturer": "ECHOSCAPE",
+   "version": "1.2.0",
+   "kind": "effect",
+   "category": "Effect",
+   "uid": "E38g",
+   "summary": "16 one-knob distortions from soft clip to total destruction, loudness-matched, with a Link mode to chain them.",
+   "released": "2026-12-11",
+   "changelog": "",
+   "tile": "plugins/fatal-error/tile.png",
+   "images": [
+    "plugins/fatal-error/shot1.jpg",
+    "plugins/fatal-error/shot2.jpg",
+    "plugins/fatal-error/shot3.jpg"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic"
+  },
+  {
+   "id": "ghost-echoes",
+   "repo": "Echoscape/GHOST-ECHOES-MPC-VST",
+   "tags": [
+    "delay",
+    "vapor pack"
+   ],
+   "status": "available",
+   "folder": "ECHOSCAPE - VST - Ghost Echoes",
+   "download": {
+    "url": "plugins/ghost-echoes/ghost-echoes-1.1.0-mpc.zip",
+    "size": 3796061,
+    "sha256": "0b74e780abb116f5c7457fac4d44bb3c5b0b1f142f3d67c8958a97f2ee812b7c",
+    "files": 85
+   },
+   "builds": [
+    "mpc-arm32",
+    "mpc-arm64"
+   ],
+   "userData": [],
+   "name": "Ghost Echoes",
+   "manufacturer": "ECHOSCAPE",
+   "version": "1.1.0",
+   "kind": "effect",
+   "category": "Effect",
+   "uid": "EMNJ",
+   "summary": "16 tempo-synced delays from clean to chaotic, with Speed, Feedback and a Link mode to chain them.",
+   "released": "2026-12-11",
+   "changelog": "",
+   "tile": "plugins/ghost-echoes/tile.png",
+   "images": [
+    "plugins/ghost-echoes/shot1.jpg",
+    "plugins/ghost-echoes/shot2.jpg",
+    "plugins/ghost-echoes/shot3.jpg"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic"
+  },
+  {
+   "id": "seedbank",
+   "repo": "Echoscape/SEEDBANK-MPC-VST",
+   "tags": [
+    "generative",
+    "synth",
+    "one button"
+   ],
+   "status": "available",
+   "folder": "ECHOSCAPE - VST - Seedbank",
+   "download": {
+    "url": "plugins/seedbank/seedbank-1.0.0-mpc.zip",
+    "size": 522062,
+    "sha256": "e779d8863dd9149f7aa0916ce378def6ab2852bb80c6f744d9f2a6a7ea678fa6",
+    "files": 53
+   },
+   "builds": [
+    "mpc-arm32",
+    "mpc-arm64"
+   ],
+   "userData": [],
+   "name": "Seedbank",
+   "manufacturer": "ECHOSCAPE",
+   "version": "1.0.0",
+   "kind": "instrument",
+   "category": "Synth",
+   "uid": "EzfE",
+   "summary": "One-button generative synth. ROLL invents a genre-shaped idea (key, chords, lead, chords, bass, texture, drums, FX) that plays in sync with the MPC. Pads transpose. Pixel-screen visuals.",
+   "released": "2026-12-08",
+   "changelog": "",
+   "tile": "plugins/seedbank/tile.png",
+   "images": [
+    "plugins/seedbank/shot1.jpg",
+    "plugins/seedbank/shot2.jpg",
+    "plugins/seedbank/shot3.jpg",
+    "plugins/seedbank/shot4.jpg",
+    "plugins/seedbank/shot5.jpg"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "source": "https://github.com/Echoscape/SEEDBANK-MPC-VST"
+  },
+  {
+   "id": "pixel-pop",
+   "repo": "Echoscape/PIXEL-POP-MPC-VST",
+   "tags": [
+    "glitch",
+    "step sequencer"
+   ],
+   "status": "available",
+   "folder": "ECHOSCAPE - VST - Pixel Pop",
+   "download": {
+    "url": "plugins/pixel-pop/pixel-pop-1.0.0-mpc.zip",
+    "size": 2032137,
+    "sha256": "a294de7a9cd1531be518786ea6f7f4cbd0aa1ba6747ab61a1444f97b93855402",
+    "files": 84
+   },
+   "builds": [
+    "mpc-arm32",
+    "mpc-arm64"
+   ],
+   "userData": [],
+   "name": "Pixel Pop",
+   "manufacturer": "ECHOSCAPE",
+   "version": "1.0.0",
+   "kind": "effect",
+   "category": "Effect",
+   "uid": "EC4p",
+   "summary": "An 11-lane step-sequenced glitch multi-effect (retrigger, reverser, tape stop, stretcher, shuffler, lofi, distortion, gater, delay, modulator, randomizer) that loads Glitch 2 preset banks.",
+   "released": "2026-12-08",
+   "changelog": "",
+   "tile": "plugins/pixel-pop/tile.png",
+   "images": [
+    "plugins/pixel-pop/shot1.jpg",
+    "plugins/pixel-pop/shot2.jpg",
+    "plugins/pixel-pop/shot3.jpg",
+    "plugins/pixel-pop/shot4.jpg",
+    "plugins/pixel-pop/shot5.jpg",
+    "plugins/pixel-pop/shot6.jpg"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "source": "https://github.com/Echoscape/PIXEL-POP-MPC-VST"
+  },
+  {
+   "id": "glaze",
+   "repo": "Echoscape/GLAZE-MPC-VST",
+   "tags": [
+    "finisher",
+    "one knob"
+   ],
+   "status": "available",
+   "folder": "ECHOSCAPE - VST - Glaze",
+   "download": {
+    "url": "plugins/glaze/glaze-1.0.0-mpc.zip",
+    "size": 761881,
+    "sha256": "824f407fd269aa5d48cfc302e39c0d75f950d6a52f60f7590123ee8a53f1864e",
+    "files": 42
+   },
+   "builds": [
+    "mpc-arm32",
+    "mpc-arm64"
+   ],
+   "userData": [],
+   "name": "Glaze",
+   "manufacturer": "ECHOSCAPE",
+   "version": "1.0.0",
+   "kind": "effect",
+   "category": "Effect",
+   "uid": "ErrE",
+   "summary": "One-knob finishing effects. 6 engines x 12 modes, one big Effect knob, 4 macros, loads UJAM Finisher .patch presets.",
+   "released": "2026-12-08",
+   "changelog": "",
+   "tile": "plugins/glaze/tile.png",
+   "images": [
+    "plugins/glaze/shot1.jpg",
+    "plugins/glaze/shot2.jpg",
+    "plugins/glaze/shot3.jpg",
+    "plugins/glaze/shot4.jpg",
+    "plugins/glaze/shot5.jpg"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic"
+  },
+  {
+   "id": "capsule",
+   "repo": "Echoscape/CAPSULE-MPC-VST",
+   "tags": [
+    "reverb",
+    "impulse response",
+    "xy"
+   ],
+   "status": "available",
+   "folder": "ECHOSCAPE - VST - Capsule",
+   "download": {
+    "url": "plugins/capsule/capsule-1.0.0-mpc.zip",
+    "size": 1396518,
+    "sha256": "453790798ee616ded25d8447194b8f95ad0d3143c9ccd23d7f9ccc740295d4eb",
+    "files": 30
+   },
+   "builds": [
+    "mpc-arm32",
+    "mpc-arm64"
+   ],
+   "userData": [],
+   "name": "Capsule",
+   "manufacturer": "ECHOSCAPE",
+   "version": "1.0.0",
+   "kind": "effect",
+   "category": "Reverb",
+   "uid": "ELKL",
+   "summary": "4-slot impulse-response loader with an XY morph grid, per-slot envelope, pitch, predelay, preverb, filters and EQ. Reads the sorted IR library. Akira-inspired Neo-Tokyo UI.",
+   "released": "2026-12-08",
+   "changelog": "",
+   "tile": "plugins/capsule/tile.png",
+   "images": [
+    "plugins/capsule/shot1.jpg",
+    "plugins/capsule/shot2.jpg",
+    "plugins/capsule/shot3.jpg"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "source": "https://github.com/Echoscape/CAPSULE-MPC-VST"
+  },
+  {
+   "id": "series-9",
+   "repo": "Echoscape/SERIES-9-MPC-VST",
+   "tags": [
+    "guitar",
+    "pedal",
+    "synth"
+   ],
+   "status": "available",
+   "folder": "ECHOSCAPE - VST - Series 9",
+   "download": {
+    "url": "plugins/series-9/series-9-1.0.0-mpc.zip",
+    "size": 4815079,
+    "sha256": "a7bf3a78f3045856b23d3d75b280bdd2844571f6bbfea7344d4cf8dd1b353058",
+    "files": 29
+   },
+   "builds": [
+    "mpc-arm32",
+    "mpc-arm64"
+   ],
+   "userData": [],
+   "name": "Series 9",
+   "manufacturer": "ECHOSCAPE",
+   "version": "1.0.0",
+   "kind": "effect",
+   "category": "Effect",
+   "uid": "EWN8",
+   "summary": "Polyphonic guitar-to-instrument pedal. Play chords and hear organs, tape strings/flutes/choirs, electric pianos, poly synths, string machines, sub basses and chiptune arps - 8 engines x 9 voices, no MIDI, instant chord tracking.",
+   "released": "2026-12-15",
+   "changelog": "",
+   "tile": "plugins/series-9/tile.png",
+   "images": [
+    "plugins/series-9/shot1.jpg",
+    "plugins/series-9/shot2.jpg",
+    "plugins/series-9/shot3.jpg"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "badge": "NEW",
+   "source": "https://github.com/Echoscape/SERIES-9-MPC-VST"
+  },
+  {
+   "id": "akiba",
+   "repo": "Echoscape/AKIBA-MPC-VST",
+   "tags": [
+    "multi-fx",
+    "sequencer"
+   ],
+   "status": "coming-soon",
+   "name": "Akiba",
+   "manufacturer": "ECHOSCAPE",
+   "version": "1.0.0",
+   "kind": "effect",
+   "category": "Effect",
+   "uid": "ECak",
+   "summary": "Creative multi-FX rack. 8 slots x 26 effects, an 8x16 FX sequencer grid, an 8x8 modulation matrix, ANIMATE / RANDOMIZE / dice, XY pad and macro. Neon Tokyo interface.",
+   "released": "",
+   "changelog": "",
+   "tile": "plugins/akiba/tile.png",
+   "images": [
+    "plugins/akiba/shot1.jpg",
+    "plugins/akiba/shot2.jpg",
+    "plugins/akiba/shot3.jpg",
+    "plugins/akiba/shot4.jpg",
+    "plugins/akiba/shot5.jpg"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic"
+  },
+  {
+   "id": "constellation",
+   "repo": "Echoscape/CONSTELLATION-MPC-VST",
+   "tags": [
+    "one-shots",
+    "randomiser"
+   ],
+   "status": "coming-soon",
+   "name": "Constellation",
+   "manufacturer": "ECHOSCAPE",
+   "version": "1.1.1",
+   "kind": "instrument",
+   "category": "Synth",
+   "uid": "ECst",
+   "summary": "One-shot randomiser. Eight slots of one-shots (32 built-in, your WAVs, or saved projects' sample pools); every note can pick a different slot. Pick modes, per-note variation, 16-step arpeggiator, filter, motion and a full FX chain.",
+   "released": "",
+   "changelog": "",
+   "tile": "plugins/constellation/tile.png",
+   "images": [
+    "plugins/constellation/shot1.jpg"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic"
+  },
+  {
+   "id": "contour",
+   "repo": "Echoscape/COUNTOUR-MPC-VST",
+   "tags": [
+    "shaper",
+    "multi-band"
+   ],
+   "status": "coming-soon",
+   "name": "Contour",
+   "manufacturer": "ECHOSCAPE",
+   "version": "1.0.0",
+   "kind": "effect",
+   "category": "Effect",
+   "uid": "ECct",
+   "summary": "Multi-band curve shaper. Draw curves that move volume, time, filter, pan, width, drive, crush, liquid, noise, reverb, pitch and dynamics in time with the beat. Loads ShaperBox 3 presets (.fst/.fxp) from the MPC drive.",
+   "released": "",
+   "changelog": "",
+   "tile": "plugins/contour/tile.png",
+   "images": [
+    "plugins/contour/shot1.jpg",
+    "plugins/contour/shot2.jpg"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic"
+  },
+  {
+   "id": "loop-shifter",
+   "repo": "Echoscape/LOOP-SHIFTER-MPC-VST",
+   "tags": [
+    "looper",
+    "slicer"
+   ],
+   "status": "coming-soon",
+   "name": "Loop Shifter",
+   "manufacturer": "ECHOSCAPE",
+   "version": "2.0.0",
+   "kind": "instrument",
+   "category": "",
+   "uid": "",
+   "summary": "A 4-track loop slicer and shuffler: each track chops a loop into 8, 16 or 32 slices and plays them in sync with the MPC's tempo.",
+   "released": "",
+   "changelog": "",
+   "tile": "plugins/loop-shifter/tile.png",
+   "images": [
+    "plugins/loop-shifter/shot1.jpg",
+    "plugins/loop-shifter/shot2.jpg"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic"
+  },
+  {
+   "id": "glitch-grid",
+   "repo": "Echoscape/GLITCH-GRID-MPC-VST",
+   "tags": [
+    "glitch",
+    "step sequencer"
+   ],
+   "status": "coming-soon",
+   "name": "Glitch Grid",
+   "manufacturer": "ECHOSCAPE",
+   "version": "1.0.0",
+   "kind": "effect",
+   "category": "Effect",
+   "uid": "EJRX",
+   "summary": "14-lane step-sequenced multi-effect: paint blocks of steps to fire Looper, Grain, Ring, Vinyl, Spectrum, Tonalizer, Crush, Filter, Phaser, Modulation, Delay, Reverb and Level. 12 patterns, Euclid lanes, swing, chaos, Effectrix 2 preset import. Neon glitch skin.",
+   "released": "",
+   "changelog": "",
+   "tile": "plugins/glitch-grid/tile.png",
+   "images": [
+    "plugins/glitch-grid/shot1.jpg"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic"
+  }
+ ]
+}

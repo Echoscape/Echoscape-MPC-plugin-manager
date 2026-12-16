@@ -1,0 +1,18 @@
+{
+  "name": "echoscape-plugin-store",
+  "productName": "ECHOSCAPE Plugin Store",
+  "version": "1.0.0",
+  "description": "Install and update ECHOSCAPE plugins on your Akai MPC drive",
+  "author": "ECHOSCAPE",
+  "homepage": "https://www.thumpermusic.us/",
+  "main": "app/main.js",
+  "build": {
+    "appId": "us.thumpermusic.pluginstore",
+    "productName": "ECHOSCAPE Plugin Store",
+    "files": ["app/**"],
+    "directories": {"output": "dist", "buildResources": "build"},
+    "win": {"target": [{"target": "dir", "arch": ["x64"]}], "icon": "build/icon.ico", "signAndEditExecutable": false},
+    "linux": {"target": ["AppImage"], "icon": "build/icon.png", "category": "Audio"}
+  },
+  "devDependencies": {"electron": "^33.2.1", "electron-builder": "^25.1.8"}
+}

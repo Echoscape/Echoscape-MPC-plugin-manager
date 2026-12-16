@@ -1,0 +1,40 @@
+name: "💬 Feedback"
+description: Tell ECHOSCAPE what you think about a plugin
+title: "[Feedback] "
+labels: ["feedback"]
+body:
+  - type: dropdown
+    id: plugin
+    attributes:
+      label: Plugin
+      options:
+        - "Chop Lab"
+        - "Drop Zone"
+        - "Fatal Error"
+        - "Ghost Echoes"
+        - "Seedbank"
+        - "Pixel Pop"
+        - "Glaze"
+        - "Capsule"
+        - "Series 9"
+        - "Akiba"
+        - "Constellation"
+        - "Contour"
+        - "Loop Shifter"
+        - "Glitch Grid"
+        - "The Plugin Store app"
+        - "Something else"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Your feedback
+      description: What do you love, what feels off, how do you use it?
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device (optional)
+      placeholder: "e.g. MPC Live III"

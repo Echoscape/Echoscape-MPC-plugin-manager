@@ -1,0 +1,36 @@
+name: "✨ Idea / feature request"
+description: Suggest a feature or a new plugin
+title: "[Idea] "
+labels: ["idea"]
+body:
+  - type: dropdown
+    id: plugin
+    attributes:
+      label: For which plugin?
+      options:
+        - "Chop Lab"
+        - "Drop Zone"
+        - "Fatal Error"
+        - "Ghost Echoes"
+        - "Seedbank"
+        - "Pixel Pop"
+        - "Glaze"
+        - "Capsule"
+        - "Series 9"
+        - "Akiba"
+        - "Constellation"
+        - "Contour"
+        - "Loop Shifter"
+        - "Glitch Grid"
+        - "The Plugin Store app"
+        - "Something else"
+        - "A brand-new plugin"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Your idea
+      description: What should it do? Any plugin, sound or song it reminds you of?
+    validations:
+      required: true
