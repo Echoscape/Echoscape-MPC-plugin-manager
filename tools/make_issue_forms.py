@@ -109,7 +109,10 @@ body:
     s = cat.get('store', {})
     open(os.path.join(d, 'config.yml'), 'w').write(f'''blank_issues_enabled: true
 contact_links:
-  - name: "No GitHub account? Message ECHOSCAPE on Ko-fi"
+  - name: "No GitHub account? Email ECHOSCAPE"
+    url: mailto:{s.get('feedbackEmail', 'ThumperMusic86@gmail.com')}
+    about: Send feedback, ideas or a bug report by email ({s.get('feedbackEmail', 'ThumperMusic86@gmail.com')}).
+  - name: "Message ECHOSCAPE on Ko-fi"
     url: {s.get('kofi', 'https://ko-fi.com/jamiestarrmusic')}
     about: Send a message or a tip on Ko-fi.
   - name: thumpermusic.us

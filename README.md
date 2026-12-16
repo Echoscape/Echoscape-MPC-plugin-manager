@@ -21,7 +21,7 @@ Removing a plugin keeps your own files (the plugin's `Content` folder). Plugins 
 
 ## Feedback and bug reports
 
-Every plugin page, the drive panel and the 🐞 **Feedback** button open a short form: bug, feedback or idea. The form fills in the plugin, the version found on the player's drive, their MPC model and OS version. **Send on GitHub** opens a ready-made issue in this repo, using the forms in [`.github/ISSUE_TEMPLATE`](.github/ISSUE_TEMPLATE) and labelled `bug`, `feedback` or `idea`. Players without a GitHub account can **Copy report** and send it on Ko-fi. To add an email option too, put an address in `store.feedbackEmail` in [`tools/store.json`](tools/store.json).
+Every plugin page, the drive panel and the 🐞 **Feedback** button open a short form: bug, feedback or idea. The form fills in the plugin, the version found on the player's drive, their MPC model and OS version. **Send on GitHub** opens a ready-made issue in this repo, using the forms in [`.github/ISSUE_TEMPLATE`](.github/ISSUE_TEMPLATE) and labelled `bug`, `feedback` or `idea`. **Send by email** sends the same report to ThumperMusic86@gmail.com. The **Contact** page has a QR code: scanned with a phone, it opens the email app with a message to ThumperMusic86@gmail.com ready to fill in. The address is `store.feedbackEmail` in [`tools/store.json`](tools/store.json); if you change it, also make a new `assets/contact-qr.png`.
 
 ![Feedback form](docs/feedback.jpg)
 
