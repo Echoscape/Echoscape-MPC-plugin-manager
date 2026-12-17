@@ -39,6 +39,10 @@
     "plugin-store": {
       "badge": "NEW",
       "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-plugin"
+    },
+    "constellation": {
+      "badge": "NEW",
+      "source": "https://github.com/Echoscape/CONSTELLATION-MPC-VST"
     }
   },
   "_comment_feedback": "Feedback goes to GitHub Issues (forms in .github/ISSUE_TEMPLATE). Put an address in store.feedbackEmail to also offer 'Send by email' for people without a GitHub account."

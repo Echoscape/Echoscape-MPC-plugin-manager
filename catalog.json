@@ -11,7 +11,7 @@
   "issues": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/issues",
   "feedbackEmail": "ThumperMusic86@gmail.com"
  },
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "plugins": [
   {
    "id": "chop-lab",
@@ -461,24 +461,48 @@
    "repo": "Echoscape/CONSTELLATION-MPC-VST",
    "tags": [
     "one-shots",
-    "randomiser"
+    "randomiser",
+    "arp",
+    "step sequencer",
+    "mod matrix",
+    "808",
+    "chiptune"
    ],
-   "status": "coming-soon",
+   "status": "available",
+   "folder": "ECHOSCAPE - VST - Constellation",
+   "download": {
+    "url": "plugins/constellation/constellation-1.2.0-mpc.zip",
+    "size": 1617756,
+    "sha256": "dee878cf843142107aa63782a38b97bb8bfdaa3fad18512debe554cca0496b1d",
+    "files": 174
+   },
+   "builds": [
+    "mpc-arm32",
+    "mpc-arm64"
+   ],
+   "userData": [
+    "Content"
+   ],
    "name": "Constellation",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.1.1",
+   "version": "1.2.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "ECst",
-   "summary": "One-shot randomiser. Eight slots of one-shots (32 built-in, your WAVs, or saved projects' sample pools); every note can pick a different slot. Pick modes, per-note variation, 16-step arpeggiator, filter, motion and a full FX chain.",
-   "released": "",
-   "changelog": "",
+   "summary": "One-shot randomiser. Eight slots of one-shots (48 built-in, your WAVs, or saved projects' sample pools); every note can pick a different slot. 40 presets by instrument type, pick modes, per-note variation, 16-step arpeggiator with a touch step sequencer, an 8-route mod matrix, filter, motion and a full FX chain with FX presets.",
+   "released": "2026-12-17",
+   "changelog": "1.2: touch step sequencer, 8-route mod matrix, FX preset knobs, 16 new sounds (808s, basses, pianos, bells, chip) and 40 presets by instrument type.",
    "tile": "plugins/constellation/tile.png",
    "images": [
-    "plugins/constellation/shot1.jpg"
+    "plugins/constellation/shot1.jpg",
+    "plugins/constellation/shot2.jpg",
+    "plugins/constellation/shot3.jpg",
+    "plugins/constellation/shot4.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "badge": "NEW",
+   "source": "https://github.com/Echoscape/CONSTELLATION-MPC-VST"
   },
   {
    "id": "contour",

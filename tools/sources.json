@@ -194,12 +194,23 @@
       "manifest": "mpc/plugin.json",
       "tile": "thumbnails/mpc-tile-270x110.png",
       "images": [
+        "docs/images/steps.png",
+        "docs/images/mod.png",
+        "docs/images/fx-preset.png",
         "docs/images/*.png"
       ],
       "tags": [
         "one-shots",
-        "randomiser"
-      ]
+        "randomiser",
+        "arp",
+        "step sequencer",
+        "mod matrix",
+        "808",
+        "chiptune"
+      ],
+      "zip": "dist/Constellation-*-MPC.zip",
+      "released": "2026-12-17",
+      "changelog": "1.2: touch step sequencer, 8-route mod matrix, FX preset knobs, 16 new sounds (808s, basses, pianos, bells, chip) and 40 presets by instrument type."
     },
     {
       "id": "contour",
