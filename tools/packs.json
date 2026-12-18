@@ -1,4 +1,265 @@
 {
   "_doc": "Preset packs for the store. See README, 'Preset packs'.",
-  "packs": []
+  "packs": [
+    {
+      "id": "presets-flavor-pro",
+      "name": "Flavor Pro Banks",
+      "version": "1.0.0",
+      "for": "Flavor Pro",
+      "instrument": "Flavor Pro",
+      "vendor": "AIR Music Technology",
+      "summary": "50 ECHOSCAPE presets for Flavor Pro in 5 banks with cover art: 80s Cassette, Chiptune Crush, Hyperpop Glitch, Slushwave Haze, Vaporwave Tape. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+      "source": "ECHOSCAPE-MPC-PRESETS/AIR Music Technology - MPC - AIR Flavor Pro/Preset Banks",
+      "target": {
+        "mode": "folder",
+        "folder": "AIR Music Technology - MPC - AIR Flavor Pro",
+        "path": "Preset Banks"
+      },
+      "tags": [
+        "presets",
+        "flavor pro"
+      ],
+      "repo": "Echoscape/ECHOSCAPE-MPC-PRESETS"
+    },
+    {
+      "id": "presets-sprite",
+      "name": "Sprite Banks",
+      "version": "1.0.0",
+      "for": "Sprite",
+      "instrument": "Sprite",
+      "vendor": "AIR Music Technology",
+      "summary": "76 ECHOSCAPE presets for Sprite in 6 banks with cover art: Arcade Arps, Future R&B, Hyperpop, K-Pop, PlugnB, Slushwave. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+      "source": "ECHOSCAPE-MPC-PRESETS/AIR Music Technology - MPC - AIR Sprite/Preset Banks",
+      "target": {
+        "mode": "folder",
+        "folder": "AIR Music Technology - MPC - AIR Sprite",
+        "path": "Preset Banks"
+      },
+      "tags": [
+        "presets",
+        "sprite"
+      ],
+      "repo": "Echoscape/ECHOSCAPE-MPC-PRESETS"
+    },
+    {
+      "id": "presets-hype",
+      "name": "Hype Banks",
+      "version": "1.0.0",
+      "for": "Hype",
+      "instrument": "Hype",
+      "vendor": "AIR Music Technology",
+      "summary": "100 ECHOSCAPE presets for Hype in 5 banks with cover art: Future R&B, Hyperpop, K-Pop, PlugnB, Slushwave. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+      "source": "ECHOSCAPE-MPC-PRESETS/AIR Music Technology - MPC - Hype/Preset Banks",
+      "target": {
+        "mode": "folder",
+        "folder": "AIR Music Technology - MPC - Hype",
+        "path": "Preset Banks"
+      },
+      "tags": [
+        "presets",
+        "hype"
+      ],
+      "repo": "Echoscape/ECHOSCAPE-MPC-PRESETS"
+    },
+    {
+      "id": "presets-iona",
+      "name": "Iona Banks",
+      "version": "1.0.0",
+      "for": "Iona",
+      "instrument": "Iona",
+      "vendor": "AIR Music Technology",
+      "summary": "52 ECHOSCAPE presets for Iona in 5 banks with cover art: 80s Synthpop, Chip Arps, Chiptune Seqs, Outrun, Vaporwave. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+      "source": "ECHOSCAPE-MPC-PRESETS/AIR Music Technology - MPC - Iona/Preset Banks",
+      "target": {
+        "mode": "folder",
+        "folder": "AIR Music Technology - MPC - Iona",
+        "path": "Preset Banks"
+      },
+      "tags": [
+        "presets",
+        "iona"
+      ],
+      "repo": "Echoscape/ECHOSCAPE-MPC-PRESETS"
+    },
+    {
+      "id": "presets-jura",
+      "name": "Jura Banks",
+      "version": "1.0.0",
+      "for": "Jura",
+      "instrument": "Jura",
+      "vendor": "AIR Music Technology",
+      "summary": "80 ECHOSCAPE presets for Jura in 6 banks with cover art: 8-Bit Arps, Future R&B, Hyperpop, K-Pop, PlugnB, Slushwave. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+      "source": "ECHOSCAPE-MPC-PRESETS/AIR Music Technology - MPC - Jura/Preset Banks",
+      "target": {
+        "mode": "folder",
+        "folder": "AIR Music Technology - MPC - Jura",
+        "path": "Preset Banks"
+      },
+      "tags": [
+        "presets",
+        "jura"
+      ],
+      "repo": "Echoscape/ECHOSCAPE-MPC-PRESETS"
+    },
+    {
+      "id": "presets-vintage-andromeda",
+      "name": "Vintage Andromeda Banks",
+      "version": "1.0.0",
+      "for": "Vintage Andromeda",
+      "instrument": "Vintage Andromeda",
+      "vendor": "AIR Music Technology",
+      "summary": "76 ECHOSCAPE presets for Vintage Andromeda in 6 banks with cover art: Chip Arps, Future R&B, Hyperpop, K-Pop, PlugnB, Slushwave. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+      "source": "ECHOSCAPE-MPC-PRESETS/AIR Music Technology - MPC - Vintage Andromeda/Preset Banks",
+      "target": {
+        "mode": "folder",
+        "folder": "AIR Music Technology - MPC - Vintage Andromeda",
+        "path": "Preset Banks"
+      },
+      "tags": [
+        "presets",
+        "vintage andromeda"
+      ],
+      "repo": "Echoscape/ECHOSCAPE-MPC-PRESETS"
+    },
+    {
+      "id": "presets-vintage-cs",
+      "name": "Vintage CS Banks",
+      "version": "1.0.0",
+      "for": "Vintage CS",
+      "instrument": "Vintage CS",
+      "vendor": "AIR Music Technology",
+      "summary": "76 ECHOSCAPE presets for Vintage CS in 6 banks with cover art: Chip Arps, Future R&B, Hyperpop, K-Pop, PlugnB, Slushwave. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+      "source": "ECHOSCAPE-MPC-PRESETS/AIR Music Technology - MPC - Vintage CS/Preset Banks",
+      "target": {
+        "mode": "folder",
+        "folder": "AIR Music Technology - MPC - Vintage CS",
+        "path": "Preset Banks"
+      },
+      "tags": [
+        "presets",
+        "vintage cs"
+      ],
+      "repo": "Echoscape/ECHOSCAPE-MPC-PRESETS"
+    },
+    {
+      "id": "presets-vintage-jup",
+      "name": "Vintage Jup Banks",
+      "version": "1.0.0",
+      "for": "Vintage Jup",
+      "instrument": "Vintage Jup",
+      "vendor": "AIR Music Technology",
+      "summary": "76 ECHOSCAPE presets for Vintage Jup in 6 banks with cover art: Chip Arps, Future R&B, Hyperpop, K-Pop, PlugnB, Slushwave. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+      "source": "ECHOSCAPE-MPC-PRESETS/AIR Music Technology - MPC - Vintage Jup/Preset Banks",
+      "target": {
+        "mode": "folder",
+        "folder": "AIR Music Technology - MPC - Vintage Jup",
+        "path": "Preset Banks"
+      },
+      "tags": [
+        "presets",
+        "vintage jup"
+      ],
+      "repo": "Echoscape/ECHOSCAPE-MPC-PRESETS"
+    },
+    {
+      "id": "presets-vintage-matrix",
+      "name": "Vintage Matrix Banks",
+      "version": "1.0.0",
+      "for": "Vintage Matrix",
+      "instrument": "Vintage Matrix",
+      "vendor": "AIR Music Technology",
+      "summary": "76 ECHOSCAPE presets for Vintage Matrix in 6 banks with cover art: Chip Arps, Future R&B, Hyperpop, K-Pop, PlugnB, Slushwave. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+      "source": "ECHOSCAPE-MPC-PRESETS/AIR Music Technology - MPC - Vintage Matrix/Preset Banks",
+      "target": {
+        "mode": "folder",
+        "folder": "AIR Music Technology - MPC - Vintage Matrix",
+        "path": "Preset Banks"
+      },
+      "tags": [
+        "presets",
+        "vintage matrix"
+      ],
+      "repo": "Echoscape/ECHOSCAPE-MPC-PRESETS"
+    },
+    {
+      "id": "presets-vintage-memorymoog",
+      "name": "Vintage Memorymoog Banks",
+      "version": "1.0.0",
+      "for": "Vintage Memorymoog",
+      "instrument": "Vintage Memorymoog",
+      "vendor": "AIR Music Technology",
+      "summary": "76 ECHOSCAPE presets for Vintage Memorymoog in 6 banks with cover art: Chip Arps, Future R&B, Hyperpop, K-Pop, PlugnB, Slushwave. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+      "source": "ECHOSCAPE-MPC-PRESETS/AIR Music Technology - MPC - Vintage Memorymoog/Preset Banks",
+      "target": {
+        "mode": "folder",
+        "folder": "AIR Music Technology - MPC - Vintage Memorymoog",
+        "path": "Preset Banks"
+      },
+      "tags": [
+        "presets",
+        "vintage memorymoog"
+      ],
+      "repo": "Echoscape/ECHOSCAPE-MPC-PRESETS"
+    },
+    {
+      "id": "presets-vintage-pro",
+      "name": "Vintage Pro Banks",
+      "version": "1.0.0",
+      "for": "Vintage Pro",
+      "instrument": "Vintage Pro",
+      "vendor": "AIR Music Technology",
+      "summary": "76 ECHOSCAPE presets for Vintage Pro in 6 banks with cover art: Chip Arps, Future R&B, Hyperpop, K-Pop, PlugnB, Slushwave. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+      "source": "ECHOSCAPE-MPC-PRESETS/AIR Music Technology - MPC - Vintage Pro/Preset Banks",
+      "target": {
+        "mode": "folder",
+        "folder": "AIR Music Technology - MPC - Vintage Pro",
+        "path": "Preset Banks"
+      },
+      "tags": [
+        "presets",
+        "vintage pro"
+      ],
+      "repo": "Echoscape/ECHOSCAPE-MPC-PRESETS"
+    },
+    {
+      "id": "presets-sub-factory",
+      "name": "Sub Factory Banks",
+      "version": "1.0.0",
+      "for": "Sub Factory",
+      "instrument": "Sub Factory",
+      "vendor": "AIR Music Technology",
+      "summary": "62 ECHOSCAPE presets for Sub Factory in 6 banks with cover art: Chip Bass, Future R&B Bass, Hyperpop Subs, K-Pop Bass, PlugnB 808s, Slushwave Subs. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+      "source": "ECHOSCAPE-MPC-PRESETS/AIR Music Technology - Qubiq - Sub Factory/Preset Banks",
+      "target": {
+        "mode": "folder",
+        "folder": "AIR Music Technology - Qubiq - Sub Factory",
+        "path": "Preset Banks"
+      },
+      "tags": [
+        "presets",
+        "sub factory"
+      ],
+      "repo": "Echoscape/ECHOSCAPE-MPC-PRESETS"
+    },
+    {
+      "id": "presets-odyssey",
+      "name": "Odyssey Banks",
+      "version": "1.0.0",
+      "for": "Odyssey",
+      "instrument": "Odyssey",
+      "vendor": "WayOutWare",
+      "summary": "54 ECHOSCAPE presets for Odyssey in 5 banks with cover art: 80s Synth, Chip Bleeps, Hyperpop, PlugnB, Vaporwave. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+      "source": "ECHOSCAPE-MPC-PRESETS/WayOutWare - MPC - Odyssey/Preset Banks",
+      "target": {
+        "mode": "folder",
+        "folder": "WayOutWare - MPC - Odyssey",
+        "path": "Preset Banks"
+      },
+      "tags": [
+        "presets",
+        "odyssey"
+      ],
+      "repo": "Echoscape/ECHOSCAPE-MPC-PRESETS"
+    }
+  ]
 }

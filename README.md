@@ -80,6 +80,11 @@ The store has two more tabs: **Skins** (ECHOSCAPE reskins of the MPC's own instr
 `drive` (a path from the top of the MPC drive) or `folder` (a folder the user locates, named `target.folder`).
 `source` is the folder whose contents go there.
 
+The store's 13 preset packs (Hype, Sprite, Jura, Iona, Flavor Pro, Odyssey, Sub Factory and the six Vintage synths)
+come from [ECHOSCAPE-MPC-PRESETS](https://github.com/Echoscape/ECHOSCAPE-MPC-PRESETS): clone it next to the plugin
+repos (as `ECHOSCAPE-MPC-PRESETS`) before running `build_catalog.py`, or the packs show as coming soon. Each pack adds
+new `ECHOSCAPE …` banks to the instrument's `Preset Banks` folder, so factory presets are never touched.
+
 Plugins: the MPC store installs the MPC build of each plugin. The catalog's `download` zip holds only the MPC
 binaries; `downloadFull` (all builds, for the MPC desktop software) is what the computer store uses.
 
