@@ -1,7 +1,7 @@
 Unicode true
 !include "MUI2.nsh"
 Name "ECHOSCAPE Plugin Store"
-OutFile "dist/EchoscapePluginStore-Setup-1.0.0.exe"
+OutFile "dist/EchoscapePluginStore-Setup-1.1.0.exe"
 InstallDir "$LOCALAPPDATA\Programs\ECHOSCAPE Plugin Store"
 InstallDirRegKey HKCU "Software\ECHOSCAPE\ECHOSCAPE Plugin Store" "InstallDir"
 RequestExecutionLevel user
@@ -17,11 +17,11 @@ SetCompressor /SOLID lzma
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "English"
-VIProductVersion "1.0.0.0"
+VIProductVersion "1.1.0.0"
 VIAddVersionKey "ProductName" "ECHOSCAPE Plugin Store"
 VIAddVersionKey "CompanyName" "ECHOSCAPE"
 VIAddVersionKey "FileDescription" "ECHOSCAPE Plugin Store installer"
-VIAddVersionKey "FileVersion" "1.0.0"
+VIAddVersionKey "FileVersion" "1.1.0"
 VIAddVersionKey "LegalCopyright" "ECHOSCAPE"
 
 Section "Install"
@@ -35,7 +35,7 @@ Section "Install"
   WriteRegStr HKCU "Software\ECHOSCAPE\ECHOSCAPE Plugin Store" "InstallDir" "$INSTDIR"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\EchoscapePluginStore" "DisplayName" "ECHOSCAPE Plugin Store"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\EchoscapePluginStore" "Publisher" "ECHOSCAPE"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\EchoscapePluginStore" "DisplayVersion" "1.0.0"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\EchoscapePluginStore" "DisplayVersion" "1.1.0"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\EchoscapePluginStore" "DisplayIcon" "$INSTDIR\icon.ico"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\EchoscapePluginStore" "UninstallString" '"$INSTDIR\Uninstall ECHOSCAPE Plugin Store.exe"'
   WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\EchoscapePluginStore" "NoModify" 1
