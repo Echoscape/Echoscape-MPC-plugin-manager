@@ -9,6 +9,8 @@ contextBridge.exposeInMainWorld('echoscapeNative', {
   exists: p => ipcRenderer.invoke('exists', p),
   list: p => ipcRenderer.invoke('list', p),
   readText: p => ipcRenderer.invoke('readText', p),
+  readBytes: p => ipcRenderer.invoke('readBytes', p),
+  pickTarget: title => ipcRenderer.invoke('pickTarget', title),
   write: (p, bytes) => ipcRenderer.invoke('write', p, bytes),
   mkdir: p => ipcRenderer.invoke('mkdir', p),
   remove: p => ipcRenderer.invoke('remove', p),

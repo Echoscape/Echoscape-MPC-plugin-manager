@@ -10,6 +10,8 @@
 #include <cstring>
 #include <string>
 #include <thread>
+#include <unistd.h>
+namespace store { static bool readFile(const std::string& p, std::string& out) { out.clear(); FILE* f = std::fopen(p.c_str(), "rb"); if (!f) return false; char b[65536]; size_t n; while ((n = std::fread(b, 1, sizeof b, f)) > 0) out.append(b, n); std::fclose(f); return true; } }
 #include <vector>
 
 static std::atomic<int> gAutomate{0}, gUpdate{0};
@@ -62,7 +64,7 @@ int main(int, char** argv)
     std::printf("detail: %s | %s | %s / %s / %s / %s | [%s]\n", disp(pDetName).c_str(), disp(pDetMeta).c_str(), disp(pDetL1).c_str(), disp(pDetL2).c_str(), disp(pDetL3).c_str(), disp(pDetL4).c_str(), disp(pDetAct).c_str());
     snapshot("/tmp/storetest/snap_discover.json");
     // UPDATES view shows Glaze 0.9.0 -> 1.0.0
-    fx->setParameter(fx, pView, 1.0f); std::this_thread::sleep_for(std::chrono::milliseconds(300));
+    fx->setParameter(fx, pView, 2 / 4.0f); std::this_thread::sleep_for(std::chrono::milliseconds(300));
     std::printf("UPDATES view: row0=%s [%s] badge=%s\n", disp(pRowName0).c_str(), disp(pRowAct0).c_str(), disp(pUpdTxt).c_str());
     CHECK(disp(pRowName0) == "Glaze" && disp(pRowAct0).find("UPDATE") == 0, "Glaze update listed");
     snapshot("/tmp/storetest/snap_updates.json");
@@ -89,6 +91,36 @@ int main(int, char** argv)
     press(pDetRemove); std::this_thread::sleep_for(std::chrono::milliseconds(300)); std::printf("remove 1: %s [%s]\n", disp(pMessage).c_str(), disp(pDetRemove).c_str());
     press(pDetRemove); std::this_thread::sleep_for(std::chrono::milliseconds(600)); std::printf("remove 2: %s\n", disp(pMessage).c_str());
     CHECK(disp(pMessage).find("removed") != std::string::npos, "removed");
+    // ---- SKINS: Jura's folder is found by name, the factory files are kept, restore puts them back
+    {
+        const std::string jura = "/tmp/storetest/mpcint/Synths/AIR Music Technology - MPC - Jura";
+        fx->setParameter(fx, pView, 3 / 4.0f); std::this_thread::sleep_for(std::chrono::milliseconds(1500));
+        std::printf("SKINS view: status=%s rows=%s, %s, %s\n", disp(pStatus).c_str(), disp(pRowName0).c_str(), disp(pRowName0 + 1).c_str(), disp(pRowName0 + 2).c_str());
+        int row = -1; for (int r = 0; r < 5; ++r) if (disp(pRowName0 + r) == "Jura") row = r;
+        CHECK(row >= 0, "Jura listed in SKINS");
+        CHECK(disp(pRowAct0) == "NOT FOUND", "Hype is not on this MPC (got %s)", disp(pRowAct0).c_str());
+        fx->setParameter(fx, pSelect, row / 4.0f); std::this_thread::sleep_for(std::chrono::milliseconds(400));
+        std::printf("detail: %s | %s | %s %s\n", disp(pDetName).c_str(), disp(pDetMeta).c_str(), disp(pDetL1).c_str(), disp(pDetL2).c_str());
+        CHECK(disp(pDetL1).find("backed up") != std::string::npos || disp(pDetL2).find("backed up") != std::string::npos, "backup warning in the detail panel");
+        press(pDetAct); std::this_thread::sleep_for(std::chrono::milliseconds(400));
+        std::printf("tap 1: %s\n", disp(pMessage).c_str());
+        CHECK(disp(pMessage).find("backed up") != std::string::npos, "first tap only warns");
+        press(pDetAct);
+        CHECK(waitText(pMessage, "skin installed", 60000), "skin installed (message: %s)", disp(pMessage).c_str());
+        std::string f;
+        store::readFile(jura + "/Plugin Skins - factory backup/jura_popout_images/bg_classic.png", f); CHECK(f == "FACTORY", "factory file backed up (%zu bytes)", f.size());
+        store::readFile(jura + "/Plugin Skins/jura_popout_images/bg_classic.png", f); CHECK(f.size() > 1000, "skin file written");
+        std::this_thread::sleep_for(std::chrono::milliseconds(300));
+        std::printf("after install: [%s] %s\n", disp(pDetRemove).c_str(), disp(pDetMeta).c_str());
+        snapshot("/tmp/storetest/snap_skins.json");
+        press(pDetRemove); std::this_thread::sleep_for(std::chrono::milliseconds(300));
+        press(pDetRemove); std::this_thread::sleep_for(std::chrono::milliseconds(1500));
+        std::printf("restore: %s\n", disp(pMessage).c_str());
+        store::readFile(jura + "/Plugin Skins/jura_popout_images/bg_classic.png", f); CHECK(f == "FACTORY", "factory file restored");
+        CHECK(access((jura + "/Plugin Skins/jura_popout_images/bg_delay.png").c_str(), F_OK) != 0, "files the skin added are gone");
+        fx->setParameter(fx, pView, 1.0f); std::this_thread::sleep_for(std::chrono::milliseconds(400));
+        std::printf("PRESETS view: %s / %s\n", disp(pDetName).c_str(), disp(pStatus).c_str());
+    }
     std::printf("host notifications: %d automate, %d display updates\n", gAutomate.load(), gUpdate.load());
     D(effMainsChanged, 0, 0); D(effClose);
     std::printf(fails ? "FAILURES %d\n" : "ALL OK\n", fails); return fails;

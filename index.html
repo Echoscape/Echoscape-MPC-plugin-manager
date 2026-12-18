@@ -128,6 +128,14 @@ img{display:block;max-width:100%}
 
 .sheet{position:fixed;z-index:41;top:0;right:0;bottom:0;width:min(460px,100vw);background:linear-gradient(180deg,rgba(16,18,34,.98),rgba(8,9,18,.98));border-left:1px solid var(--line);box-shadow:-30px 0 80px rgba(0,0,0,.6);transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column}
 .sheet.on{transform:none}
+.warnbox{border:1px solid rgba(255,84,104,.6);background:rgba(255,84,104,.1);border-radius:14px;padding:14px 16px;color:#ffd7dc;line-height:1.5}
+.warnbox b{color:#fff}
+.stepbox{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.stepbox h4{margin:0;font-family:var(--disp);letter-spacing:.12em;font-size:13px;color:var(--cy)}
+.check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;line-height:1.45}
+.check input{margin-top:4px;width:18px;height:18px;accent-color:var(--mg)}
+.pathok{color:var(--ok)} .pathbad{color:var(--warn)}
+.chip.k-skin{color:var(--mg);border-color:rgba(255,63,180,.5)} .chip.k-preset{color:var(--warn);border-color:rgba(255,207,74,.5)}
 .sheet header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
 .sheet header h3{margin:0;font-family:var(--disp);letter-spacing:.12em}
 .sheet .sc{padding:18px 20px;overflow:auto;display:flex;flex-direction:column;gap:14px;flex:1}
@@ -226,6 +234,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 
 <div class="scrim" id="scrim"></div>
 <div class="modal" id="product"></div>
+<div class="modal" id="packModal"></div>
 <div class="modal" id="guide"></div>
 <div class="modal" id="feedback" style="width:min(760px,94vw)"></div>
 <aside class="sheet" id="driveSheet"></aside>
@@ -446,14 +455,15 @@ function dockRender() {
   d.innerHTML = jobs.map(j => `<div class="line"><span class="nm">${esc(j.name)}</span><div class="prog"><i style="width:${(j.pct * 100).toFixed(1)}%"></i></div><span class="st">${esc(j.st)}</span></div>`).join('');
 }
 async function download(p, job) {
-  const r = await fetch(url(p.download.url)); if (!r.ok) throw new Error('Download failed (' + r.status + ')');
-  const total = +r.headers.get('content-length') || p.download.size; const rd = r.body.getReader(); const parts = []; let got = 0;
+  const d = p.downloadFull || p.download;            // the computer store also writes the Mac / Windows builds (MPC desktop software)
+  const r = await fetch(url(d.url)); if (!r.ok) throw new Error('Download failed (' + r.status + ')');
+  const total = +r.headers.get('content-length') || d.size; const rd = r.body.getReader(); const parts = []; let got = 0;
   for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; job.pct = 0.6 * got / total; job.st = fmtMB(got) + ' / ' + fmtMB(total); dockRender(); }
   const buf = await new Blob(parts).arrayBuffer();
   job.st = 'Checking…'; dockRender();
-  if (p.download.sha256 && crypto.subtle) {
+  if (d.sha256 && crypto.subtle) {
     const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))].map(b => b.toString(16).padStart(2, '0')).join('');
-    if (h !== p.download.sha256) throw new Error('The download is damaged (checksum mismatch). Try again.');
+    if (h !== d.sha256) throw new Error('The download is damaged (checksum mismatch). Try again.');
   }
   return buf;
 }
@@ -514,6 +524,186 @@ async function removePlugin(p) {
   await scanDrive(); if ($('#product').classList.contains('on')) openProduct(p.id);
 }
 
+/* ---------- skins and preset packs ---------- */
+// A pack is a zip of files for a target: a folder the user locates (skins: the instrument's own folder, written into
+// its "Plugin Skins"), a path inside an ECHOSCAPE plugin's folder, or a path from the drive's top folder.
+const BACKUP = 'Plugin Skins - factory backup';
+class FsaDir {                       // a folder picked in the browser
+  constructor(h) { this.h = h; this.name = h.name; }
+  async dir(path, create = false) { let d = this.h; for (const n of path) d = await d.getDirectoryHandle(n, { create }); return d; }
+  async exists(path) { try { const d = await this.dir(path.slice(0, -1)); try { await d.getFileHandle(path.at(-1)); return true; } catch (e) { await d.getDirectoryHandle(path.at(-1)); return true; } } catch (e) { return false; } }
+  async read(path) { const d = await this.dir(path.slice(0, -1)); return new Uint8Array(await (await (await d.getFileHandle(path.at(-1))).getFile()).arrayBuffer()); }
+  async write(path, bytes) { const d = await this.dir(path.slice(0, -1), true); const w = await (await d.getFileHandle(path.at(-1), { create: true })).createWritable(); await w.write(bytes); await w.close(); }
+  async remove(path) { const d = await this.dir(path.slice(0, -1)); await d.removeEntry(path.at(-1), { recursive: true }); }
+}
+class NativeDir {                    // a folder picked in the desktop app
+  constructor(p, name) { this.p = p; this.name = name; }
+  j(path) { return NATIVE.join(this.p, ...path); }
+  exists(path) { return NATIVE.exists(this.j(path)); }
+  read(path) { return NATIVE.readBytes(this.j(path)); }
+  write(path, bytes) { return NATIVE.write(this.j(path), bytes); }
+  remove(path) { return NATIVE.remove(this.j(path)); }
+}
+const P = {};                        // the open pack sheet: { id, dir, backup, checked }
+const packKey = id => 'echoscape-pack-' + id;
+function packInstalled(p) { try { return JSON.parse(localStorage.getItem(packKey(p.id)) || 'null'); } catch (e) { return null; } }
+function packCard(p) {
+  const inst = packInstalled(p), skin = p.type === 'skin';
+  return `<article class="card ${p.status !== 'available' ? 'soon' : ''}" data-open="${esc(p.id)}">
+    <div class="art">${p.tile ? `<img src="${esc(url(p.tile))}" alt="" loading="lazy">` : ''}${inst ? `<span class="state">${inst.version !== p.version ? 'UPDATE' : 'INSTALLED'}</span>` : ''}</div>
+    <div class="body">
+      <h3>${esc(p.name)} <span class="v">v${esc(p.version)}</span></h3>
+      <div class="chips"><span class="chip k-${skin ? 'skin' : 'preset'}">${skin ? 'skin' : 'presets'}</span>${p.vendor ? `<span class="chip">${esc(p.vendor)}</span>` : ''}${p.for ? `<span class="chip">for ${esc(p.for)}</span>` : ''}</div>
+      <div class="sum">${esc(p.summary)}</div>
+      <div class="foot"><span class="price free">${p.status === 'available' ? 'FREE' : ''}</span>${p.status === 'available' ? `<button class="btn sm pri" data-act="pack" data-id="${esc(p.id)}">${skin ? 'Install skin' : 'Install'}</button>` : `<button class="btn sm ghost" disabled>Coming soon</button>`}</div>
+    </div></article>`;
+}
+function renderPacks(kind) {
+  const list = packsFiltered(kind);
+  let html = kind === 'skins'
+    ? `<div class="section-h">MPC INSTRUMENT SKINS · ${list.length}</div><div class="box muted" style="margin-bottom:16px">ECHOSCAPE reskins for the MPC's own instruments. A skin replaces images in the instrument's <b>Plugin Skins</b> folder, so <b>back up the factory skin first</b>. The store also keeps a copy of every file it replaces and can put them back.</div>`
+    : `<div class="section-h">PRESET PACKS · ${list.length}</div>`;
+  html += list.length ? `<div class="grid">${list.map(packCard).join('')}</div>`
+    : `<div class="loader"><img src="assets/rabbit-glitch.jpg" alt=""><div>${kind === 'presets' && !S.q ? 'Preset packs are on the way. Check back soon.' : 'Nothing here.'}</div></div>`;
+  $('#content').innerHTML = html;
+}
+function targetText(p) {
+  const t = p.target || {};
+  if (t.mode === 'folder') return `${esc(t.folder)} / ${esc(t.path || '')}`;
+  if (t.mode === 'plugin') { const pl = byId(t.plugin); return `VST2 Plugins / ${esc(pl ? pl.folder : t.plugin)} / ${esc(t.path || '')}`; }
+  return `(drive) / ${esc(t.path || '')}`;
+}
+function openPack(id) {
+  const p = packById(id); if (!p) return;
+  if (P.id !== id) { P.id = id; P.dir = null; P.backup = false; P.checked = false; }
+  const skin = p.type === 'skin', t = p.target || {}, inst = packInstalled(p), locate = t.mode === 'folder';
+  const imgs = p.images && p.images.length ? p.images : (p.tile ? [p.tile] : []);
+  $('#packModal').innerHTML = `<button class="iconbtn x" data-close>✕</button>
+   <div class="pp">
+    <div class="gal"><div class="main"><img src="${esc(url(imgs[0] || ''))}" alt=""></div></div>
+    <div class="pinfo">
+      <div class="chips"><span class="chip k-${skin ? 'skin' : 'preset'}">${skin ? 'MPC instrument skin' : 'preset pack'}</span>${p.vendor ? `<span class="chip">${esc(p.vendor)}</span>` : ''}</div>
+      <h2>${esc(p.name)}${skin ? ' skin' : ''}</h2>
+      <div class="sum">${esc(p.summary)}</div>
+      <dl class="specs"><dt>Version</dt><dd>${esc(p.version)}${inst ? ` <span class="muted">(installed: ${esc(inst.version)})</span>` : ''}</dd>
+        <dt>Size</dt><dd>${p.download ? fmtMB(p.download.size) + ' · ' + p.download.files + ' files' : '-'}</dd><dt>Installs into</dt><dd class="pathline">${targetText(p)}</dd></dl>
+      ${skin ? `<div class="warnbox">⚠ <b>Only install this skin if you have the factory ${esc(p.instrument || p.name)} skin backed up.</b> Before you go on, copy the instrument's original <b>Plugin Skins</b> folder somewhere safe (a computer or another drive). Installing replaces files in it, and an Akai update or reinstall may be the only other way to get the originals back.</div>` : ''}
+      ${!canInstall() ? `<div class="box muted">Installing needs Chrome or Edge on a computer, or the desktop app. You can still download the zip and copy its contents by hand.</div>` : `
+      ${locate ? `<div class="stepbox"><h4>1 · LOCATE THE ${esc((p.instrument || p.name).toUpperCase())} FOLDER</h4>
+        <div class="muted">On your MPC's drive or in the MPC software's content folder, find the folder named <b class="pathline">${esc(t.folder)}</b> (the one that holds <b>Plugin Skins</b>) and pick it.</div>
+        <div><button class="btn sec sm" data-act="packpick">📁 Locate folder…</button> <span id="packDirTxt" class="pathline">${P.dir ? `<span class="pathok">✓ ${esc(P.dir.name)}</span>` : ''}</span></div></div>` : ''}
+      ${skin ? `<div class="stepbox"><h4>${locate ? '2' : '1'} · BACKUP</h4>
+        <label class="check"><input type="checkbox" id="packOk" ${P.checked ? 'checked' : ''}><span>I have a backup of the factory ${esc(p.instrument || p.name)} skin (its original <b>Plugin Skins</b> folder).</span></label>
+        <label class="check"><input type="checkbox" id="packKeep" checked><span>Also keep a copy of every file this skin replaces in <b class="pathline">${BACKUP}</b>, inside the instrument folder, so it can be put back with <b>Restore factory skin</b>.</span></label></div>` : ''}
+      <div class="actions"><button class="btn pri" id="packGo" data-act="packinstall">${inst ? 'Reinstall' : 'Install'}${skin ? ' skin' : ''}</button>
+        <button class="btn danger" id="packRestore" data-act="packrestore" style="display:${P.backup ? '' : 'none'}">Restore factory skin</button>
+        ${p.download ? `<a class="btn sec" href="${esc(url(p.download.url))}" download>⤓ Zip</a>` : ''}
+        ${p.tip ? `<a class="btn sec" href="${esc(p.tip)}" target="_blank" rel="noopener">♥ Tip on Ko-fi</a>` : ''}</div>`}
+      <div class="actions"><button class="btn ghost sm" data-fb="bug" data-id="${esc(p.id)}">🐞 Report a bug</button><button class="btn ghost sm" data-fb="feedback" data-id="${esc(p.id)}">💬 Feedback</button></div>
+    </div></div>`;
+  openLayer('#packModal'); packSync();
+}
+function packSync() {
+  const p = packById(P.id); if (!p) return;
+  const ok = $('#packOk'); if (ok) P.checked = ok.checked;
+  const go = $('#packGo'); if (!go) return;
+  const needDir = (p.target || {}).mode === 'folder';
+  go.disabled = S.busy || (needDir && !P.dir) || (p.type === 'skin' && !P.checked);
+}
+async function packPick() {
+  const p = packById(P.id); if (!p) return;
+  const want = p.target.folder;
+  let dir = null;
+  try {
+    if (NATIVE) { const r = await NATIVE.pickTarget(`Choose the "${want}" folder`); if (!r) return; dir = new NativeDir(r.path, r.name); }
+    else if (window.showDirectoryPicker) dir = new FsaDir(await window.showDirectoryPicker({ id: 'pack-' + p.id, mode: 'readwrite' }));
+    else return openGuide('browser');
+  } catch (e) { if (e.name !== 'AbortError') toast('Could not open that folder: ' + esc(e.message), 'err'); return; }
+  const sub = (p.target.path || '').split('/').filter(Boolean);
+  if (dir.name.toLowerCase() === 'plugin skins') return toast(`That is the Plugin Skins folder itself. Pick the folder above it: <b>${esc(want)}</b>.`, 'err');
+  const hasSub = !sub.length || await dir.exists(sub);
+  if (dir.name.toLowerCase() !== want.toLowerCase()) {
+    if (!hasSub) return toast(`"${esc(dir.name)}" is not the ${esc(p.instrument || p.name)} folder (it has no ${esc(sub.join('/'))} folder). Look for <b>${esc(want)}</b>.`, 'err');
+    if (!confirm(`This folder is named "${dir.name}", not "${want}".\n\nIt does have a "${sub.join('/')}" folder. Install the ${p.name} skin here anyway?`)) return;
+  } else if (!hasSub && p.type === 'skin' && !confirm(`"${dir.name}" has no "Plugin Skins" folder yet. Create it and install the skin?`)) return;
+  P.dir = dir; P.backup = await dir.exists([BACKUP, 'backup.json']);
+  openPack(p.id);
+  toast(P.backup ? 'Found an earlier factory backup in this folder. It is kept as it is.' : 'Folder found. Tick the backup box, then Install.');
+}
+async function packDest(p) {
+  const t = p.target || {}, sub = (t.path || '').split('/').filter(Boolean);
+  if (t.mode === 'folder') return { dir: P.dir, sub };
+  if (!await ensureDrive()) return null;
+  if (t.mode === 'plugin') {
+    const pl = byId(t.plugin); const folder = pl ? pl.folder : t.plugin;
+    if (!S.installed.get(folder)) { toast(`Install ${esc(pl ? pl.name : t.plugin)} first: this pack goes inside its folder.`, 'err'); return null; }
+    return { drive: true, sub: [folder, ...sub] };
+  }
+  if (S.drive.rootIsVst) { toast('This pack goes to the top of the drive. Pick the drive itself (not its VST2 Plugins folder) under Drive.', 'err'); return null; }
+  return { root: true, sub };
+}
+async function packInstall() {
+  const p = packById(P.id); if (!p || S.busy) return;
+  const dest = await packDest(p); if (!dest) return;
+  const skin = p.type === 'skin', keep = skin && $('#packKeep') && $('#packKeep').checked;
+  if (skin && !P.checked) return toast('Tick the box to confirm you have the factory skin backed up.', 'err');
+  // writer for the destination
+  const io = dest.dir ? dest.dir : {
+    exists: async path => { try { await (dest.root ? NATIVE ? NATIVE.readText(NATIVE.join(S.drive.rootPath, ...path)) : null : S.drive.readText(path)); return true; } catch (e) { return false; } },
+    write: (path, b) => dest.root ? (NATIVE ? NATIVE.write(NATIVE.join(S.drive.rootPath, ...path), b) : new FsaDir(S.drive.root).write(path, b)) : S.drive.write(path, b),
+  };
+  S.busy = true; packSync(); jobs.length = 0; const job = { id: p.id, name: p.name + (skin ? ' skin' : ''), pct: 0, st: 'Downloading' }; jobs.push(job); dockRender();
+  try {
+    const buf = await download(p, job), zip = readZip(buf);
+    const files = zip.files.filter(f => !f.name.endsWith('/'));
+    const prefix = skin ? 'Plugin Skins/' : '';
+    if (skin && files.some(f => !f.name.startsWith(prefix))) throw new Error('Unexpected file in the skin zip.');
+    const rels = files.map(f => safeParts(f.name.slice(prefix.length)));
+    // 1. keep the files this skin replaces (only the first time: a later backup would hold a skin, not the factory files)
+    if (keep && dest.dir && !await dest.dir.exists([BACKUP, 'backup.json'])) {
+      const saved = [], added = [];
+      for (let i = 0; i < rels.length; i++) {
+        const target = [...dest.sub, ...rels[i]];
+        if (await dest.dir.exists(target)) { await dest.dir.write([BACKUP, ...rels[i]], await dest.dir.read(target)); saved.push(rels[i].join('/')); }
+        else added.push(rels[i].join('/'));
+        job.pct = 0.6 + 0.2 * (i + 1) / rels.length; job.st = `Backing up ${saved.length}`; if (i % 8 === 0) dockRender();
+      }
+      await dest.dir.write([BACKUP, 'backup.json'], new TextEncoder().encode(JSON.stringify({ made: new Date().toISOString(), by: 'ECHOSCAPE Plugin Store',
+        note: 'Factory files replaced by the ECHOSCAPE ' + p.name + ' skin. "Restore factory skin" in the store copies them back into Plugin Skins.',
+        folder: dest.sub.join('/'), saved, added }, null, 1)));
+      P.backup = true;
+    }
+    // 2. write the pack
+    for (let i = 0; i < files.length; i++) {
+      await io.write([...dest.sub, ...rels[i]], await zip.data(files[i]));
+      job.pct = (keep ? 0.8 : 0.6) + (keep ? 0.2 : 0.4) * (i + 1) / files.length; job.st = `Writing ${i + 1}/${files.length}`; if (i % 8 === 0 || i === files.length - 1) dockRender();
+    }
+    localStorage.setItem(packKey(p.id), JSON.stringify({ version: p.version, where: dest.dir ? dest.dir.name : dest.sub.join('/'), at: Date.now() }));
+    if (skin && dest.dir && await dest.dir.exists([BACKUP, 'backup.json']))   // so the MPC's store sees the skin too
+      await dest.dir.write([BACKUP, 'skin.json'], new TextEncoder().encode(JSON.stringify({ id: p.id, version: p.version })));
+    job.pct = 1; job.st = 'Installed ✓'; dockRender();
+    toast(skin ? `${esc(p.name)} skin installed. Reload ${esc(p.instrument || p.name)} on the MPC to see it.` : `${esc(p.name)} installed.`, 'okk');
+  } catch (e) { job.st = 'Failed'; dockRender(); toast(esc(p.name) + ': ' + esc(e.message), 'err'); }
+  S.busy = false; setTimeout(() => { if (!S.busy) { jobs.length = 0; dockRender(); } }, 5000);
+  openPack(p.id); render();
+}
+async function packRestore() {
+  const p = packById(P.id); if (!p || !P.dir || S.busy) return;
+  let info;
+  try { info = JSON.parse(new TextDecoder().decode(await P.dir.read([BACKUP, 'backup.json']))); } catch (e) { return toast('No factory backup in this folder.', 'err'); }
+  if (!confirm(`Put the ${info.saved.length} factory files back into ${P.dir.name} / ${info.folder}` + (info.added.length ? ` and remove the ${info.added.length} files the skin added` : '') + '?\n\nThe backup folder is kept.')) return;
+  S.busy = true;
+  try {
+    const sub = (info.folder || 'Plugin Skins').split('/').filter(Boolean);
+    for (const r of info.saved) { const parts = safeParts(r); await P.dir.write([...sub, ...parts], await P.dir.read([BACKUP, ...parts])); }
+    for (const r of info.added) { try { await P.dir.remove([...sub, ...safeParts(r)]); } catch (e) { /* already gone */ } }
+    try { await P.dir.remove([BACKUP, 'skin.json']); } catch (e) { /* none */ }
+    localStorage.removeItem(packKey(p.id));
+    toast(`Factory ${esc(p.instrument || p.name)} skin restored. Reload the instrument on the MPC.`, 'okk');
+  } catch (e) { toast('Restore failed: ' + esc(e.message), 'err'); }
+  S.busy = false; openPack(p.id); render();
+}
+
 /* ---------- rendering ---------- */
 function actionBtn(p, big) {
   const st = stateOf(p), cls = big ? 'btn' : 'btn sm';
@@ -536,7 +726,13 @@ function card(p) {
       <div class="foot"><span class="price ${(!p.price || p.price === 'free') ? 'free' : ''}">${st.s === 'soon' ? '' : esc(priceLabel(p))}</span>${actionBtn(p)}</div>
     </div></article>`;
 }
-const TABS = [['all', 'All'], ['instrument', 'Instruments'], ['effect', 'Effects'], ['installed', 'On my drive'], ['updates', 'Updates'], ['soon', 'Coming soon']];
+const TABS = [['all', 'All'], ['instrument', 'Instruments'], ['effect', 'Effects'], ['skins', 'Skins'], ['presets', 'Preset packs'], ['installed', 'On my drive'], ['updates', 'Updates'], ['soon', 'Coming soon']];
+const packs = kind => (kind === 'skins' ? S.cat.skins : S.cat.presetPacks) || [];
+const packById = id => [...packs('skins'), ...packs('presets')].find(p => p.id === id);
+function packsFiltered(kind) {
+  const q = S.q.trim().toLowerCase();
+  return packs(kind).filter(p => !q || (p.name + ' ' + p.summary + ' ' + (p.tags || []).join(' ') + ' ' + (p.vendor || '') + ' skin preset').toLowerCase().includes(q));
+}
 function filtered(tab) {
   const q = S.q.trim().toLowerCase();
   return plugins().filter(p => {
@@ -552,7 +748,8 @@ function filtered(tab) {
 function render() {
   if (!S.cat) return;
   if (location.hash === '#contact') { updateDriveBtn(); return; }
-  $('#tabs').innerHTML = TABS.map(([k, l]) => { const n = filtered(k).length; return (k === 'updates' && !n) ? '' : `<button data-tab="${k}" class="${S.tab === k ? 'on' : ''}">${l}<span class="n">${n}</span></button>`; }).join('');
+  $('#tabs').innerHTML = TABS.map(([k, l]) => { const n = (k === 'skins' || k === 'presets') ? packsFiltered(k).length : filtered(k).length; return (k === 'updates' && !n) ? '' : `<button data-tab="${k}" class="${S.tab === k ? 'on' : ''}">${l}<span class="n">${n}</span></button>`; }).join('');
+  if (S.tab === 'skins' || S.tab === 'presets') { renderPacks(S.tab); updateDriveBtn(); return; }
   const list = filtered(S.tab);
   let html = '';
   if (S.tab === 'all' && !S.q) {
@@ -615,7 +812,7 @@ function openProduct(id) {
   openLayer('#product');
 }
 function openLayer(sel) { $('#scrim').classList.add('on'); $(sel).classList.add('on'); }
-function closeLayers() { $('#scrim').classList.remove('on'); for (const s of ['#product', '#guide', '#driveSheet', '#feedback']) $(s).classList.remove('on'); }
+function closeLayers() { $('#scrim').classList.remove('on'); for (const s of ['#product', '#packModal', '#guide', '#driveSheet', '#feedback']) $(s).classList.remove('on'); }
 
 function renderDriveSheet() {
   const d = S.drive, el = $('#driveSheet');
@@ -804,10 +1001,15 @@ document.addEventListener('click', async e => {
     case 'copymail': try { await navigator.clipboard.writeText((S.cat.store.feedbackEmail) || 'ThumperMusic86@gmail.com'); toast('Email address copied.', 'okk'); } catch (err) { prompt('Email address:', S.cat.store.feedbackEmail); } return;
     case 'guide': e.preventDefault(); closeLayers(); return openGuide();
     case 'guide-browser': closeLayers(); return openGuide('browser');
+    case 'pack': return openPack(t.dataset.id);
+    case 'packpick': return packPick();
+    case 'packinstall': return packInstall();
+    case 'packrestore': return packRestore();
     case 'chopfolder': try { await S.drive.mkdirRoot('Chop Lab Samples'); toast('Made "Chop Lab Samples" on the drive. Drop your WAVs in it.', 'okk'); } catch (err) { toast(esc(err.message), 'err'); } return;
   }
-  if (t.dataset.open) openProduct(t.dataset.open);
+  if (t.dataset.open) { if (packById(t.dataset.open)) openPack(t.dataset.open); else openProduct(t.dataset.open); }
 });
+document.addEventListener('change', e => { if (e.target.id === 'packOk' || e.target.id === 'packKeep') packSync(); });
 $('#driveBtn').onclick = () => { renderDriveSheet(); openLayer('#driveSheet'); };
 $('#guideBtn').onclick = () => openGuide();
 $('#fbBtn').onclick = () => openFeedback('bug');

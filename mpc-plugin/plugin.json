@@ -1,7 +1,7 @@
 {
   "name": "Plugin Store",
   "manufacturer": "ECHOSCAPE",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "format": "vst2",
   "kind": "effect",
   "uid": "EcPS",
@@ -10,7 +10,7 @@
   "numOutputs": 2,
   "file32": "VST/plugin-store-arm32.so",
   "file64": "VST/plugin-store-arm64.so",
-  "description": "Browse ECHOSCAPE plugins and install, update or remove them over Wi-Fi, right on the MPC. Its CONTACT page has a QR code for feedback and bug reports.",
+  "description": "Browse ECHOSCAPE plugins, MPC instrument skins and preset packs, and install, update or remove them over Wi-Fi, right on the MPC. Skins keep a backup of the factory files they replace and can restore them. Its CONTACT page has a QR code for feedback and bug reports.",
   "author": "ECHOSCAPE",
   "url": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager",
   "license": "MIT"

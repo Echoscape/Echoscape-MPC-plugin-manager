@@ -4,7 +4,8 @@
 // Copyright (c) 2026 ECHOSCAPE
 //
 // A worker thread fetches catalog.json from GitHub, reads which ECHOSCAPE plugins are in this drive's
-// "VST2 Plugins" folder, and installs / updates / removes plugin folders there:
+// "VST2 Plugins" folder, and installs / updates / removes plugin folders there (the MPC build of each plugin:
+// the catalog's "download" zip holds no desktop builds, and any that turn up are skipped):
 //   download (HTTPS, certificate checked) -> SHA-256 must match the catalog -> unzip in memory ->
 //   each file written as <name>.part and renamed over the old one (a plugin that is loaded keeps
 //   working) -> plugin.json written last.
@@ -23,6 +24,7 @@
 #include <cstdio>
 #include <cstring>
 #include <functional>
+#include <map>
 #include <mutex>
 #include <string>
 #include <thread>
@@ -52,6 +54,8 @@ enum : int {
     pStatus, pMessage, pPageTxt, pOnline, pUpdTxt, pDetSelected,
     kNumParams
 };
+// Views (the View parameter)
+enum : int { vDiscover = 0, vInstalled, vUpdates, vSkins, vPresets, kNumViews };
 // Button looks (film-strip frames of the action buttons)
 enum : int { stHidden = 0, stInstall, stUpdate, stInstalled, stWorking, stSoon, stGet, kNumStates };
 
@@ -62,6 +66,9 @@ inline bool isTextParam(int i)
 
 struct Item {
     std::string id, name, kind, category, version, summary, status, folder, url, sha256, price, buy;
+    // skins and preset packs: type "skin" / "preset"; target mode "folder" (located by name), "plugin" or "drive"
+    std::string type = "plugin", tMode, tFolder, tPath, tPlugin, instrument, where;   // where: the folder found on this MPC
+    bool writable = true, hasBackup = false;
     size_t size = 0; int thumb = 1;           // frame in the thumbnail strips (1 = generic ECHOSCAPE tile)
     std::string instVersion; bool installed = false;
     bool available() const { return status == "available" && !url.empty(); }
@@ -121,6 +128,17 @@ inline void removeTree(const std::string& p)
         rmdir(p.c_str());
     } else std::remove(p.c_str());
 }
+inline bool copyFile(const std::string& from, const std::string& to)
+{
+    std::string d; if (!readFile(from, d)) return false;
+    return writeFileAtomic(to, (const uint8_t*)d.data(), d.size());
+}
+inline bool isDir(const std::string& p) { struct stat st; return stat(p.c_str(), &st) == 0 && S_ISDIR(st.st_mode); }
+inline bool isFile(const std::string& p) { struct stat st; return stat(p.c_str(), &st) == 0 && S_ISREG(st.st_mode); }
+inline std::string lower(std::string s) { for (auto& c : s) c = (char)std::tolower((unsigned char)c); return s; }
+inline std::string jsonEsc(const std::string& s) { std::string o; for (char c : s) { if (c == '"' || c == '\\') o += '\\'; o += c; } return o; }
+constexpr const char* kBackup = "Plugin Skins - factory backup";
+
 inline std::string hex(const uint8_t* d, size_t n) { static const char* h = "0123456789abcdef"; std::string s; for (size_t i = 0; i < n; ++i) { s += h[d[i] >> 4]; s += h[d[i] & 15]; } return s; }
 inline std::string fmtSize(size_t b) { char t[32]; if (b >= 1000000) std::snprintf(t, sizeof t, "%.1f MB", b / 1e6); else std::snprintf(t, sizeof t, "%zu KB", std::max<size_t>(1, b / 1000)); return t; }
 inline std::string upper(std::string s) { for (auto& c : s) c = (char)std::toupper((unsigned char)c); return s; }
@@ -221,6 +239,19 @@ private:
             for (int k = 0; k < kNumThumbs; ++k) if (it.id == kThumbIds[k]) it.thumb = k + 2;
             items.push_back(it);
         }
+        for (const char* key : { "skins", "presetPacks" }) {
+            if (cat[key].t != J::Arr) continue;
+            for (auto& p : cat[key].a) {
+                Item it; it.id = p["id"].str(); it.name = p["name"].str(it.id); it.type = p["type"].str(std::string(key) == "skins" ? "skin" : "preset");
+                it.kind = it.type == "skin" ? "skin" : "presets"; it.instrument = p["instrument"].str(it.name); it.category = p["vendor"].str(p["for"].str());
+                it.version = p["version"].str("1.0.0"); it.summary = p["summary"].str(); it.status = p["status"].str("available");
+                it.url = p["download"]["url"].str(); it.sha256 = p["download"]["sha256"].str(); it.size = (size_t)p["download"]["size"].num();
+                it.tMode = p["target"]["mode"].str("folder"); it.tFolder = p["target"]["folder"].str(); it.tPath = p["target"]["path"].str();
+                it.tPlugin = p["target"]["plugin"].str(); it.price = p["price"].str("free");
+                for (int k = 0; k < kNumThumbs; ++k) if (it.id == kThumbIds[k]) it.thumb = k + 2;
+                items.push_back(it);
+            }
+        }
         if (items.empty()) return false;
         std::lock_guard<std::mutex> lk(dm_); items_ = std::move(items); return true;
     }
@@ -238,8 +269,13 @@ private:
             }
             closedir(d);
         }
+        std::vector<Item> packs; { std::lock_guard<std::mutex> lk(dm_); for (auto& it : items_) if (it.type != "plugin") packs.push_back(it); }
+        for (auto& it : packs) locatePack(it);          // file system work outside the lock
         std::lock_guard<std::mutex> lk(dm_);
-        for (auto& it : items_) { it.installed = false; it.instVersion.clear(); for (auto& f : found) if (f.first == it.folder) { it.installed = true; it.instVersion = f.second; } }
+        for (auto& it : items_) {
+            if (it.type != "plugin") { for (auto& pk : packs) if (pk.id == it.id) { it.where = pk.where; it.writable = pk.writable; it.hasBackup = pk.hasBackup; it.installed = pk.installed; it.instVersion = pk.instVersion; } continue; }
+            it.installed = false; it.instVersion.clear(); for (auto& f : found) if (f.first == it.folder) { it.installed = true; it.instVersion = f.second; }
+        }
         // ECHOSCAPE folders that the catalog no longer lists still show under INSTALLED
         for (size_t k = 0; k < found.size(); ++k) {
             bool known = false; for (auto& it : items_) if (it.folder == found[k].first) known = true;
@@ -249,6 +285,124 @@ private:
             items_.push_back(it);
         }
     }
+    // ---- skins and preset packs -----------------------------------------------------------
+    // Where to look for an instrument's folder: this drive's top folder, every mounted drive, the MPC's own
+    // content folders, plus ECHOSCAPE_STORE_SEARCH (":"-separated, for tests).
+    std::vector<std::string> searchRoots()
+    {
+        std::vector<std::string> r;
+        auto add = [&](const std::string& p) { if (isDir(p) && std::find(r.begin(), r.end(), p) == r.end()) r.push_back(p); };
+        if (const char* e = std::getenv("ECHOSCAPE_STORE_SEARCH")) { std::string s = e, cur; for (char c : s + ":") { if (c == ':') { if (!cur.empty()) add(cur); cur.clear(); } else cur += c; } }
+        add(vst2_.substr(0, vst2_.find_last_of('/')));
+        for (const char* m : { "/media", "/mnt", "/run/media" })
+            if (DIR* d = opendir(m)) { while (dirent* e = readdir(d)) { std::string n = e->d_name; if (n[0] != '.') add(std::string(m) + "/" + n); } closedir(d); }
+        for (const char* m : { "/usr/share/Akai", "/opt/Akai", "/Akai" }) add(m);
+        return r;
+    }
+    std::string findFolder(const std::string& name)
+    {
+        auto hit = found_.find(lower(name));
+        if (hit != found_.end() && isDir(hit->second)) return hit->second;
+        const std::string want = lower(name); int budget = 30000;
+        std::vector<std::pair<std::string, int>> q;
+        for (auto& r : searchRoots()) q.push_back({ r, 0 });
+        for (size_t i = 0; i < q.size() && budget > 0; ++i) {
+            DIR* d = opendir(q[i].first.c_str()); if (!d) continue;
+            while (dirent* e = readdir(d)) {
+                std::string n = e->d_name; if (n.empty() || n[0] == '.' || --budget <= 0) continue;
+                const std::string p = q[i].first + "/" + n;
+                if (!isDir(p)) continue;
+                if (lower(n) == want) { closedir(d); found_[want] = p; return p; }
+                if (q[i].second < 5 && n != "Plugin Skins" && n != kBackup) q.push_back({ p, q[i].second + 1 });
+            }
+            closedir(d);
+        }
+        return "";
+    }
+    // the folder a pack's files go into
+    std::string packDest(const Item& it)
+    {
+        if (it.tMode == "folder") return it.where.empty() ? "" : it.where + (it.tPath.empty() ? "" : "/" + it.tPath);
+        if (it.tMode == "plugin") {
+            std::string folder; { std::lock_guard<std::mutex> lk(dm_); for (auto& p : items_) if (p.id == it.tPlugin) folder = p.folder; }
+            return folder.empty() ? "" : vst2_ + "/" + folder + (it.tPath.empty() ? "" : "/" + it.tPath);
+        }
+        return vst2_.substr(0, vst2_.find_last_of('/')) + (it.tPath.empty() ? "" : "/" + it.tPath);
+    }
+    std::string markerOf(const Item& it)
+    {
+        if (it.type == "skin") return it.where + "/" + kBackup + "/skin.json";
+        const std::string d = packDest(it); return d.empty() ? "" : d + "/.echoscape-" + it.id + ".json";
+    }
+    void locatePack(Item& it)
+    {
+        it.installed = false; it.instVersion.clear(); it.hasBackup = false; it.writable = true;
+        if (it.tMode == "folder") it.where = findFolder(it.tFolder);
+        else it.where = packDest(it);
+        if (it.where.empty()) return;
+        it.writable = access(it.where.c_str(), W_OK) == 0;
+        if (it.type == "skin") it.hasBackup = isFile(it.where + "/" + kBackup + "/backup.json");
+        std::string m; J j;
+        if (readFile(markerOf(it), m) && parseJson(m, j) && j["id"].str() == it.id) { it.installed = true; it.instVersion = j["version"].str("0"); }
+    }
+    std::string writePack(const Item& it, const std::vector<uint8_t>& zip)
+    {
+        std::vector<ZipEntry> es; std::string err;
+        if (!readZip(zip, es, err)) return err;
+        const bool skin = it.type == "skin";
+        const std::string prefix = skin ? "Plugin Skins/" : "", dest = packDest(it);
+        if (dest.empty()) return "Could not find where this goes.";
+        std::vector<std::string> rels;
+        for (auto& e : es) {
+            if (e.name.back() == '/') continue;
+            if (e.name.compare(0, prefix.size(), prefix) != 0) return "Unexpected file in the zip: " + e.name;
+            std::string rel = e.name.substr(prefix.size());
+            if (rel.find("..") != std::string::npos || rel.empty() || rel[0] == '/' || rel.find('\\') != std::string::npos) return "Unsafe path in the zip.";
+            rels.push_back(rel);
+        }
+        // skins: first keep every factory file the skin replaces (only once: a later backup would hold a skin)
+        if (skin && !isFile(it.where + "/" + kBackup + "/backup.json")) {
+            std::string saved, added; int n = 0;
+            for (auto& r : rels) {
+                const std::string f = dest + "/" + r;
+                if (isFile(f)) { if (!copyFile(f, it.where + "/" + kBackup + "/" + r)) return "Could not back up " + r + " (is the drive full or read-only?)"; saved += std::string(n++ ? "," : "") + "\"" + jsonEsc(r) + "\""; }
+                else added += std::string(added.empty() ? "" : ",") + "\"" + jsonEsc(r) + "\"";
+            }
+            const std::string bj = "{\"by\":\"ECHOSCAPE Plugin Store (MPC)\",\"folder\":\"" + jsonEsc(it.tPath) + "\",\"saved\":[" + saved + "],\"added\":[" + added + "]}";
+            if (!writeFileAtomic(it.where + "/" + kBackup + "/backup.json", (const uint8_t*)bj.data(), bj.size())) return "Could not write the backup.";
+        }
+        std::vector<uint8_t> data; size_t k = 0; std::string list;
+        for (auto& e : es) {
+            if (e.name.back() == '/') continue;
+            const std::string& rel = rels[k++];
+            if (!unzipEntry(zip, e, data)) return "Could not unpack " + rel;
+            if (!writeFileAtomic(dest + "/" + rel, data.data(), data.size())) return "Could not write to " + (skin ? it.instrument : std::string("the drive")) + " (is it full or read-only?)";
+            if (!skin) list += std::string(list.empty() ? "" : ",") + "\"" + jsonEsc(rel) + "\"";
+        }
+        const std::string mk = "{\"id\":\"" + jsonEsc(it.id) + "\",\"version\":\"" + jsonEsc(it.version) + "\",\"files\":[" + list + "]}";
+        writeFileAtomic(markerOf(it), (const uint8_t*)mk.data(), mk.size());
+        sync();
+        return "";
+    }
+    // skins: put the factory files back; preset packs: delete the pack's files
+    std::string undoPack(const Item& it)
+    {
+        if (it.type == "skin") {
+            std::string bj; J j;
+            if (!readFile(it.where + "/" + kBackup + "/backup.json", bj) || !parseJson(bj, j)) return "No factory backup in " + it.instrument + "'s folder.";
+            const std::string dest = it.where + "/" + (j["folder"].str().empty() ? std::string("Plugin Skins") : j["folder"].str());
+            for (auto& r : j["saved"].a) if (!copyFile(it.where + "/" + kBackup + "/" + r.str(), dest + "/" + r.str())) return "Could not restore " + r.str();
+            for (auto& r : j["added"].a) std::remove((dest + "/" + r.str()).c_str());
+            std::remove((it.where + "/" + kBackup + "/skin.json").c_str());
+        } else {
+            std::string m; J j; const std::string d = packDest(it);
+            if (!readFile(markerOf(it), m) || !parseJson(m, j)) return "This pack is not on the drive.";
+            for (auto& r : j["files"].a) std::remove((d + "/" + r.str()).c_str());
+            std::remove(markerOf(it).c_str());
+        }
+        sync(); return "";
+    }
+
     bool refreshCatalog()
     {
         { std::lock_guard<std::recursive_mutex> rl(rm_); setText(pStatus, "CONNECTING..."); setVal(pOnline, 0); }
@@ -271,9 +425,12 @@ private:
         std::lock_guard<std::mutex> lk(dm_); std::vector<Item> v;
         const int view = view_.load();
         for (auto& it : items_) {
-            if (view == 1 && !it.installed) continue;
-            if (view == 2 && !it.update()) continue;
-            if (it.id == "plugin-store" && view == 0 && it.installed && !it.update()) continue;   // don't sell the store to itself
+            if (view == vDiscover && it.type != "plugin") continue;
+            if (view == vSkins && it.type != "skin") continue;
+            if (view == vPresets && it.type != "preset") continue;
+            if (view == vInstalled && !it.installed) continue;
+            if (view == vUpdates && !it.update()) continue;
+            if (it.id == "plugin-store" && view == vDiscover && it.installed && !it.update()) continue;   // don't sell the store to itself
             v.push_back(it);
         }
         std::stable_sort(v.begin(), v.end(), [](const Item& a, const Item& b) { return (a.status == "coming-soon") < (b.status == "coming-soon"); });
@@ -283,6 +440,7 @@ private:
     {
         if (busyId_ == it.id) return stWorking;
         if (it.status == "coming-soon") return stSoon;
+        if (it.type != "plugin" && (it.where.empty() || !it.writable)) return stSoon;   // instrument / plugin not found here
         if (it.update()) return stUpdate;
         if (it.installed) return stInstalled;
         if (it.paid()) return stGet;
@@ -292,11 +450,11 @@ private:
     {
         switch (st) {
             case stWorking: return busyText_;
-            case stSoon: return "SOON";
+            case stSoon: return it.type == "plugin" || it.status == "coming-soon" ? "SOON" : (it.where.empty() ? "NOT FOUND" : "READ-ONLY");
             case stUpdate: return "UPDATE " + it.version;
-            case stInstalled: return "INSTALLED";
+            case stInstalled: return it.type == "plugin" ? "INSTALLED" : "REINSTALL";
             case stGet: return "GET IT";
-            default: return "INSTALL";
+            default: return armId_ == it.id ? "TAP AGAIN" : "INSTALL";
         }
     }
     static std::vector<std::string> wrap(const std::string& s, size_t width, size_t lines)
@@ -320,8 +478,12 @@ private:
         std::snprintf(b, sizeof b, "%d / %d", page + 1, pages); setText(pPageTxt, b);
         int updates = 0; { std::lock_guard<std::mutex> lk(dm_); for (auto& it : items_) if (it.update()) ++updates; }
         setText(pUpdTxt, updates ? std::to_string(updates) : "");
-        int avail = 0; { std::lock_guard<std::mutex> lk(dm_); for (auto& it : items_) if (it.available()) ++avail; }
-        std::snprintf(b, sizeof b, "%s · %d PLUGINS", online_ ? "ONLINE" : "OFFLINE", avail); setText(pStatus, b);
+        int avail = 0, nsk = 0, npk = 0; { std::lock_guard<std::mutex> lk(dm_); for (auto& it : items_) if (it.available()) { if (it.type == "skin") ++nsk; else if (it.type == "preset") ++npk; else ++avail; } }
+        const int vw = view_.load();
+        if (vw == vSkins) std::snprintf(b, sizeof b, "%s · %d SKINS", online_ ? "ONLINE" : "OFFLINE", nsk);
+        else if (vw == vPresets) std::snprintf(b, sizeof b, "%s · %d PACKS", online_ ? "ONLINE" : "OFFLINE", npk);
+        else std::snprintf(b, sizeof b, "%s · %d PLUGINS", online_ ? "ONLINE" : "OFFLINE", avail);
+        setText(pStatus, b);
         setVal(pOnline, online_ ? 1.f : 0.f);
         for (int r = 0; r < kRows; ++r) {
             const size_t k = (size_t)(page * kRows + r);
@@ -330,7 +492,7 @@ private:
             std::string kind = it.kind.empty() ? "" : (char)std::toupper((unsigned char)it.kind[0]) + it.kind.substr(1);
             std::string info = kind + "  ·  v" + (it.installed && it.update() ? it.instVersion + " > " + it.version : it.version);
             if (it.size) info += "  ·  " + fmtSize(it.size);
-            if (!it.category.empty() && upper(it.category) != upper(it.kind)) info += "  ·  " + it.category;
+            if (it.type == "plugin" && !it.category.empty() && upper(it.category) != upper(it.kind)) info += "  ·  " + it.category;
             setText(pRowName0 + r, it.name); setText(pRowInfo0 + r, info); setText(pRowAct0 + r, caption(it, st));
             setVal(pRowState0 + r, (float)st); setVal(pRowThumb0 + r, (float)it.thumb);
         }
@@ -343,26 +505,47 @@ private:
             setVal(pDetThumb, (float)it.thumb); setText(pDetName, it.name);
             std::string meta = it.installed ? "On this drive: v" + it.instVersion : "Not on this drive";
             if (it.available()) meta += "   ·   Latest: v" + it.version;
+            std::string sum = it.summary;
+            if (it.type == "skin") {
+                meta = it.where.empty() ? it.instrument + " not found on this MPC" : !it.writable ? it.instrument + " is read-only here"
+                     : (it.installed ? "Skin v" + it.instVersion + " on " + it.instrument : "Found " + it.instrument) + (it.hasBackup ? " · backup kept" : "");
+                sum = it.where.empty() ? "Install " + it.instrument + " first, or install this skin from a computer with the ECHOSCAPE store."
+                    : "! Only install if your factory " + it.instrument + " skin is backed up. Replaced files are also saved in '" + kBackup + "'.";
+            } else if (it.type == "preset") {
+                if (it.where.empty()) meta = "Needs " + (it.tPlugin.empty() ? std::string("its plugin") : it.tPlugin) + " on this drive";
+            }
             setText(pDetMeta, meta);
-            auto lines = wrap(it.summary, 36, 4);
+            auto lines = wrap(sum, 36, 4);
             for (int i = 0; i < 4; ++i) setText(pDetL1 + i, lines[(size_t)i].empty() ? " " : lines[(size_t)i]);
             setText(pDetAct, caption(it, st)); setVal(pDetState, (float)st);
-            setText(pDetRemove, removeArm_ == it.id ? "TAP AGAIN TO REMOVE" : "REMOVE");
-            setVal(pDetCanRemove, it.installed && it.id != "plugin-store" && busyId_.empty() ? 1.f : 0.f);
+            const std::string undo = it.type == "skin" ? "RESTORE" : "REMOVE";
+            setText(pDetRemove, removeArm_ == it.id ? "TAP AGAIN" : undo);
+            const bool canUndo = it.type == "skin" ? it.hasBackup && it.writable : it.installed && it.id != "plugin-store";
+            setVal(pDetCanRemove, canUndo && busyId_.empty() ? 1.f : 0.f);
             setVal(pDetSelected, (float)(k - (size_t)page * kRows));
         } else {
-            detId_.clear(); setVal(pDetThumb, 0); setText(pDetName, view_.load() == 2 ? "Everything is up to date" : "Nothing here yet");
+            const int vw2 = view_.load();
+            detId_.clear(); setVal(pDetThumb, 0); setText(pDetName, vw2 == vUpdates ? "Everything is up to date" : vw2 == vPresets ? "Preset packs: coming soon" : "Nothing here yet");
             setText(pDetMeta, " "); for (int i = 0; i < 4; ++i) setText(pDetL1 + i, " ");
             setText(pDetAct, " "); setVal(pDetState, stHidden); setVal(pDetCanRemove, 0);
         }
-        setText(pMessage, note_.empty() ? std::string("Pick a plugin, then INSTALL. New plugins appear after the MPC restarts.") : note_);
+        const int vw3 = view_.load();
+        setText(pMessage, !note_.empty() ? note_ : vw3 == vSkins ? std::string("Back up an instrument's factory skin before installing one. RESTORE puts the factory files back.")
+                          : std::string("Pick a plugin, then INSTALL. New plugins appear after the MPC restarts."));
     }
 
     // ---- actions --------------------------------------------------------------------------
     bool findItem(const std::string& id, Item& out) { std::lock_guard<std::mutex> lk(dm_); for (auto& it : items_) if (it.id == id) { out = it; return true; } return false; }
     void act(const Item& it)
     {
-        const int st = stateOf(it);
+        int st = stateOf(it);
+        if (it.type == "skin" && st == stInstalled) st = stInstall;               // REINSTALL
+        if (it.type != "plugin" && (st == stInstall || st == stUpdate) && it.type == "skin" && !(armId_ == it.id && std::chrono::steady_clock::now() - armTime_ < std::chrono::seconds(8))) {
+            armId_ = it.id; armTime_ = std::chrono::steady_clock::now();
+            note_ = "Only install if your factory " + it.instrument + " skin is backed up! Tap again to install (replaced files are also saved).";
+            return;
+        }
+        armId_.clear();
         if (st == stInstall || st == stUpdate) {
             if (jobBusy_.load()) { note_ = "One at a time: wait for " + busyName_ + " to finish."; return; }
             if (job_.joinable()) job_.join();
@@ -370,6 +553,8 @@ private:
             job_ = std::thread([this, it] { install(it); jobBusy_ = false; dirty_ = true; cv_.notify_all(); });
         }
         else if (st == stGet) note_ = it.name + " is paid: buy it at " + (it.buy.empty() ? "ko-fi.com/jamiestarrmusic" : it.buy) + ", then copy its folder to VST2 Plugins.";
+        else if (st == stSoon && it.type == "skin") note_ = it.where.empty() ? "Could not find the " + it.instrument + " folder (" + it.tFolder + ") on this MPC." : it.instrument + "'s folder is read-only on the MPC: install this skin from a computer.";
+        else if (st == stSoon && it.type == "preset") note_ = "Install what " + it.name + " is for first.";
         else if (st == stSoon) note_ = it.name + " is still in the lab. Check back soon!";
         else if (st == stInstalled) note_ = it.name + " " + it.instVersion + " is installed and up to date.";
     }
@@ -393,11 +578,14 @@ private:
             uint8_t h[32]; mbedtls_sha256(r.body.data(), r.body.size(), h, 0);
             if (hex(h, 32) != it.sha256) err = "The download was damaged (checksum mismatch). Try again.";
         }
-        if (err.empty()) { { std::lock_guard<std::recursive_mutex> rl(rm_); busyText_ = "INSTALLING"; note_ = "Installing " + it.name + "..."; } render(); err = writePlugin(r.body, it.folder); }
+        if (err.empty()) { { std::lock_guard<std::recursive_mutex> rl(rm_); busyText_ = "INSTALLING"; note_ = "Installing " + it.name + "..."; } render(); err = it.type == "plugin" ? writePlugin(r.body, it.folder) : writePack(it, r.body); }
         if (err.empty()) scanDrive();
         std::lock_guard<std::recursive_mutex> rl(rm_);
         busyId_.clear();
-        note_ = err.empty() ? it.name + " " + it.version + " installed. Restart the MPC to see it in the plugin list." : it.name + ": " + err;
+        if (!err.empty()) note_ = it.name + ": " + err;
+        else if (it.type == "skin") note_ = it.name + " skin installed. Reload " + it.instrument + " to see it. RESTORE puts the factory skin back.";
+        else if (it.type == "preset") note_ = it.name + " installed.";
+        else note_ = it.name + " " + it.version + " installed. Restart the MPC to see it in the plugin list.";
     }
     std::string writePlugin(const std::vector<uint8_t>& zip, const std::string& folder)
     {
@@ -454,12 +642,17 @@ private:
         } else if (i == pDetAct) { Item it; if (findItem(detId_, it)) act(it); }
         else if (i == pDetRemove) {
             Item it;
-            if (findItem(detId_, it) && it.installed) {
-                if (removeArm_ == it.id && std::chrono::steady_clock::now() - armTime_ < std::chrono::seconds(6)) { removeArm_.clear(); remove(it); }
-                else { removeArm_ = it.id; armTime_ = std::chrono::steady_clock::now(); note_ = "Tap REMOVE again to delete " + it.name + " from this drive."; }
+            if (findItem(detId_, it) && (it.installed || (it.type == "skin" && it.hasBackup))) {
+                if (removeArm_ == it.id && std::chrono::steady_clock::now() - armTime_ < std::chrono::seconds(6)) {
+                    removeArm_.clear();
+                    if (it.type == "plugin") remove(it);
+                    else { const std::string e = undoPack(it); scanDrive(); note_ = !e.empty() ? it.name + ": " + e : it.type == "skin" ? "Factory " + it.instrument + " skin restored. Reload the instrument." : it.name + " removed."; }
+                }
+                else { removeArm_ = it.id; armTime_ = std::chrono::steady_clock::now(); note_ = it.type == "skin" ? "Tap RESTORE again to put the factory " + it.instrument + " skin back." : "Tap REMOVE again to delete " + it.name + " from this drive."; }
             }
         }
         if (i != pDetRemove) removeArm_.clear();
+        if (i != pDetAct && !(i >= pRowAct0 && i < pRowAct0 + kRows)) armId_.clear();
         // release the button
         if (ui_.setValue) ui_.setValue(i, 0.f);
     }
@@ -488,7 +681,8 @@ private:
     std::atomic<int> view_{0}, page_{0}, sel_{0}, pending_{-1};
     std::mutex dm_; std::vector<Item> items_;
     std::mutex tm_; std::string texts_[kNumParams]; bool flip_[kNumParams] = {}; float vals_[kNumParams] = {};
-    bool online_ = false; std::string note_, busyId_, busyText_, detId_, removeArm_; std::chrono::steady_clock::time_point armTime_;
+    std::map<std::string, std::string> found_;          // instrument folder name (lower case) -> where it is
+    bool online_ = false; std::string note_, busyId_, busyText_, detId_, removeArm_, armId_; std::chrono::steady_clock::time_point armTime_;
 };
 
 } // namespace store

@@ -47,6 +47,42 @@ Commit and push. The website and the desktop app read the catalog from GitHub, s
 
 **Selling a plugin:** set `"price": "$15", "buy": "<Ko-fi or Bandcamp link>"` in `tools/store.json`. The button becomes **Get it**, and the buyer installs the zip they receive with **＋ Install a zip**. Leave a paid plugin's zip out of `plugins/` so it isn't public.
 
+## Skins and preset packs
+
+The store has two more tabs: **Skins** (ECHOSCAPE reskins of the MPC's own instruments, from
+[MPC---Skin-Collection](https://github.com/Echoscape/MPC---Skin-Collection)) and **Preset packs**.
+
+**Skins** replace images in an instrument's `Plugin Skins` folder, so they come with a warning:
+
+- **Only install a skin if you have the factory skin backed up** (copy the instrument's original `Plugin Skins`
+  folder somewhere safe first). The store asks you to confirm this before it installs anything.
+- **Computer store:** press *Locate folder…* and pick the instrument's folder (for example
+  `AIR Music Technology - MPC - Jura`, the one that holds `Plugin Skins`). The store checks the name, tick the backup
+  box, then *Install skin*.
+- **On the MPC:** the store looks for the instrument's folder by name on the MPC's drives. Skins it can't find show
+  *NOT FOUND*; a folder the MPC won't let plugins write to shows *READ-ONLY* (install that skin from a computer).
+  *INSTALL* needs a second tap after the backup warning.
+- Either way, the first install also copies every factory file the skin replaces into
+  `Plugin Skins - factory backup` inside the instrument folder (later installs never overwrite that copy).
+  **Restore factory skin** / **RESTORE** copies them back and deletes the files the skin added.
+
+**Preset packs** are listed in `tools/packs.json` and built by `tools/build_catalog.py`:
+
+```json
+{ "packs": [ {
+  "id": "constellation-chip-pack", "name": "Chip Pack", "version": "1.0.0", "for": "Constellation",
+  "summary": "...", "source": "packs-src/constellation-chip-pack",
+  "target": { "mode": "plugin", "plugin": "constellation", "path": "Content/Presets" }
+} ] }
+```
+
+`target.mode` says where the files go: `plugin` (inside an ECHOSCAPE plugin's folder in `VST2 Plugins`),
+`drive` (a path from the top of the MPC drive) or `folder` (a folder the user locates, named `target.folder`).
+`source` is the folder whose contents go there.
+
+Plugins: the MPC store installs the MPC build of each plugin. The catalog's `download` zip holds only the MPC
+binaries; `downloadFull` (all builds, for the MPC desktop software) is what the computer store uses.
+
 ## On the MPC itself: the Plugin Store plugin
 
 The store also runs **as a plugin on standalone MPCs** (MPC OS 3.10.1 or later), so
@@ -54,7 +90,7 @@ plugins can be installed straight over the MPC's Wi-Fi, with no computer.
 
 ![Plugin Store on the MPC touch screen](mpc-plugin/screens/discover.png)
 
-- Download [`plugin-store-1.0.0-mpc.zip`](mpc-plugin/release/plugin-store-1.0.0-mpc.zip)
+- Download [`plugin-store-1.1.0-mpc.zip`](mpc-plugin/release/plugin-store-1.1.0-mpc.zip)
   and copy its `ECHOSCAPE - VST - Plugin Store` folder into `VST2 Plugins` on the MPC drive.
 - Turn on third-party plugins (Preferences > Enhancements), restart, and load
   **Plugin Store** as an insert effect on any track (audio passes through untouched).

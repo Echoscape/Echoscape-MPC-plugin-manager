@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "store": {
   "name": "ECHOSCAPE",
   "tagline": "Plugins for the Akai MPC",
@@ -11,7 +11,7 @@
   "issues": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/issues",
   "feedbackEmail": "ThumperMusic86@gmail.com"
  },
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "plugins": [
   {
    "id": "chop-lab",
@@ -25,9 +25,9 @@
    "folder": "ECHOSCAPE - VST - Chop Lab",
    "download": {
     "url": "plugins/chop-lab/chop-lab-2.0.0-mpc.zip",
-    "size": 932363,
-    "sha256": "47f9d66fcc26fef599aa9f728bd9dc8a7f6d3dd1b1381e7529421a291369c11c",
-    "files": 13
+    "size": 318806,
+    "sha256": "9d0d6c07730e58396588c8cc760bb32d76f39b886cc300e5323ee7a2d8ddc9f6",
+    "files": 6
    },
    "builds": [
     "mpc-arm32",
@@ -39,6 +39,12 @@
    "userData": [
     "Content"
    ],
+   "downloadFull": {
+    "url": "plugins/chop-lab/chop-lab-2.0.0-all.zip",
+    "size": 932363,
+    "sha256": "47f9d66fcc26fef599aa9f728bd9dc8a7f6d3dd1b1381e7529421a291369c11c",
+    "files": 13
+   },
    "name": "Chop Lab",
    "manufacturer": "ECHOSCAPE",
    "version": "2.0.0",
@@ -70,10 +76,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Plugin Store",
    "download": {
-    "url": "plugins/plugin-store/plugin-store-1.0.0-mpc.zip",
-    "size": 3027887,
-    "sha256": "30f199e188758b2bede8510dc0e059d3628e45eef2d2985965f7d91540515c97",
-    "files": 32
+    "url": "plugins/plugin-store/plugin-store-1.1.0-mpc.zip",
+    "size": 4343107,
+    "sha256": "ebcbffb8b21470c7ae2385173fb0dd7029bf0617e556cf33d295b37617d45708",
+    "files": 36
    },
    "builds": [
     "mpc-arm32",
@@ -82,13 +88,13 @@
    "userData": [],
    "name": "Plugin Store",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.1.0",
    "kind": "effect",
    "category": "Utility",
    "uid": "EcPS",
-   "summary": "Browse ECHOSCAPE plugins and install, update or remove them over Wi-Fi, right on the MPC. Its CONTACT page has a QR code for feedback and bug reports.",
-   "released": "2026-12-16",
-   "changelog": "1.0: browse, install, update and remove ECHOSCAPE plugins over Wi-Fi on the MPC itself. CONTACT page with a QR code for feedback.",
+   "summary": "Browse ECHOSCAPE plugins, MPC instrument skins and preset packs, and install, update or remove them over Wi-Fi, right on the MPC. Skins keep a backup of the factory files they replace and can restore them. Its CONTACT page has a QR code for feedback and bug reports.",
+   "released": "2026-12-18",
+   "changelog": "1.1: SKINS and PRESETS views. Finds an MPC instrument's folder by name, warns you to back up the factory skin, keeps a copy of every file a skin replaces and can RESTORE them. Plugins install the MPC build only.",
    "tile": "plugins/plugin-store/tile.png",
    "images": [
     "plugins/plugin-store/shot1.jpg",
@@ -578,5 +584,404 @@
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
   }
- ]
+ ],
+ "skins": [
+  {
+   "id": "skin-hype",
+   "type": "skin",
+   "name": "Hype",
+   "instrument": "Hype",
+   "vendor": "AIR Music Technology",
+   "format": "MPC",
+   "version": "1.0.0",
+   "status": "available",
+   "summary": "ECHOSCAPE reskin of Hype: new colours and artwork over its touch-screen panels. Replaces files in the instrument's Plugin Skins folder.",
+   "target": {
+    "mode": "folder",
+    "folder": "AIR Music Technology - MPC - Hype",
+    "path": "Plugin Skins"
+   },
+   "download": {
+    "url": "skins/skin-hype/skin-hype-1.0.0.zip",
+    "size": 4008345,
+    "sha256": "53a239e20569299fac69eb27f20922f069eced8dc6653eafc182e2d82d97cb71",
+    "files": 92
+   },
+   "repo": "Echoscape/MPC---Skin-Collection",
+   "tags": [
+    "skin",
+    "hype"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "tile": "skins/skin-hype/tile.png",
+   "images": [
+    "skins/skin-hype/shot1.jpg"
+   ]
+  },
+  {
+   "id": "skin-iona",
+   "type": "skin",
+   "name": "Iona",
+   "instrument": "Iona",
+   "vendor": "AIR Music Technology",
+   "format": "MPC",
+   "version": "1.0.0",
+   "status": "available",
+   "summary": "ECHOSCAPE reskin of Iona: new colours and artwork over its touch-screen panels. Replaces files in the instrument's Plugin Skins folder.",
+   "target": {
+    "mode": "folder",
+    "folder": "AIR Music Technology - MPC - Iona",
+    "path": "Plugin Skins"
+   },
+   "download": {
+    "url": "skins/skin-iona/skin-iona-1.0.0.zip",
+    "size": 48741845,
+    "sha256": "830301a02dc774165de2e8fadbc480c7156929df8c3f0f32863a7f8cdd7536e3",
+    "files": 192
+   },
+   "repo": "Echoscape/MPC---Skin-Collection",
+   "tags": [
+    "skin",
+    "iona"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "tile": "skins/skin-iona/tile.png",
+   "images": [
+    "skins/skin-iona/shot1.jpg"
+   ]
+  },
+  {
+   "id": "skin-jura",
+   "type": "skin",
+   "name": "Jura",
+   "instrument": "Jura",
+   "vendor": "AIR Music Technology",
+   "format": "MPC",
+   "version": "1.0.0",
+   "status": "available",
+   "summary": "ECHOSCAPE reskin of Jura: new colours and artwork over its touch-screen panels. Replaces files in the instrument's Plugin Skins folder.",
+   "target": {
+    "mode": "folder",
+    "folder": "AIR Music Technology - MPC - Jura",
+    "path": "Plugin Skins"
+   },
+   "download": {
+    "url": "skins/skin-jura/skin-jura-1.0.0.zip",
+    "size": 12794783,
+    "sha256": "e37414f2ebc4a8c7d686a81c1905e4dd231baace73517275d8ecd4a99fd825d7",
+    "files": 79
+   },
+   "repo": "Echoscape/MPC---Skin-Collection",
+   "tags": [
+    "skin",
+    "jura"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "tile": "skins/skin-jura/tile.png",
+   "images": [
+    "skins/skin-jura/shot1.jpg"
+   ]
+  },
+  {
+   "id": "skin-vintage-andromeda",
+   "type": "skin",
+   "name": "Vintage Andromeda",
+   "instrument": "Vintage Andromeda",
+   "vendor": "AIR Music Technology",
+   "format": "MPC",
+   "version": "1.0.0",
+   "status": "available",
+   "summary": "ECHOSCAPE reskin of Vintage Andromeda: new colours and artwork over its touch-screen panels. Replaces files in the instrument's Plugin Skins folder.",
+   "target": {
+    "mode": "folder",
+    "folder": "AIR Music Technology - MPC - Vintage Andromeda",
+    "path": "Plugin Skins"
+   },
+   "download": {
+    "url": "skins/skin-vintage-andromeda/skin-vintage-andromeda-1.0.0.zip",
+    "size": 20987086,
+    "sha256": "3020ae759e37834118b556df8023d03ea8639ff375e3bbb6a8897a84620f69f6",
+    "files": 230
+   },
+   "repo": "Echoscape/MPC---Skin-Collection",
+   "tags": [
+    "skin",
+    "vintage andromeda"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "tile": "skins/skin-vintage-andromeda/tile.png",
+   "images": [
+    "skins/skin-vintage-andromeda/shot1.jpg"
+   ]
+  },
+  {
+   "id": "skin-vintage-cs",
+   "type": "skin",
+   "name": "Vintage CS",
+   "instrument": "Vintage CS",
+   "vendor": "AIR Music Technology",
+   "format": "MPC",
+   "version": "1.0.0",
+   "status": "available",
+   "summary": "ECHOSCAPE reskin of Vintage CS: new colours and artwork over its touch-screen panels. Replaces files in the instrument's Plugin Skins folder.",
+   "target": {
+    "mode": "folder",
+    "folder": "AIR Music Technology - MPC - Vintage CS",
+    "path": "Plugin Skins"
+   },
+   "download": {
+    "url": "skins/skin-vintage-cs/skin-vintage-cs-1.0.0.zip",
+    "size": 14088424,
+    "sha256": "d97f8a7233e68f9d28562e874b3fefa109aaf914194594cb45d898809d30d073",
+    "files": 302
+   },
+   "repo": "Echoscape/MPC---Skin-Collection",
+   "tags": [
+    "skin",
+    "vintage cs"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "tile": "skins/skin-vintage-cs/tile.png",
+   "images": [
+    "skins/skin-vintage-cs/shot1.jpg"
+   ]
+  },
+  {
+   "id": "skin-vintage-jup",
+   "type": "skin",
+   "name": "Vintage Jup",
+   "instrument": "Vintage Jup",
+   "vendor": "AIR Music Technology",
+   "format": "MPC",
+   "version": "1.0.0",
+   "status": "available",
+   "summary": "ECHOSCAPE reskin of Vintage Jup: new colours and artwork over its touch-screen panels. Replaces files in the instrument's Plugin Skins folder.",
+   "target": {
+    "mode": "folder",
+    "folder": "AIR Music Technology - MPC - Vintage Jup",
+    "path": "Plugin Skins"
+   },
+   "download": {
+    "url": "skins/skin-vintage-jup/skin-vintage-jup-1.0.0.zip",
+    "size": 13228188,
+    "sha256": "93169fb12c547a424d21914734ee2ad624b04612b43cea988ac5630446846439",
+    "files": 265
+   },
+   "repo": "Echoscape/MPC---Skin-Collection",
+   "tags": [
+    "skin",
+    "vintage jup"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "tile": "skins/skin-vintage-jup/tile.png",
+   "images": [
+    "skins/skin-vintage-jup/shot1.jpg"
+   ]
+  },
+  {
+   "id": "skin-vintage-matrix",
+   "type": "skin",
+   "name": "Vintage Matrix",
+   "instrument": "Vintage Matrix",
+   "vendor": "AIR Music Technology",
+   "format": "MPC",
+   "version": "1.0.0",
+   "status": "available",
+   "summary": "ECHOSCAPE reskin of Vintage Matrix: new colours and artwork over its touch-screen panels. Replaces files in the instrument's Plugin Skins folder.",
+   "target": {
+    "mode": "folder",
+    "folder": "AIR Music Technology - MPC - Vintage Matrix",
+    "path": "Plugin Skins"
+   },
+   "download": {
+    "url": "skins/skin-vintage-matrix/skin-vintage-matrix-1.0.0.zip",
+    "size": 17180585,
+    "sha256": "e9bf8e068931a8ab09ffd5209d73876b953b65e3766dc4b90a26d77c2763f55c",
+    "files": 231
+   },
+   "repo": "Echoscape/MPC---Skin-Collection",
+   "tags": [
+    "skin",
+    "vintage matrix"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "tile": "skins/skin-vintage-matrix/tile.png",
+   "images": [
+    "skins/skin-vintage-matrix/shot1.jpg"
+   ]
+  },
+  {
+   "id": "skin-vintage-memorymoog",
+   "type": "skin",
+   "name": "Vintage Memorymoog",
+   "instrument": "Vintage Memorymoog",
+   "vendor": "AIR Music Technology",
+   "format": "MPC",
+   "version": "1.0.0",
+   "status": "available",
+   "summary": "ECHOSCAPE reskin of Vintage Memorymoog: new colours and artwork over its touch-screen panels. Replaces files in the instrument's Plugin Skins folder.",
+   "target": {
+    "mode": "folder",
+    "folder": "AIR Music Technology - MPC - Vintage Memorymoog",
+    "path": "Plugin Skins"
+   },
+   "download": {
+    "url": "skins/skin-vintage-memorymoog/skin-vintage-memorymoog-1.0.0.zip",
+    "size": 14605595,
+    "sha256": "7350b20386e9f6060991c950d167add4b7e56ac339e340a743b376b4075d307a",
+    "files": 238
+   },
+   "repo": "Echoscape/MPC---Skin-Collection",
+   "tags": [
+    "skin",
+    "vintage memorymoog"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "tile": "skins/skin-vintage-memorymoog/tile.png",
+   "images": [
+    "skins/skin-vintage-memorymoog/shot1.jpg"
+   ]
+  },
+  {
+   "id": "skin-vintage-pro",
+   "type": "skin",
+   "name": "Vintage Pro",
+   "instrument": "Vintage Pro",
+   "vendor": "AIR Music Technology",
+   "format": "MPC",
+   "version": "1.0.0",
+   "status": "available",
+   "summary": "ECHOSCAPE reskin of Vintage Pro: new colours and artwork over its touch-screen panels. Replaces files in the instrument's Plugin Skins folder.",
+   "target": {
+    "mode": "folder",
+    "folder": "AIR Music Technology - MPC - Vintage Pro",
+    "path": "Plugin Skins"
+   },
+   "download": {
+    "url": "skins/skin-vintage-pro/skin-vintage-pro-1.0.0.zip",
+    "size": 11247250,
+    "sha256": "a02878731bd703fc360badf5f3f540788efbde2524efd12fcf5868aeba0fe35b",
+    "files": 231
+   },
+   "repo": "Echoscape/MPC---Skin-Collection",
+   "tags": [
+    "skin",
+    "vintage pro"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "tile": "skins/skin-vintage-pro/tile.png",
+   "images": [
+    "skins/skin-vintage-pro/shot1.jpg"
+   ]
+  },
+  {
+   "id": "skin-sub-factory",
+   "type": "skin",
+   "name": "Sub Factory",
+   "instrument": "Sub Factory",
+   "vendor": "AIR Music Technology",
+   "format": "Qubiq",
+   "version": "1.0.0",
+   "status": "available",
+   "summary": "ECHOSCAPE reskin of Sub Factory: new colours and artwork over its touch-screen panels. Replaces files in the instrument's Plugin Skins folder.",
+   "target": {
+    "mode": "folder",
+    "folder": "AIR Music Technology - Qubiq - Sub Factory",
+    "path": "Plugin Skins"
+   },
+   "download": {
+    "url": "skins/skin-sub-factory/skin-sub-factory-1.0.0.zip",
+    "size": 7188255,
+    "sha256": "808562e10cea8288bd99018beeac8eb04b491209b74b33ecac05fa3d77fa1b03",
+    "files": 221
+   },
+   "repo": "Echoscape/MPC---Skin-Collection",
+   "tags": [
+    "skin",
+    "sub factory"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "tile": "skins/skin-sub-factory/tile.png",
+   "images": [
+    "skins/skin-sub-factory/shot1.jpg"
+   ]
+  },
+  {
+   "id": "skin-analog-dreams",
+   "type": "skin",
+   "name": "Analog Dreams",
+   "instrument": "Analog Dreams",
+   "vendor": "Native Instruments",
+   "format": "Qubiq",
+   "version": "1.0.0",
+   "status": "available",
+   "summary": "ECHOSCAPE reskin of Analog Dreams: new colours and artwork over its touch-screen panels. Replaces files in the instrument's Plugin Skins folder.",
+   "target": {
+    "mode": "folder",
+    "folder": "Native Instruments - Qubiq - Analog Dreams",
+    "path": "Plugin Skins"
+   },
+   "download": {
+    "url": "skins/skin-analog-dreams/skin-analog-dreams-1.0.0.zip",
+    "size": 20704279,
+    "sha256": "45345d878495aabb459626a19c3228d3e70b2708fa2a6d5045dbf941bdf965cd",
+    "files": 248
+   },
+   "repo": "Echoscape/MPC---Skin-Collection",
+   "tags": [
+    "skin",
+    "analog dreams"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "tile": "skins/skin-analog-dreams/tile.png",
+   "images": [
+    "skins/skin-analog-dreams/shot1.jpg"
+   ]
+  },
+  {
+   "id": "skin-odyssey",
+   "type": "skin",
+   "name": "Odyssey",
+   "instrument": "Odyssey",
+   "vendor": "WayOutWare",
+   "format": "MPC",
+   "version": "1.0.0",
+   "status": "available",
+   "summary": "ECHOSCAPE reskin of Odyssey: new colours and artwork over its touch-screen panels. Replaces files in the instrument's Plugin Skins folder.",
+   "target": {
+    "mode": "folder",
+    "folder": "WayOutWare - MPC - Odyssey",
+    "path": "Plugin Skins"
+   },
+   "download": {
+    "url": "skins/skin-odyssey/skin-odyssey-1.0.0.zip",
+    "size": 10085858,
+    "sha256": "314fc1b04ecf1a7bada60b45443ced44aeeabf407cb57760bda4af11f3275771",
+    "files": 128
+   },
+   "repo": "Echoscape/MPC---Skin-Collection",
+   "tags": [
+    "skin",
+    "odyssey"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "tile": "skins/skin-odyssey/tile.png",
+   "images": [
+    "skins/skin-odyssey/shot1.jpg"
+   ]
+  }
+ ],
+ "presetPacks": []
 }

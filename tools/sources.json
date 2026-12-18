@@ -34,8 +34,8 @@
         "updates",
         "utility"
       ],
-      "released": "2026-12-16",
-      "changelog": "1.0: browse, install, update and remove ECHOSCAPE plugins over Wi-Fi on the MPC itself. CONTACT page with a QR code for feedback."
+      "released": "2026-12-18",
+      "changelog": "1.1: SKINS and PRESETS views. Finds an MPC instrument's folder by name, warns you to back up the factory skin, keeps a copy of every file a skin replaces and can RESTORE them. Plugins install the MPC build only."
     },
     {
       "id": "drop-zone",
@@ -256,5 +256,9 @@
         "step sequencer"
       ]
     }
-  ]
+  ],
+  "skins": {
+    "repo": "Echoscape/MPC---Skin-Collection",
+    "version": "1.0.0"
+  }
 }

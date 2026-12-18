@@ -23,7 +23,7 @@ public:
         i.name = "Plugin Store";
         i.vendor = "ECHOSCAPE";
         i.uniqueId = MPC_FOURCC('E', 'c', 'P', 'S');   // == "uid" in plugin.json
-        i.version = 1000;
+        i.version = 1100;
         i.isInstrument = false;
         i.numInputs = 2;
         i.numOutputs = 2;
@@ -85,7 +85,7 @@ private:
         char id[24], nm[24];
         auto row = [&](const char* base, int first) { std::snprintf(id, sizeof id, "%s%d", base, i - first + 1); std::snprintf(nm, sizeof nm, "%s %d", base, i - first + 1); };
         switch (i) {
-            case pView: return mpc::choiceParam("view", "View", {"DISCOVER", "INSTALLED", "UPDATES"}, 0);
+            case pView: return mpc::choiceParam("view", "View", {"DISCOVER", "INSTALLED", "UPDATES", "SKINS", "PRESETS"}, 0);
             case pPage: return mpc::intParam("page", "Page", 0, 31, 0, "");
             case pPrev: return mpc::boolParam("prev", "Prev", false);
             case pNext: return mpc::boolParam("next", "Next", false);

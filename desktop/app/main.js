@@ -25,6 +25,13 @@ ipcMain.handle('pick', async (e) => {
     title: 'Choose your MPC drive (or Documents/MPC 3)', properties: ['openDirectory', 'createDirectory'] });
   return r.canceled ? null : r.filePaths[0];
 });
+// A folder for a skin or preset pack (an instrument's folder, say): the user picks it, so writes inside it are allowed.
+ipcMain.handle('pickTarget', async (e, title) => {
+  const r = await dialog.showOpenDialog(BrowserWindow.fromWebContents(e.sender), { title: title || 'Choose the folder', properties: ['openDirectory'] });
+  if (r.canceled) return null;
+  allowedRoots.add(path.resolve(r.filePaths[0]));
+  return { path: r.filePaths[0], name: path.basename(r.filePaths[0]) };
+});
 ipcMain.handle('resolve', async (e, p) => {
   if (!fs.existsSync(p)) return null;
   let root = p, vst;
@@ -59,6 +66,7 @@ ipcMain.handle('drives', async () => {
 ipcMain.handle('exists', (e, p) => fs.existsSync(p));
 ipcMain.handle('list', (e, p) => fs.readdirSync(guard(p), { withFileTypes: true }).map(d => ({ name: d.name, dir: d.isDirectory() })));
 ipcMain.handle('readText', (e, p) => fs.readFileSync(guard(p), 'utf8'));
+ipcMain.handle('readBytes', (e, p) => new Uint8Array(fs.readFileSync(guard(p))));
 ipcMain.handle('write', (e, p, bytes) => { const f = guard(p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, Buffer.from(bytes)); return true; });
 ipcMain.handle('mkdir', (e, p) => { fs.mkdirSync(guard(p), { recursive: true }); return true; });
 ipcMain.handle('remove', (e, p) => { const f = guard(p); fs.rmSync(f, { recursive: true, force: true }); return true; });

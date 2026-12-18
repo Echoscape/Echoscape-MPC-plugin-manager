@@ -12,6 +12,16 @@ For every entry in tools/sources.json:
   - writes size and SHA-256 so the app can check every download.
 Entries without a zip are listed as "coming-soon".
 Store fields (price, buy link) come from tools/store.json and are merged in.
+
+Two zips per plugin:
+  download      MPC hardware only (no Mac / Windows desktop builds): what the MPC Plugin Store installs.
+  downloadFull  every build, for the computer store (MPC desktop software); only when desktop builds exist.
+
+Skins (catalog "skins"): every "<Vendor> - <Format> - <Instrument>" folder of the skin collection repo
+(sources.json "skins.repo") becomes skins/<id>/<id>-<version>.zip holding its "Plugin Skins" folder, installed
+over the instrument's own "Plugin Skins" folder (target mode "folder": the store locates the instrument folder).
+
+Preset packs (catalog "presetPacks"): tools/packs.json, see README "Preset packs".
 """
 import datetime, glob, hashlib, io, json, os, re, sys, zipfile
 from PIL import Image
@@ -84,6 +94,95 @@ def plugin_folder_in_zip(zf):
     return None
 
 
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def pack_zip(path, files, base, prefix):
+    """files: absolute paths under base; stored in the zip as prefix + relative path. PNG/JPG/WAV are stored, the rest deflated."""
+    with zipfile.ZipFile(path, "w") as w:
+        for f in sorted(files):
+            rel = os.path.relpath(f, base).replace(os.sep, "/")
+            info = zipfile.ZipInfo(prefix + rel, date_time=(2026, 12, 17, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_STORED if f.lower().endswith((".png", ".jpg", ".jpeg", ".wav")) else zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            w.writestr(info, open(f, "rb").read())
+    d = open(path, "rb").read()
+    return {"size": len(d), "sha256": hashlib.sha256(d).hexdigest(), "files": len(files)}
+
+
+def build_skins(cfg, store):
+    """One catalog entry per instrument folder in the skin collection repo."""
+    out = []
+    repo_dir = find_repo_dir(cfg["repo"]) if cfg.get("repo") else None
+    if not repo_dir:
+        if cfg.get("repo"):
+            print("skip skins (repo not cloned):", cfg["repo"])
+        return out
+    meta = cfg.get("meta", {})
+    for folder in sorted(os.listdir(repo_dir)):
+        ps = os.path.join(repo_dir, folder, "Plugin Skins")
+        if folder.startswith(".") or not os.path.isdir(ps) or folder.count(" - ") < 2:
+            continue
+        vendor, fmt, instrument = folder.split(" - ", 2)
+        sid = "skin-" + slug(instrument)
+        m = meta.get(sid, {})
+        version = m.get("version", cfg.get("version", "1.0.0"))
+        dest = os.path.join(ROOT, "skins", sid)
+        os.makedirs(dest, exist_ok=True)
+        for f in glob.glob(os.path.join(dest, "*")):
+            os.remove(f)
+        files = [os.path.join(dp, f) for dp, _, fs in os.walk(ps) for f in fs if not f.startswith(".")]
+        z = os.path.join(dest, f"{sid}-{version}.zip")
+        info = pack_zip(z, files, ps, "Plugin Skins/")
+        prev = os.path.join(repo_dir, folder, "preview.png")
+        entry = {
+            "id": sid, "type": "skin", "name": instrument, "instrument": instrument, "vendor": vendor, "format": fmt,
+            "version": version, "status": "available",
+            "summary": m.get("summary") or f"ECHOSCAPE reskin of {instrument}: new colours and artwork over its touch-screen panels. "
+                                           f"Replaces files in the instrument's Plugin Skins folder.",
+            "target": {"mode": "folder", "folder": folder, "path": "Plugin Skins"},
+            "download": {"url": f"skins/{sid}/{os.path.basename(z)}", **info},
+            "repo": cfg["repo"], "tags": ["skin", instrument.lower()], "price": "free",
+            "tip": store.get("defaults", {}).get("tip", ""),
+        }
+        if os.path.exists(prev):
+            make_tile(prev, instrument, os.path.join(dest, "tile.png"))
+            save_jpeg(prev, os.path.join(dest, "shot1.jpg"))
+            entry["tile"] = f"skins/{sid}/tile.png"
+            entry["images"] = [f"skins/{sid}/shot1.jpg"]
+        out.append(entry)
+        print(f"{sid:28s} skin  {info['files']:4d} files {info['size'] / 1e6:5.1f} MB  -> {folder}")
+    return out
+
+
+def build_packs(store):
+    """tools/packs.json: [{id, name, summary, version, for, target: {mode, plugin|folder, path}, source: folder (relative to
+    the repo or plugsrc) , tags, images}]. mode: "plugin" = inside an ECHOSCAPE plugin's folder in VST2 Plugins,
+    "drive" = a path from the drive's top folder, "folder" = a folder the user locates (named target.folder)."""
+    path = os.path.join(HERE, "packs.json")
+    if not os.path.exists(path):
+        return []
+    out = []
+    for p in json.load(open(path)).get("packs", []):
+        src = p.get("source", "")
+        base = src if os.path.isabs(src) else (os.path.join(ROOT, src) if os.path.exists(os.path.join(ROOT, src)) else os.path.join(SRC, src))
+        entry = {k: v for k, v in p.items() if k != "source"}
+        entry.update({"type": "preset", "status": "available" if os.path.isdir(base) else "coming-soon"})
+        entry.setdefault("version", "1.0.0")
+        if os.path.isdir(base):
+            dest = os.path.join(ROOT, "packs", p["id"])
+            os.makedirs(dest, exist_ok=True)
+            for f in glob.glob(os.path.join(dest, "*.zip")):
+                os.remove(f)
+            files = [os.path.join(dp, f) for dp, _, fs in os.walk(base) for f in fs if not f.startswith(".")]
+            z = os.path.join(dest, f"{p['id']}-{entry['version']}.zip")
+            entry["download"] = {"url": f"packs/{p['id']}/{os.path.basename(z)}", **pack_zip(z, files, base, "")}
+        entry.setdefault("price", "free")
+        out.append(entry)
+    return out
+
+
 def main():
     src = json.load(open(os.path.join(HERE, "sources.json")))
     store = json.load(open(os.path.join(HERE, "store.json")))
@@ -112,15 +211,28 @@ def main():
             folder_name = folder.rstrip("/").split("/")[-1]
             names = [n for n in zf.namelist() if n.startswith(folder) and not n.endswith("/")]
             version = manifest.get("version", "1.0.0")
-            out_zip = os.path.join(dest, f"{pid}-{version}-mpc.zip")
-            with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as w:
-                for n in names:
-                    info = zipfile.ZipInfo(folder_name + "/" + n[len(folder):], date_time=(2026, 12, 16, 0, 0, 0))
-                    info.compress_type = zipfile.ZIP_DEFLATED
-                    info.external_attr = 0o644 << 16
-                    w.writestr(info, zf.read(n))
-            data = open(out_zip, "rb").read()
             rel = [n[len(folder):] for n in names]
+            desktop = tuple(x for x in (manifest.get("macOS-arm64"), manifest.get("macOS-intel64")) if x)
+            def is_desktop(r):
+                return (desktop and r.startswith(tuple(d + "/" for d in desktop))) or r == manifest.get("windows-intel64") \
+                    or r.startswith(("VST/macOS-", "VST/windows-"))
+            def write_zip(path, members):
+                with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as w:
+                    for n in members:
+                        info = zipfile.ZipInfo(folder_name + "/" + n[len(folder):], date_time=(2026, 12, 16, 0, 0, 0))
+                        info.compress_type = zipfile.ZIP_DEFLATED
+                        info.external_attr = 0o644 << 16
+                        w.writestr(info, zf.read(n))
+            out_zip = os.path.join(dest, f"{pid}-{version}-mpc.zip")
+            mpc_names = [n for n in names if not is_desktop(n[len(folder):])]
+            write_zip(out_zip, mpc_names)
+            data = open(out_zip, "rb").read()
+            full = None
+            if len(mpc_names) != len(names):
+                full_zip = os.path.join(dest, f"{pid}-{version}-all.zip")
+                write_zip(full_zip, names)
+                fd = open(full_zip, "rb").read()
+                full = {"url": f"plugins/{pid}/{os.path.basename(full_zip)}", "size": len(fd), "sha256": hashlib.sha256(fd).hexdigest(), "files": len(names)}
             builds = []
             if manifest.get("file32") in rel: builds.append("mpc-arm32")
             if manifest.get("file64") in rel: builds.append("mpc-arm64")
@@ -131,9 +243,11 @@ def main():
             entry.update({
                 "status": "available", "folder": folder_name,
                 "download": {"url": f"plugins/{pid}/{os.path.basename(out_zip)}", "size": len(data),
-                             "sha256": hashlib.sha256(data).hexdigest(), "files": len(names)},
+                             "sha256": hashlib.sha256(data).hexdigest(), "files": len(mpc_names)},
                 "builds": builds, "userData": user_data,
             })
+            if full:
+                entry["downloadFull"] = full
             bi = folder + "Plugin Skins/browser_images/soundsmode.png"
             if bi in zf.namelist():
                 tile_bytes = zf.read(bi)
@@ -182,13 +296,15 @@ def main():
         out.append(entry)
         print(f"{pid:14s} {entry['status']:12s} v{entry['version']:6s} {len(entry['images'])} shots "
               f"{entry.get('download', {}).get('size', 0) / 1e6:5.1f} MB {entry.get('builds', '')}")
+    skins = build_skins(src.get("skins", {}), store)
+    packs = build_packs(store)
     cat = {
-        "schema": 1, "store": store.get("store", {}),
+        "schema": 2, "store": store.get("store", {}),
         "updated": datetime.date.today().isoformat(),
-        "plugins": out,
+        "plugins": out, "skins": skins, "presetPacks": packs,
     }
     json.dump(cat, open(os.path.join(ROOT, "catalog.json"), "w"), indent=1)
-    print("catalog.json:", len(out), "plugins")
+    print("catalog.json:", len(out), "plugins,", len(skins), "skins,", len(packs), "preset packs")
     import make_issue_forms
     make_issue_forms.main()
 
