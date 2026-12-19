@@ -120,6 +120,8 @@ int main(int, char** argv)
         CHECK(access((jura + "/Plugin Skins/jura_popout_images/bg_delay.png").c_str(), F_OK) != 0, "files the skin added are gone");
         fx->setParameter(fx, pView, 1.0f); std::this_thread::sleep_for(std::chrono::milliseconds(400));
         std::printf("PRESETS view: %s / %s\n", disp(pDetName).c_str(), disp(pStatus).c_str());
+        snapshot("/tmp/storetest/snap_presets.json");
+        press(pNext); std::this_thread::sleep_for(std::chrono::milliseconds(300)); snapshot("/tmp/storetest/snap_presets2.json"); press(pPrev);
     }
     std::printf("host notifications: %d automate, %d display updates\n", gAutomate.load(), gUpdate.load());
     D(effMainsChanged, 0, 0); D(effClose);

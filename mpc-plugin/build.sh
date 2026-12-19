@@ -7,7 +7,7 @@
 set -e
 cd "$(dirname "$0")"
 ZIG=${ZIG:-zig}
-VERSION=1.1.0
+VERSION=1.1.1
 OUT="dist/ECHOSCAPE - VST - Plugin Store"
 CATALOG=${CATALOG:-../catalog.json}; TILES=${TILES:-../plugins}
 [ -d third_party/mbedtls/library ] || {

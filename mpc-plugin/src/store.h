@@ -249,6 +249,11 @@ private:
                 it.tMode = p["target"]["mode"].str("folder"); it.tFolder = p["target"]["folder"].str(); it.tPath = p["target"]["path"].str();
                 it.tPlugin = p["target"]["plugin"].str(); it.price = p["price"].str("free");
                 for (int k = 0; k < kNumThumbs; ++k) if (it.id == kThumbIds[k]) it.thumb = k + 2;
+                // one thumbnail per device: a preset pack without its own frame shows its instrument's skin thumbnail
+                if (it.thumb == 1 && it.id.compare(0, 8, "presets-") == 0) {
+                    const std::string skinId = "skin-" + it.id.substr(8);
+                    for (int k = 0; k < kNumThumbs; ++k) if (skinId == kThumbIds[k]) it.thumb = k + 2;
+                }
                 items.push_back(it);
             }
         }

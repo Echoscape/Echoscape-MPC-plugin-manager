@@ -212,7 +212,12 @@ def main():
     ids = [p['id'] for p in cat['plugins']]
     ids.append('plugin-store') if 'plugin-store' not in ids else None
     repo = os.path.dirname(os.path.abspath(CAT))
+    # one thumbnail per device: a preset pack "presets-<x>" shows the skin thumbnail "skin-<x>" of the same
+    # instrument (the plugin falls back to it, see store.h); only packs for instruments without a skin get a frame
+    skin_ids = {p['id'] for p in cat.get('skins', [])}
     for p in cat.get('skins', []) + cat.get('presetPacks', []):
+        if p['id'].startswith('presets-') and 'skin-' + p['id'][len('presets-'):] in skin_ids:
+            continue
         ids.append(p['id'])
         if p.get('tile'): TILE_PATHS[p['id']] = os.path.join(repo, p['tile'])
     # assets

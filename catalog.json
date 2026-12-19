@@ -76,10 +76,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Plugin Store",
    "download": {
-    "url": "plugins/plugin-store/plugin-store-1.1.0-mpc.zip",
-    "size": 4343107,
-    "sha256": "ebcbffb8b21470c7ae2385173fb0dd7029bf0617e556cf33d295b37617d45708",
-    "files": 36
+    "url": "plugins/plugin-store/plugin-store-1.1.1-mpc.zip",
+    "size": 4496667,
+    "sha256": "77a3765ab8533c91ca707830859b00492f69f2d8d9a9dec1bbfb0cbe54f14ad6",
+    "files": 35
    },
    "builds": [
     "mpc-arm32",
@@ -88,13 +88,13 @@
    "userData": [],
    "name": "Plugin Store",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.1.0",
+   "version": "1.1.1",
    "kind": "effect",
    "category": "Utility",
    "uid": "EcPS",
    "summary": "Browse ECHOSCAPE plugins, MPC instrument skins and preset packs, and install, update or remove them over Wi-Fi, right on the MPC. Skins keep a backup of the factory files they replace and can restore them. Its CONTACT page has a QR code for feedback and bug reports.",
-   "released": "2026-12-18",
-   "changelog": "1.1: SKINS and PRESETS views. Finds an MPC instrument's folder by name, warns you to back up the factory skin, keeps a copy of every file a skin replaces and can RESTORE them. Plugins install the MPC build only.",
+   "released": "2026-12-19",
+   "changelog": "1.1.1: every preset pack shows a thumbnail. A pack uses its instrument's skin thumbnail (one per device); Sprite and Flavor Pro have their own. 1.1: SKINS and PRESETS views. Finds an MPC instrument's folder by name, warns you to back up the factory skin, keeps a copy of every file a skin replaces and can RESTORE them. Plugins install the MPC build only.",
    "tile": "plugins/plugin-store/tile.png",
    "images": [
     "plugins/plugin-store/shot1.jpg",

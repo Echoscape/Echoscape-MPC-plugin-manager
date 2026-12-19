@@ -95,7 +95,7 @@ plugins can be installed straight over the MPC's Wi-Fi, with no computer.
 
 ![Plugin Store on the MPC touch screen](mpc-plugin/screens/discover.png)
 
-- Download [`plugin-store-1.1.0-mpc.zip`](mpc-plugin/release/plugin-store-1.1.0-mpc.zip)
+- Download [`plugin-store-1.1.1-mpc.zip`](mpc-plugin/release/plugin-store-1.1.1-mpc.zip)
   and copy its `ECHOSCAPE - VST - Plugin Store` folder into `VST2 Plugins` on the MPC drive.
 - Turn on third-party plugins (Preferences > Enhancements), restart, and load
   **Plugin Store** as an insert effect on any track (audio passes through untouched).

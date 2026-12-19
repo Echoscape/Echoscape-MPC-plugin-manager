@@ -34,8 +34,8 @@
         "updates",
         "utility"
       ],
-      "released": "2026-12-18",
-      "changelog": "1.1: SKINS and PRESETS views. Finds an MPC instrument's folder by name, warns you to back up the factory skin, keeps a copy of every file a skin replaces and can RESTORE them. Plugins install the MPC build only."
+      "released": "2026-12-19",
+      "changelog": "1.1.1: every preset pack shows a thumbnail. A pack uses its instrument's skin thumbnail (one per device); Sprite and Flavor Pro have their own. 1.1: SKINS and PRESETS views. Finds an MPC instrument's folder by name, warns you to back up the factory skin, keeps a copy of every file a skin replaces and can RESTORE them. Plugins install the MPC build only."
     },
     {
       "id": "drop-zone",
