@@ -123,3 +123,12 @@ npx electron-builder --linux AppImage                              # Linux
 ## Links
 
 [thumpermusic.us](https://www.thumpermusic.us/) · [Bandcamp](https://thumper1.bandcamp.com/) · [Ko-fi](https://ko-fi.com/jamiestarrmusic) · [GitHub](https://github.com/Echoscape)
+
+## Desktop builds and GitHub release zips
+
+`tools/desktop-port/` builds Windows (or Linux) CLAP + VST3 versions of the plugins listed in `plugins.json`, from each plugin's MPC source:
+
+    sh tools/desktop-port/build_all.sh <folder with the plugin repos> /tmp/ports windows
+    python3 tools/desktop-port/package_release.py . /tmp/ports/build-windows <folder with the plugin repos> release-zips
+
+That makes four zips per plugin, ready to attach to a GitHub release: `-MPC-Gen1` (32-bit MPCs), `-MPC-Gen2` (64-bit MPCs), `-Windows-VST3` and `-Windows-CLAP`. `tests/port_test.cpp` loads a Linux CLAP build, plays it, moves every parameter and reloads its state.

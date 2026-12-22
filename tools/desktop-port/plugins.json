@@ -1,0 +1,13 @@
+{ "_doc": "Plugins built as Windows / Linux / macOS CLAP + VST3 by build_all.sh. src is relative to the folder that holds every plugin repo (plugsrc). include: extra include folders.",
+  "plugins": [
+  { "slug": "chop-lab", "name": "Chop Lab", "src": "MPC-Chop-Lab/plugins/mpc/ChopLab.cpp", "include": ["MPC-Chop-Lab/plugins/engine"], "instrument": 1, "features": "instrument,sampler,stereo", "description": "Sample chopper: finds tempo, key and transients and plays chops from pads" },
+  { "slug": "constellation", "name": "Constellation", "src": "constellation-mpc-vst/mpc/src/Constellation.cpp", "instrument": 1, "features": "instrument,sampler,synthesizer,stereo", "description": "One-shot randomiser: eight slots of sorted one-shots that stay in key", "content": "Content/Samples/Bass,Content/Samples/Lead,Content/Samples/Pluck,Content/Samples/Pad,Content/Samples/Keys,Content/Samples/Bell,Content/Samples/Chord,Content/Samples/Arp,Content/Samples/Brass,Content/Samples/Strings,Content/Samples/Guitar,Content/Samples/Vocal,Content/Samples/Synth,Content/Samples/FX,Content/Samples/Other" },
+  { "slug": "seedbank", "name": "Seedbank", "src": "SEEDBANK-MPC-VST/src/Seedbank.cpp", "instrument": 1, "features": "instrument,synthesizer,stereo" },
+  { "slug": "drop-zone", "name": "Drop Zone", "src": "drop-zone-mpc-vst/src/DropZone.cpp", "instrument": 0, "features": "audio-effect,stereo" },
+  { "slug": "fatal-error", "name": "Fatal Error", "src": "fatal-error-mpc-vst/src/FatalError.cpp", "instrument": 0, "features": "audio-effect,glitch,stereo" },
+  { "slug": "ghost-echoes", "name": "Ghost Echoes", "src": "ghost-echoes-mpc-vst/src/GhostEchoes.cpp", "instrument": 0, "features": "audio-effect,delay,stereo" },
+  { "slug": "pixel-pop", "name": "Pixel Pop", "src": "PIXEL-POP-MPC-VST/src/PixelPop.cpp", "instrument": 0, "features": "audio-effect,stereo" },
+  { "slug": "glaze", "name": "Glaze", "src": "glaze-mpc-vst/src/Glaze.cpp", "instrument": 0, "features": "audio-effect,stereo" },
+  { "slug": "capsule", "name": "Capsule", "src": "CAPSULE-MPC-VST/src/Capsule.cpp", "instrument": 0, "features": "audio-effect,reverb,stereo" },
+  { "slug": "series-9", "name": "Series 9", "src": "SERIES-9-MPC-VST/src/Series9.cpp", "instrument": 0, "features": "audio-effect,stereo" }
+] }
