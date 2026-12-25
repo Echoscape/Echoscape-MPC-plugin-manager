@@ -4,6 +4,17 @@
 
 ![The store](docs/store.jpg)
 
+## Downloads
+
+### Plugin Store 1.1.1: one zip per platform
+
+| File | For |
+|---|---|
+| [Plugin-Store-1.1.1-MPC-Gen1.zip](mpc-plugin/release/Plugin-Store-1.1.1-MPC-Gen1.zip) | MPC standalone, 32-bit models (Live, Live II, One, X, Key 61, Force) |
+| [Plugin-Store-1.1.1-MPC-Gen2.zip](mpc-plugin/release/Plugin-Store-1.1.1-MPC-Gen2.zip) | MPC standalone, 64-bit models (Live 3, One gen2 and newer) |
+
+Each zip has an INSTALL.txt. Not sure which MPC zip you need? Install from the ECHOSCAPE Plugin Store, which works on every model.
+
 ## Use it
 
 - **In the browser:** open **https://echoscape.github.io/Echoscape-MPC-plugin-manager/** in **Chrome or Edge** on a computer. Other browsers and phones can browse the store and download each plugin's zip.
