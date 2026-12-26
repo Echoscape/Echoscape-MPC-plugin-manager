@@ -1,5 +1,5 @@
 {
-  "_comment": "One entry per ECHOSCAPE plugin. 'zip' is a path or glob inside the plugin's repo (cloned into the sources folder); leave it out for a plugin that is not built yet (listed as Coming soon). 'images' are globs for screenshots, 'tile' for the 270x110 card art.",
+  "_comment": "One entry per ECHOSCAPE plugin. 'zip' is a path or glob inside the plugin's repo (cloned into the sources folder), or a list of globs for one zip per MPC generation; leave it out for a plugin that is not built yet (listed as Coming soon). '../MPC ZIPS/' is a copy of the 'MPC ZIPS' folder next to the repos, for builds that are not in a repo; '../Multiverse-release/' holds the MPC zips of the Multiverse GitHub release; '../Alloy-build/' the Alloy build made with the MPC Plugin SDK 1.2 (its repo has the source only). 'images' are globs for screenshots, 'screens' the skin pages to draw when there are none, 'tile' the 270x110 card art. 'exclude' / 'keep' leave personal-use presets and samples out of the public zip.",
   "plugins": [
     {
       "id": "chop-lab",
@@ -40,7 +40,7 @@
     {
       "id": "drop-zone",
       "repo": "Echoscape/DROP-ZONE-MPC-VST",
-      "zip": "download/*.zip",
+      "zip": "../MPC ZIPS/drop-zone-1.2.1-mpc.zip",
       "images": [
         "images/drop_zone.png",
         "images/rise.png",
@@ -186,7 +186,12 @@
       "tags": [
         "multi-fx",
         "sequencer"
-      ]
+      ],
+      "zip": [
+        "dist/ECHOSCAPE-Akiba-v*-MPC-Gen1.zip",
+        "dist/ECHOSCAPE-Akiba-v*-MPC-Gen2.zip"
+      ],
+      "released": "2026-12-25"
     },
     {
       "id": "constellation",
@@ -224,24 +229,33 @@
       "tags": [
         "shaper",
         "multi-band"
-      ]
+      ],
+      "zip": [
+        "dist/ECHOSCAPE-Contour-v*-MPC-Gen1.zip",
+        "dist/ECHOSCAPE-Contour-v*-MPC-Gen2.zip"
+      ],
+      "released": "2026-12-25"
     },
     {
       "id": "loop-shifter",
       "repo": "Echoscape/LOOP-SHIFTER-MPC-VST",
       "name": "Loop Shifter",
-      "kind": "instrument",
-      "version": "2.0.0",
-      "summary": "A 4-track loop slicer and shuffler: each track chops a loop into 8, 16 or 32 slices and plays them in sync with the MPC's tempo.",
-      "tile": "previews/mpc-browser-tile.png",
+      "tile": "art/browser-tile-270x110.png",
       "images": [
-        "previews/catalog-screenshot.png",
-        "previews/banner.png"
+        "art/screen-main.png",
+        "art/screen-track-1.png",
+        "art/screen-browse.png",
+        "art/catalog-1280x628.png"
       ],
       "tags": [
         "looper",
         "slicer"
-      ]
+      ],
+      "zip": [
+        "releases/Loop_Shifter_*_MPC_Gen1_32bit.zip",
+        "releases/Loop_Shifter_*_MPC_Gen2_64bit.zip"
+      ],
+      "released": "2026-12-25"
     },
     {
       "id": "glitch-grid",
@@ -254,7 +268,1249 @@
       "tags": [
         "glitch",
         "step sequencer"
-      ]
+      ],
+      "zip": [
+        "releases/Glitch_Grid_*_MPC_Gen1_32bit.zip",
+        "releases/Glitch_Grid_*_MPC_Gen2_64bit.zip"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "alloy",
+      "repo": "Echoscape/ALLOY-MPC-VST",
+      "zip": "../Alloy-build/alloy-1.2.0-mpc.zip",
+      "tags": [
+        "synth",
+        "sampler",
+        "morphing",
+        "mpe"
+      ],
+      "images": [
+        "images/main.png",
+        "images/layer_a.png",
+        "images/layer_b.png",
+        "images/matrix.png",
+        "images/motion.png",
+        "images/fx.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "synthetic-muse",
+      "repo": "Echoscape/SYNTHETIC-MUZE-MPC-VST",
+      "zip": "../MPC ZIPS/synthetic-muse-1.2.0-mpc.zip",
+      "tags": [
+        "vocal",
+        "singing",
+        "lyrics"
+      ],
+      "screens": [
+        "MUSE",
+        "VOICE",
+        "CHARACTER",
+        "FX SEQ"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "wave-lanes",
+      "repo": "Echoscape/WAVE-LANES-MPC-VST",
+      "zip": [
+        "../MPC ZIPS/ECHOSCAPE-Wave-Lanes-v1.3.0-MPC-Gen1.zip",
+        "../MPC ZIPS/ECHOSCAPE-Wave-Lanes-v1.3.0-MPC-Gen2.zip"
+      ],
+      "tags": [
+        "synth",
+        "vector",
+        "wave sequencing"
+      ],
+      "images": [
+        "previews/WaveLanes_LANES.png",
+        "previews/WaveLanes_PERFORM.png",
+        "previews/WaveLanes_MATRIX.png",
+        "previews/WaveLanes_VECTOR.png",
+        "previews/WaveLanes_LFO_ENV.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "culture",
+      "repo": "Echoscape/CULTURE-MPC-VST",
+      "zip": "../MPC ZIPS/culture-1.0.1-mpc.zip",
+      "tags": [
+        "sampler",
+        "library",
+        "one-shots"
+      ],
+      "screens": [
+        "MAP",
+        "FIND",
+        "GROW",
+        "DESIGN",
+        "SEQ"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "crate-lab",
+      "repo": "Echoscape/CRATE-LAB-MPC-VST",
+      "zip": [
+        "releases/Crate-Lab-*-MPC-Gen1-arm32.zip",
+        "releases/Crate-Lab-*-MPC-Gen2-arm64.zip"
+      ],
+      "tags": [
+        "sampler",
+        "chopper",
+        "drum kit"
+      ],
+      "screens": [
+        "DECK",
+        "CHOP",
+        "KIT"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "scrawl",
+      "repo": "Echoscape/SCRAWL-MPC-VST",
+      "zip": [
+        "releases/Scrawl-*-MPC-Gen1-arm32.zip",
+        "releases/Scrawl-*-MPC-Gen2-arm64.zip"
+      ],
+      "tags": [
+        "chords",
+        "sampler"
+      ],
+      "screens": [
+        "PLAY",
+        "CHORD LAYER",
+        "FX"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "starline",
+      "repo": "Echoscape/STARLINE-MPC-VST",
+      "zip": [
+        "releases/Starline-*-MPC-Gen1-arm32.zip",
+        "releases/Starline-*-MPC-Gen2-arm64.zip"
+      ],
+      "tags": [
+        "synth",
+        "melody",
+        "pads"
+      ],
+      "screens": [
+        "PLAY",
+        "SEQ A",
+        "SYNTH",
+        "MOD"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "chrome-horizon",
+      "repo": "Echoscape/CHROME-HORIZON-MPC-VST",
+      "zip": [
+        "releases/Chrome-Horizon-*-MPC-Gen1-arm32.zip",
+        "releases/Chrome-Horizon-*-MPC-Gen2-arm64.zip"
+      ],
+      "tags": [
+        "synth",
+        "synthwave"
+      ],
+      "screens": [
+        "HORIZON",
+        "VOICE",
+        "FILTER",
+        "LFO"
+      ],
+      "summary": "A 4-voice synth with filter, envelopes, LFOs, arpeggiator, step gate and effects, on a synthwave skin.",
+      "released": "2026-12-25"
+    },
+    {
+      "id": "neon-foundry",
+      "repo": "Echoscape/NEON-FOUNDRY-MPC-VST",
+      "zip": [
+        "releases/Neon-Foundry-*-MPC-Gen1-arm32.zip",
+        "releases/Neon-Foundry-*-MPC-Gen2-arm64.zip"
+      ],
+      "tags": [
+        "synth",
+        "mod matrix",
+        "arp"
+      ],
+      "screens": [
+        "MAIN",
+        "OSC",
+        "FILTER"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "mono-eye",
+      "repo": "Echoscape/MONO-EYE-MPC-VST",
+      "zip": [
+        "releases/Mono-Eye-*-MPC-Gen1-arm32.zip",
+        "releases/Mono-Eye-*-MPC-Gen2-arm64.zip"
+      ],
+      "tags": [
+        "synth",
+        "bass",
+        "wobble"
+      ],
+      "screens": [
+        "MAIN",
+        "OSC",
+        "ENV"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "step-shrine",
+      "repo": "Echoscape/STEP-SHRINE-MPC-VST",
+      "zip": [
+        "releases/Step-Shrine-*-MPC-Gen1-arm32.zip",
+        "releases/Step-Shrine-*-MPC-Gen2-arm64.zip"
+      ],
+      "tags": [
+        "synth",
+        "step sequencer"
+      ],
+      "screens": [
+        "MAIN",
+        "LANES",
+        "SYNTH"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "overgrowth",
+      "repo": "Echoscape/OVERGROWTH-MPC-VST",
+      "zip": [
+        "releases/Overgrowth-*-MPC-Gen1-arm32.zip",
+        "releases/Overgrowth-*-MPC-Gen2-arm64.zip"
+      ],
+      "tags": [
+        "generative",
+        "ambient"
+      ],
+      "screens": [
+        "PLAY",
+        "SKY FX"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "hive-mind",
+      "repo": "Echoscape/HIVE-MIND-MPC-VST",
+      "zip": [
+        "releases/Hive-Mind-*-MPC-Gen1-arm32.zip",
+        "releases/Hive-Mind-*-MPC-Gen2-arm64.zip"
+      ],
+      "tags": [
+        "generative",
+        "groove"
+      ],
+      "screens": [
+        "MAIN",
+        "VOICE 1",
+        "MIX"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "kage-groove",
+      "repo": "Echoscape/KAGE-GROOVE-MPC-VST",
+      "zip": [
+        "releases/Kage-Groove-*-MPC-Gen1-arm32.zip",
+        "releases/Kage-Groove-*-MPC-Gen2-arm64.zip"
+      ],
+      "tags": [
+        "groovebox",
+        "slicer",
+        "acid"
+      ],
+      "screens": [
+        "MAIN",
+        "SLICER",
+        "BASS SYNTH"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "kitsune-vox",
+      "repo": "Echoscape/KITSUNE-VOX-MPC-VST",
+      "zip": [
+        "releases/Kitsune-Vox-*-MPC-Gen1-arm32.zip",
+        "releases/Kitsune-Vox-*-MPC-Gen2-arm64.zip"
+      ],
+      "tags": [
+        "vocal",
+        "chops",
+        "sampler"
+      ],
+      "screens": [
+        "PLAY",
+        "FX",
+        "STEPS",
+        "CHOP 1"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "drumline",
+      "repo": "Echoscape/DRUMLINE-MPC-VST",
+      "zip": "../MPC ZIPS/drumline-1.0.0-mpc.zip",
+      "tags": [
+        "drums",
+        "snare",
+        "marching"
+      ],
+      "screens": [
+        "DRUMLINE",
+        "SNARE 1",
+        "BASS + HATS",
+        "SEQUENCER"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "lantern-drums",
+      "repo": "Echoscape/LANTERN-DRUMS-MPC-VST",
+      "zip": [
+        "releases/Lantern-Drums-*-MPC-Gen1-arm32.zip",
+        "releases/Lantern-Drums-*-MPC-Gen2-arm64.zip"
+      ],
+      "tags": [
+        "drums",
+        "drum machine"
+      ],
+      "screens": [
+        "MAIN",
+        "SOUND 1",
+        "SOUND 2"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "hyperdrum",
+      "repo": "Echoscape/HYPERDRUM-MPC-VST",
+      "zip": [
+        "releases/HyperDrum-*-MPC-Gen1-arm32.zip",
+        "releases/HyperDrum-*-MPC-Gen2-arm64.zip"
+      ],
+      "tags": [
+        "drums",
+        "drum synth"
+      ],
+      "screens": [
+        "PERFORM"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "daydream",
+      "repo": "Echoscape/DAYDREAM-MPC-VST",
+      "zip": [
+        "dist/ECHOSCAPE-Daydream-v*-MPC-Gen1.zip",
+        "dist/ECHOSCAPE-Daydream-v*-MPC-Gen2.zip"
+      ],
+      "tags": [
+        "midi",
+        "chords",
+        "melody"
+      ],
+      "images": [
+        "previews/*.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "holovox",
+      "repo": "Echoscape/HOLOVOX-MPC-VST",
+      "zip": [
+        "dist/ECHOSCAPE-HoloVox-v*-MPC-Gen1.zip",
+        "dist/ECHOSCAPE-HoloVox-v*-MPC-Gen2.zip"
+      ],
+      "tags": [
+        "vocal",
+        "singing",
+        "lyrics"
+      ],
+      "images": [
+        "previews/HoloVox_PERFORM.png",
+        "previews/HoloVox_VOICE.png",
+        "previews/HoloVox_CHOP.png",
+        "previews/HoloVox_FX.png",
+        "previews/HoloVox_MACRO.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "splinter",
+      "repo": "Echoscape/SPLINTER-MPC-VST",
+      "zip": [
+        "dist/ECHOSCAPE-Splinter-v*-MPC-Gen1.zip",
+        "dist/ECHOSCAPE-Splinter-v*-MPC-Gen2.zip"
+      ],
+      "tags": [
+        "slicer",
+        "sequencer",
+        "loops"
+      ],
+      "images": [
+        "previews/Splinter_PERFORM.png",
+        "previews/Splinter_SEQ.png",
+        "previews/Splinter_SLICE.png",
+        "previews/Splinter_LOOPS.png",
+        "previews/Splinter_STEP.png",
+        "previews/Splinter_BUS_A.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "loop-shifter-2",
+      "repo": "Echoscape/LOOP-SHIFTER-MPC-VST",
+      "zip": [
+        "dist/ECHOSCAPE-Loop-Shifter-2-v*-MPC-Gen1.zip",
+        "dist/ECHOSCAPE-Loop-Shifter-2-v*-MPC-Gen2.zip"
+      ],
+      "tags": [
+        "looper",
+        "slicer",
+        "glitch"
+      ],
+      "screens": [
+        "MIX"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "supernova",
+      "repo": "Echoscape/SUPERNOVA-MPC-VST",
+      "zip": [
+        "releases/Supernova-*-MPC-Gen1-arm32.zip",
+        "releases/Supernova-*-MPC-Gen2-arm64.zip"
+      ],
+      "tags": [
+        "risers",
+        "impacts",
+        "transitions"
+      ],
+      "screens": [
+        "PERFORM"
+      ],
+      "exclude": [
+        "Content/Presets/*"
+      ],
+      "keep": [
+        "Content/Presets/ECHOSCAPE/*"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "glee-club",
+      "repo": "Echoscape/GLEE-CLUB-MPC-VST",
+      "zip": [
+        "../MPC ZIPS/ECHOSCAPE-Glee-Club-v1.0.0-MPC-Gen1.zip",
+        "../MPC ZIPS/ECHOSCAPE-Glee-Club-v1.0.0-MPC-Gen2.zip"
+      ],
+      "tags": [
+        "harmonizer",
+        "choir",
+        "vocal"
+      ],
+      "images": [
+        "previews/GleeClub_CHOIR.png",
+        "previews/GleeClub_HARMONY.png",
+        "previews/GleeClub_SOUND.png",
+        "previews/GleeClub_STAGE.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "subspace",
+      "repo": "Echoscape/SUBSPACE-MPC-VST",
+      "zip": "../MPC ZIPS/subspace-1.0.0-mpc.zip",
+      "tags": [
+        "bass",
+        "sub",
+        "generative"
+      ],
+      "screens": [
+        "LISTEN",
+        "GENERATE",
+        "ROLL",
+        "SYNTH"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "altiverse",
+      "repo": "Echoscape/Multiverse-VST",
+      "zip": [
+        "altiverse/dist/ECHOSCAPE-Altiverse-v*-MPC-Gen1.zip",
+        "altiverse/dist/ECHOSCAPE-Altiverse-v*-MPC-Gen2.zip"
+      ],
+      "tags": [
+        "multi-fx",
+        "pedals"
+      ],
+      "images": [
+        "altiverse/previews/Altiverse_PERFORM_preview.png",
+        "altiverse/previews/Altiverse_EDIT_preview.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "multiverse",
+      "repo": "Echoscape/Multiverse-VST",
+      "zip": [
+        "../Multiverse-release/Multiverse-v*-MPC-Gen1.zip",
+        "../Multiverse-release/Multiverse-v*-MPC-Gen2.zip"
+      ],
+      "tags": [
+        "multi-fx",
+        "pedals"
+      ],
+      "screens": [
+        "BOARD"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "eras-1960s",
+      "repo": "Echoscape/Eras-1960s---Echoscape-MPC-VST",
+      "zip": [
+        "download/ERAs-1960s-v*-MPC-32bit.zip",
+        "download/ERAs-1960s-v*-MPC-64bit.zip"
+      ],
+      "tags": [
+        "multi-fx",
+        "1960s",
+        "amp",
+        "mastering"
+      ],
+      "images": [
+        "images/mpc-*.png",
+        "images/desktop-page-*.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "eras-1970s",
+      "repo": "Echoscape/Eras-1970s---Echoscape-MPC-VST",
+      "zip": [
+        "download/ERAs-1970s-v*-MPC-32bit.zip",
+        "download/ERAs-1970s-v*-MPC-64bit.zip"
+      ],
+      "tags": [
+        "multi-fx",
+        "1970s",
+        "amp",
+        "mastering"
+      ],
+      "images": [
+        "images/mpc-*.png",
+        "images/desktop-page-*.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "eras-1980s",
+      "repo": "Echoscape/Eras-1980s---Echoscape-MPC-VST",
+      "zip": [
+        "download/ERAs-1980s-v*-MPC-32bit.zip",
+        "download/ERAs-1980s-v*-MPC-64bit.zip"
+      ],
+      "tags": [
+        "multi-fx",
+        "1980s",
+        "amp",
+        "mastering"
+      ],
+      "images": [
+        "images/mpc-*.png",
+        "images/desktop-page-*.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "eras-1990s",
+      "repo": "Echoscape/Eras-1990s---Echoscape-MPC-VST",
+      "zip": [
+        "download/ERAs-1990s-v*-MPC-32bit.zip",
+        "download/ERAs-1990s-v*-MPC-64bit.zip"
+      ],
+      "tags": [
+        "multi-fx",
+        "1990s",
+        "amp",
+        "mastering"
+      ],
+      "images": [
+        "images/mpc-*.png",
+        "images/desktop-page-*.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "eras-2000s",
+      "repo": "Echoscape/Eras-2000s---Echoscape-MPC-VST",
+      "zip": [
+        "download/ERAs-2000s-v*-MPC-32bit.zip",
+        "download/ERAs-2000s-v*-MPC-64bit.zip"
+      ],
+      "tags": [
+        "multi-fx",
+        "2000s",
+        "amp",
+        "mastering"
+      ],
+      "images": [
+        "images/mpc-*.png",
+        "images/desktop-page-*.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "eras-2010s",
+      "repo": "Echoscape/Eras-2010s---Echoscape-MPC-VST",
+      "zip": [
+        "download/ERAs-2010s-v*-MPC-32bit.zip",
+        "download/ERAs-2010s-v*-MPC-64bit.zip"
+      ],
+      "tags": [
+        "multi-fx",
+        "2010s",
+        "amp",
+        "mastering"
+      ],
+      "images": [
+        "images/mpc-*.png",
+        "images/desktop-page-*.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "eras-2020s",
+      "repo": "Echoscape/ERAS-2020-MPC-VSYPT",
+      "zip": [
+        "download/ERAs-2020s-v*-MPC-32bit.zip",
+        "download/ERAs-2020s-v*-MPC-64bit.zip"
+      ],
+      "tags": [
+        "multi-fx",
+        "2020s",
+        "amp",
+        "mastering"
+      ],
+      "images": [
+        "images/mpc-*.png",
+        "images/desktop-page-*.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "model-6",
+      "repo": "Echoscape/MODEL-6-MPC-VST",
+      "zip": [
+        "download/Model-6-v*-MPC-32bit.zip",
+        "download/Model-6-v*-MPC-64bit.zip"
+      ],
+      "tags": [
+        "pedals",
+        "amp",
+        "guitar"
+      ],
+      "images": [
+        "images/mpc-*.png",
+        "images/desktop-page-*.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "shoegaze-board",
+      "repo": "Echoscape/Shoegaze-Pedalboard---MPC-VST",
+      "zip": [
+        "download/Shoegaze-Board-v*-MPC-32bit.zip",
+        "download/Shoegaze-Board-v*-MPC-64bit.zip"
+      ],
+      "tags": [
+        "pedals",
+        "shoegaze",
+        "guitar"
+      ],
+      "images": [
+        "images/mpc-*.png",
+        "images/desktop-page-*.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "meltdown",
+      "repo": "Echoscape/MELTDOWN-MPC-VST",
+      "zip": [
+        "dist/ECHOSCAPE-Meltdown-v*-MPC-Gen1.zip",
+        "dist/ECHOSCAPE-Meltdown-v*-MPC-Gen2.zip"
+      ],
+      "tags": [
+        "distortion",
+        "multi-band"
+      ],
+      "images": [
+        "previews/Meltdown_PERFORM.png",
+        "previews/Meltdown_S1_DRIVE.png",
+        "previews/Meltdown_S1_BAND.png",
+        "previews/Meltdown_FX_SLOTS.png",
+        "previews/Meltdown_MOD.png",
+        "previews/Meltdown_MASTER.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "meltdown-classic",
+      "repo": "Echoscape/MELTDOWN-MPC-VST",
+      "zip": [
+        "dist/classic/ECHOSCAPE-Meltdown-Classic-v*-MPC-Gen1.zip",
+        "dist/classic/ECHOSCAPE-Meltdown-Classic-v*-MPC-Gen2.zip"
+      ],
+      "tags": [
+        "distortion",
+        "waveshaper"
+      ],
+      "images": [
+        "previews/MeltdownClassic_PERFORM.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "rift",
+      "repo": "Echoscape/RIFT-MPC-VST",
+      "zip": [
+        "dist/ECHOSCAPE-Rift-v*-MPC-Gen1.zip",
+        "dist/ECHOSCAPE-Rift-v*-MPC-Gen2.zip"
+      ],
+      "tags": [
+        "granular",
+        "multi-fx"
+      ],
+      "images": [
+        "previews/Rift_PERFORM.png",
+        "previews/Rift_GRAINS.png",
+        "previews/Rift_TIME.png",
+        "previews/Rift_FX.png",
+        "previews/Rift_MOD.png",
+        "previews/Rift_MASTER.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "cosmos-grain",
+      "repo": "Echoscape/COSMOS-GRAIN-MPC-VST",
+      "zip": [
+        "releases/Cosmos-Grain-*-MPC-Gen1-arm32.zip",
+        "releases/Cosmos-Grain-*-MPC-Gen2-arm64.zip"
+      ],
+      "tags": [
+        "granular",
+        "freeze"
+      ],
+      "screens": [
+        "MAIN",
+        "S1 GRAINS",
+        "S1 SCAN"
+      ],
+      "exclude": [
+        "Content/Autochroma Presets/*"
+      ],
+      "keep": [
+        "*README*"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "grain-ghost",
+      "repo": "Echoscape/GRAIN-GHOST-MPC-VST",
+      "zip": [
+        "releases/Grain-Ghost-*-MPC-Gen1-arm32.zip",
+        "releases/Grain-Ghost-*-MPC-Gen2-arm64.zip"
+      ],
+      "tags": [
+        "granular",
+        "stutter"
+      ],
+      "screens": [
+        "MAIN",
+        "GRAINS",
+        "HARVEST",
+        "MOD"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "stutter-pop",
+      "repo": "Echoscape/STUTTER-POP-MPC-VST",
+      "zip": [
+        "dist/ECHOSCAPE-Stutter-Pop-v*-MPC-Gen1.zip",
+        "dist/ECHOSCAPE-Stutter-Pop-v*-MPC-Gen2.zip"
+      ],
+      "tags": [
+        "stutter",
+        "glitch"
+      ],
+      "images": [
+        "previews/StutterPop_PLAY.png",
+        "previews/StutterPop_PADS.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "glitter-bomb",
+      "repo": "Echoscape/Glitterbomb-VST-MPC",
+      "zip": [
+        "dist/ECHOSCAPE-Glitter-Bomb-v*-MPC-Gen1.zip",
+        "dist/ECHOSCAPE-Glitter-Bomb-v*-MPC-Gen2.zip"
+      ],
+      "tags": [
+        "glitch",
+        "step sequencer"
+      ],
+      "images": [
+        "previews/GlitterBomb_LANES_A.png",
+        "previews/GlitterBomb_LANES_B.png",
+        "previews/GlitterBomb_PRESET.png",
+        "previews/GlitterBomb_Retrig.png",
+        "previews/GlitterBomb_Delay.png",
+        "previews/GlitterBomb_Lofi.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "loop-kaiten",
+      "repo": "Echoscape/LOOP-KAITEN-MPC-VST",
+      "zip": [
+        "releases/Loop-Kaiten-*-MPC-Gen1-arm32.zip",
+        "releases/Loop-Kaiten-*-MPC-Gen2-arm64.zip"
+      ],
+      "tags": [
+        "slicer",
+        "step sequencer"
+      ],
+      "screens": [
+        "MAIN",
+        "MIX",
+        "SLC",
+        "LOP"
+      ],
+      "exclude": [
+        "Content/Looperator Presets/*"
+      ],
+      "keep": [
+        "*README*"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "overdrive-kizuna",
+      "repo": "Echoscape/OVERDRIVE-KIZUNA-MPC-VST",
+      "zip": [
+        "releases/Overdrive-Kizuna-*-MPC-Gen1-arm32.zip",
+        "releases/Overdrive-Kizuna-*-MPC-Gen2-arm64.zip"
+      ],
+      "tags": [
+        "multi-fx",
+        "performance"
+      ],
+      "screens": [
+        "MAIN",
+        "SLOT 1"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "prism-shift",
+      "repo": "Echoscape/PRISM-SHIFT-MPC-VST",
+      "zip": [
+        "releases/Prism-Shift-*-MPC-Gen1-arm32.zip",
+        "releases/Prism-Shift-*-MPC-Gen2-arm64.zip"
+      ],
+      "tags": [
+        "spectral",
+        "freeze",
+        "sound design"
+      ],
+      "screens": [
+        "MAIN",
+        "SPECTRAL",
+        "RESYNTH",
+        "FX"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "spectra-phase",
+      "repo": "Echoscape/Spectra-Plugin-Suite-MPC-VST",
+      "zip": [
+        "releases/Spectra_Phase_*_MPC_Gen1_32bit.zip",
+        "releases/Spectra_Phase_*_MPC_Gen2_64bit.zip"
+      ],
+      "tags": [
+        "phaser",
+        "spectral"
+      ],
+      "tile": "plugins/Spectra Phase/art/browser-tile-270x110.png",
+      "images": [
+        "plugins/Spectra Phase/art/mpc-screen.png",
+        "plugins/Spectra Phase/art/catalog-1280x628.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "spectra-resynth",
+      "repo": "Echoscape/Spectra-Plugin-Suite-MPC-VST",
+      "zip": [
+        "releases/Spectra_Resynth_*_MPC_Gen1_32bit.zip",
+        "releases/Spectra_Resynth_*_MPC_Gen2_64bit.zip"
+      ],
+      "tags": [
+        "spectral",
+        "resynthesis"
+      ],
+      "tile": "plugins/Spectra Resynth/art/browser-tile-270x110.png",
+      "images": [
+        "plugins/Spectra Resynth/art/mpc-screen.png",
+        "plugins/Spectra Resynth/art/catalog-1280x628.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "spectra-shape",
+      "repo": "Echoscape/Spectra-Plugin-Suite-MPC-VST",
+      "zip": [
+        "releases/Spectra_Shape_*_MPC_Gen1_32bit.zip",
+        "releases/Spectra_Shape_*_MPC_Gen2_64bit.zip"
+      ],
+      "tags": [
+        "spectral",
+        "shaper"
+      ],
+      "tile": "plugins/Spectra Shape/art/browser-tile-270x110.png",
+      "images": [
+        "plugins/Spectra Shape/art/mpc-screen.png",
+        "plugins/Spectra Shape/art/catalog-1280x628.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "spectra-verb",
+      "repo": "Echoscape/Spectra-Plugin-Suite-MPC-VST",
+      "zip": [
+        "releases/Spectra_Verb_*_MPC_Gen1_32bit.zip",
+        "releases/Spectra_Verb_*_MPC_Gen2_64bit.zip"
+      ],
+      "tags": [
+        "spectral",
+        "reverb"
+      ],
+      "tile": "plugins/Spectra Verb/art/browser-tile-270x110.png",
+      "images": [
+        "plugins/Spectra Verb/art/mpc-screen.png",
+        "plugins/Spectra Verb/art/catalog-1280x628.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "warp-zone",
+      "repo": "Echoscape/WARP-ZONE-MPC-VST",
+      "zip": [
+        "releases/Warp-Zone-*-MPC-Gen1-arm32.zip",
+        "releases/Warp-Zone-*-MPC-Gen2-arm64.zip"
+      ],
+      "tags": [
+        "transitions",
+        "multi-fx"
+      ],
+      "screens": [
+        "PERFORM"
+      ],
+      "exclude": [
+        "Content/Presets/*"
+      ],
+      "keep": [
+        "Content/Presets/ECHOSCAPE/*"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "infinite-warp",
+      "repo": "Echoscape/INFINITE-WARP-MPC-VST",
+      "zip": [
+        "releases/Infinite-Warp-*-MPC-Gen1-arm32.zip",
+        "releases/Infinite-Warp-*-MPC-Gen2-arm64.zip"
+      ],
+      "tags": [
+        "transitions",
+        "vapor pack"
+      ],
+      "screens": [
+        "WARP"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "lift-off",
+      "repo": "Echoscape/LIFT-OFF-MPC-VST",
+      "zip": [
+        "releases/Lift_Off_*_MPC_Gen1_32bit.zip",
+        "releases/Lift_Off_*_MPC_Gen2_64bit.zip"
+      ],
+      "tags": [
+        "transitions",
+        "one knob"
+      ],
+      "tile": "art/tile.png",
+      "images": [
+        "docs/img/lift-off.png",
+        "docs/img/banner.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "sugar-rush",
+      "repo": "Echoscape/SUGAR-RUSH-MPC-VST",
+      "zip": [
+        "releases/Sugar_Rush_*_MPC_Gen1_32bit.zip",
+        "releases/Sugar_Rush_*_MPC_Gen2_64bit.zip"
+      ],
+      "tags": [
+        "transitions",
+        "ear candy"
+      ],
+      "tile": "art/tile.png",
+      "images": [
+        "docs/img/sugar-rush.png",
+        "docs/img/banner.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "aesthetica",
+      "repo": "Echoscape/AESTHETICA-MPC-VST",
+      "zip": [
+        "releases/Aesthetica_*_MPC_Gen1_32bit.zip",
+        "releases/Aesthetica_*_MPC_Gen2_64bit.zip"
+      ],
+      "tags": [
+        "lo-fi",
+        "vapor pack"
+      ],
+      "images": [
+        "gui_preview.png",
+        "gui_preview_chain.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "mall-verb",
+      "repo": "Echoscape/MALL-VERB-MPC-VST",
+      "zip": [
+        "releases/Mall-Verb-*-MPC-Gen1-arm32.zip",
+        "releases/Mall-Verb-*-MPC-Gen2-arm64.zip"
+      ],
+      "tags": [
+        "reverb",
+        "vapor pack"
+      ],
+      "screens": [
+        "PICK",
+        "CHAIN"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "mixtape-95",
+      "repo": "Echoscape/MIXTAPE-95-MPC-VST",
+      "zip": [
+        "releases/Mixtape-95-*-MPC-Gen1-arm32.zip",
+        "releases/Mixtape-95-*-MPC-Gen2-arm64.zip"
+      ],
+      "tags": [
+        "mixing",
+        "vapor pack"
+      ],
+      "screens": [
+        "PICK",
+        "CHAIN"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "vox-2000",
+      "repo": "Echoscape/VOX-2000-MPC-VST",
+      "zip": [
+        "releases/Vox-2000-*-MPC-Gen1-arm32.zip",
+        "releases/Vox-2000-*-MPC-Gen2-arm64.zip"
+      ],
+      "tags": [
+        "vocal",
+        "vapor pack"
+      ],
+      "screens": [
+        "VOX"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "aurora-vox",
+      "repo": "Echoscape/AURORA-VOX-MPC-",
+      "zip": [
+        "dist/ECHOSCAPE-Aurora-Vox-v*-MPC-Gen1.zip",
+        "dist/ECHOSCAPE-Aurora-Vox-v*-MPC-Gen2.zip"
+      ],
+      "tags": [
+        "vocoder",
+        "vocal",
+        "harmony"
+      ],
+      "images": [
+        "previews/AuroraVox_AURORA.png",
+        "previews/AuroraVox_BLEND.png",
+        "previews/AuroraVox_VOX_A.png",
+        "previews/AuroraVox_KEY.png",
+        "previews/AuroraVox_FX.png",
+        "previews/AuroraVox_MOD.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "colorwheel",
+      "repo": "Echoscape/COLORWHEEL-MPC-VST",
+      "zip": [
+        "dist/ECHOSCAPE-Colorwheel-v*-MPC-Gen1.zip",
+        "dist/ECHOSCAPE-Colorwheel-v*-MPC-Gen2.zip"
+      ],
+      "tags": [
+        "resonator",
+        "harmonic"
+      ],
+      "images": [
+        "previews/Colorwheel_PERFORM.png",
+        "previews/Colorwheel_PERFORM_PsychedelicEye.png",
+        "previews/Colorwheel_SCENES.png",
+        "previews/Colorwheel_NOTES.png",
+        "previews/Colorwheel_MAIN.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "static-shock",
+      "repo": "Echoscape/STATIC-SHOCK-MPC-VST",
+      "zip": [
+        "releases/Static-Shock-*-MPC-Gen1-arm32.zip",
+        "releases/Static-Shock-*-MPC-Gen2-arm64.zip"
+      ],
+      "tags": [
+        "resonator",
+        "waveshaper"
+      ],
+      "screens": [
+        "PERFORM"
+      ],
+      "summary": "Scale-locked resonator with a morphing waveshaper: single, fifth, triad, seventh and stack voicings, and an XY pad for morph and chaos.",
+      "released": "2026-12-25"
+    },
+    {
+      "id": "brain-freeze",
+      "repo": "Echoscape/BRAIN-FREEZE-MPC-VST",
+      "zip": [
+        "dist/ECHOSCAPE-Brain-Freeze-v*-MPC-Gen1.zip",
+        "dist/ECHOSCAPE-Brain-Freeze-v*-MPC-Gen2.zip"
+      ],
+      "tags": [
+        "freeze",
+        "texture"
+      ],
+      "images": [
+        "previews/BrainFreeze_PERFORM.png",
+        "previews/BrainFreeze_FREEZE.png",
+        "previews/BrainFreeze_COLOR.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "recoil",
+      "repo": "Echoscape/RECOIL-MPC-VST",
+      "zip": [
+        "dist/ECHOSCAPE-Recoil-v*-MPC-Gen1.zip",
+        "dist/ECHOSCAPE-Recoil-v*-MPC-Gen2.zip"
+      ],
+      "tags": [
+        "drums",
+        "layering",
+        "transient"
+      ],
+      "images": [
+        "previews/Recoil_PERFORM.png",
+        "previews/Recoil_TRANSNT.png",
+        "previews/Recoil_SNAPBACK.png",
+        "previews/Recoil_TRIGGER.png",
+        "previews/Recoil_OUTPUT.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "abyss",
+      "repo": "Echoscape/ABYSS-MPC-VST",
+      "zip": [
+        "dist/ECHOSCAPE-Abyss-v*-MPC-Gen1.zip",
+        "dist/ECHOSCAPE-Abyss-v*-MPC-Gen2.zip"
+      ],
+      "tags": [
+        "sub",
+        "bass"
+      ],
+      "images": [
+        "previews/Abyss_PERFORM.png",
+        "previews/Abyss_MAIN.png",
+        "previews/Abyss_DETECT.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "squeaky-clean",
+      "repo": "Echoscape/SQUEAKY-CLEAN-MPC-VST",
+      "zip": [
+        "dist/ECHOSCAPE-Squeaky-Clean-v*-MPC-Gen1.zip",
+        "dist/ECHOSCAPE-Squeaky-Clean-v*-MPC-Gen2.zip"
+      ],
+      "tags": [
+        "gate",
+        "clean-up"
+      ],
+      "images": [
+        "previews/SqueakyClean_PERFORM.png",
+        "previews/SqueakyClean_BANDS.png",
+        "previews/SqueakyClean_CLEAN.png"
+      ],
+      "released": "2026-12-25"
+    },
+    {
+      "id": "bloom",
+      "repo": "Echoscape/BLOOM-MPC-VST",
+      "zip": [
+        "releases/Bloom-*-MPC-Gen1-arm32.zip",
+        "releases/Bloom-*-MPC-Gen2-arm64.zip"
+      ],
+      "tags": [
+        "multi-fx",
+        "rhythmic"
+      ],
+      "screens": [
+        "BLOOM"
+      ],
+      "released": "2026-12-25"
     }
   ],
   "skins": {

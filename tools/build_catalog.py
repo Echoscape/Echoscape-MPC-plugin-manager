@@ -10,7 +10,13 @@ For every entry in tools/sources.json:
     (MPC 32-bit, MPC 64-bit, MPC desktop for Mac / Windows),
   - copies the 270x110 tile and up to 6 screenshots (JPEG, max 1100 px wide),
   - writes size and SHA-256 so the app can check every download.
-Entries without a zip are listed as "coming-soon".
+Entries without a "zip" are listed as "coming-soon". If "zip" is set but its files are not on this computer, the plugin
+keeps the zip, tile and screenshots already in plugins/<id>/.
+"zip" can be a list, for plugins released as one zip per MPC generation: ["dist/*-MPC-Gen1.zip", "dist/*-MPC-Gen2.zip"]
+are merged into one plugin folder that holds both builds.
+"exclude" (with "keep" for exceptions) lists files that must not be published, such as presets and samples that are for
+personal use only: patterns of paths inside the plugin folder, where * also matches "/".
+"screens" names touch-screen pages to draw from the plugin's skin (tools/skin_preview.py) when the repo has no pictures.
 Store fields (price, buy link) come from tools/store.json and are merged in.
 
 Two zips per plugin:
@@ -23,8 +29,10 @@ over the instrument's own "Plugin Skins" folder (target mode "folder": the store
 
 Preset packs (catalog "presetPacks"): tools/packs.json, see README "Preset packs".
 """
-import datetime, glob, hashlib, io, json, os, re, sys, zipfile
+import datetime, fnmatch, glob, hashlib, io, json, os, re, sys, zipfile
 from PIL import Image
+
+import skin_preview
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -94,19 +102,58 @@ def plugin_folder_in_zip(zf):
     return None
 
 
+def read_plugin(paths, exclude=(), keep=()):
+    """Merges the plugin folders of one or more zips. Returns (folder name, plugin.json as a dict, {relative path: bytes})."""
+    folder_name, manifest, files = None, {}, {}
+    for path in paths:
+        zf = zipfile.ZipFile(path)
+        folder = plugin_folder_in_zip(zf)
+        if not folder:
+            raise SystemExit(f"{path}: no plugin folder")
+        name, m = folder.rstrip("/").split("/")[-1], json.loads(zf.read(folder + "plugin.json"))
+        if folder_name and (name, m.get("version"), m.get("uid")) != (folder_name, manifest.get("version"), manifest.get("uid")):
+            raise SystemExit(f"{path}: not the same plugin and version as {paths[0]}")
+        folder_name = name
+        for n in zf.namelist():
+            rel = n[len(folder):]
+            if not n.startswith(folder) or n.endswith("/"):
+                continue
+            hit = lambda patterns: any(fnmatch.fnmatchcase(rel, p) for p in patterns)
+            if hit(exclude) and not hit(keep):
+                continue
+            data = zf.read(n)
+            if rel in files and rel != "plugin.json" and files[rel].replace(b"\r\n", b"\n") != data.replace(b"\r\n", b"\n"):
+                print(f"  note: {folder_name}/{rel} differs between the zips, using the one from {os.path.basename(path)}")
+            files[rel] = data
+        merged = {**manifest, **m}
+        if manifest and merged != manifest:
+            files["plugin.json"] = (json.dumps(merged, indent=2, ensure_ascii=False) + "\n").encode()
+        manifest = merged
+    return folder_name, manifest, files
+
+
+def same_zip(path, members):
+    """True if the zip at path already holds exactly these files, so it can stay as published."""
+    if not os.path.exists(path):
+        return False
+    with zipfile.ZipFile(path) as z:
+        return sorted(z.namelist()) == sorted(members) and all(z.read(n) == d for n, d in members.items())
+
+
 def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
 def pack_zip(path, files, base, prefix):
     """files: absolute paths under base; stored in the zip as prefix + relative path. PNG/JPG/WAV are stored, the rest deflated."""
-    with zipfile.ZipFile(path, "w") as w:
-        for f in sorted(files):
-            rel = os.path.relpath(f, base).replace(os.sep, "/")
-            info = zipfile.ZipInfo(prefix + rel, date_time=(2026, 12, 17, 0, 0, 0))
-            info.compress_type = zipfile.ZIP_STORED if f.lower().endswith((".png", ".jpg", ".jpeg", ".wav")) else zipfile.ZIP_DEFLATED
-            info.external_attr = 0o644 << 16
-            w.writestr(info, open(f, "rb").read())
+    members = {prefix + os.path.relpath(f, base).replace(os.sep, "/"): open(f, "rb").read() for f in files}
+    if not same_zip(path, members):
+        with zipfile.ZipFile(path, "w") as w:
+            for n in sorted(members):
+                info = zipfile.ZipInfo(n, date_time=(2026, 12, 17, 0, 0, 0))
+                info.compress_type = zipfile.ZIP_STORED if n.lower().endswith((".png", ".jpg", ".jpeg", ".wav")) else zipfile.ZIP_DEFLATED
+                info.external_attr = 0o644 << 16
+                w.writestr(info, members[n])
     d = open(path, "rb").read()
     return {"size": len(d), "sha256": hashlib.sha256(d).hexdigest(), "files": len(files)}
 
@@ -131,7 +178,8 @@ def build_skins(cfg, store):
         dest = os.path.join(ROOT, "skins", sid)
         os.makedirs(dest, exist_ok=True)
         for f in glob.glob(os.path.join(dest, "*")):
-            os.remove(f)
+            if os.path.basename(f) != f"{sid}-{version}.zip":
+                os.remove(f)
         files = [os.path.join(dp, f) for dp, _, fs in os.walk(ps) for f in fs if not f.startswith(".")]
         z = os.path.join(dest, f"{sid}-{version}.zip")
         info = pack_zip(z, files, ps, "Plugin Skins/")
@@ -174,7 +222,8 @@ def build_packs(store):
             dest = os.path.join(ROOT, "packs", p["id"])
             os.makedirs(dest, exist_ok=True)
             for f in glob.glob(os.path.join(dest, "*.zip")):
-                os.remove(f)
+                if os.path.basename(f) != f"{p['id']}-{entry['version']}.zip":
+                    os.remove(f)
             files = [os.path.join(dp, f) for dp, _, fs in os.walk(base) for f in fs if not f.startswith(".")]
             z = os.path.join(dest, f"{p['id']}-{entry['version']}.zip")
             entry["download"] = {"url": f"packs/{p['id']}/{os.path.basename(z)}", **pack_zip(z, files, base, "")}
@@ -195,44 +244,54 @@ def main():
             continue
         dest = os.path.join(ROOT, "plugins", pid)
         os.makedirs(dest, exist_ok=True)
-        for f in glob.glob(os.path.join(dest, "*")):
-            os.remove(f)
         entry = {"id": pid, "repo": e["repo"], "tags": e.get("tags", [])}
         manifest = {}
-        zip_path = None
-        if e.get("zip"):
-            hits = sorted(glob.glob(os.path.join(repo_dir, e["zip"])))
-            zip_path = hits[-1] if hits else None
+        patterns = [e["zip"]] if isinstance(e.get("zip"), str) else e.get("zip", [])
+        found = [sorted(glob.glob(os.path.join(repo_dir, g))) for g in patterns]
+        sources = [hits[-1] for hits in found if hits]
+        reuse = False
+        if patterns and len(sources) < len(patterns):
+            published = sorted(glob.glob(os.path.join(dest, "*-all.zip"))) or sorted(glob.glob(os.path.join(dest, "*-mpc.zip")))
+            if not published:
+                raise SystemExit(f"{pid}: release zip not found: {patterns}")
+            print(f"  note: {pid}: release zip not on this computer, keeping the published one")
+            sources, reuse = published[-1:], True
+        old = {} if reuse else {f: open(f, "rb").read() for f in glob.glob(os.path.join(dest, "*")) if not f.endswith(".zip")}
+        for f in old:
+            os.remove(f)
         tile_bytes = None
-        if zip_path:
-            zf = zipfile.ZipFile(zip_path)
-            folder = plugin_folder_in_zip(zf)
-            manifest = json.loads(zf.read(folder + "plugin.json"))
-            folder_name = folder.rstrip("/").split("/")[-1]
-            names = [n for n in zf.namelist() if n.startswith(folder) and not n.endswith("/")]
+        plugin_files = {}
+        if sources:
+            folder_name, manifest, plugin_files = read_plugin(sources, e.get("exclude", ()), e.get("keep", ()))
             version = manifest.get("version", "1.0.0")
-            rel = [n[len(folder):] for n in names]
+            rel = sorted(plugin_files)
             desktop = tuple(x for x in (manifest.get("macOS-arm64"), manifest.get("macOS-intel64")) if x)
             def is_desktop(r):
                 return (desktop and r.startswith(tuple(d + "/" for d in desktop))) or r == manifest.get("windows-intel64") \
                     or r.startswith(("VST/macOS-", "VST/windows-"))
-            def write_zip(path, members):
-                with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as w:
-                    for n in members:
-                        info = zipfile.ZipInfo(folder_name + "/" + n[len(folder):], date_time=(2026, 12, 16, 0, 0, 0))
-                        info.compress_type = zipfile.ZIP_DEFLATED
-                        info.external_attr = 0o644 << 16
-                        w.writestr(info, zf.read(n))
-            out_zip = os.path.join(dest, f"{pid}-{version}-mpc.zip")
-            mpc_names = [n for n in names if not is_desktop(n[len(folder):])]
-            write_zip(out_zip, mpc_names)
-            data = open(out_zip, "rb").read()
-            full = None
-            if len(mpc_names) != len(names):
-                full_zip = os.path.join(dest, f"{pid}-{version}-all.zip")
-                write_zip(full_zip, names)
-                fd = open(full_zip, "rb").read()
-                full = {"url": f"plugins/{pid}/{os.path.basename(full_zip)}", "size": len(fd), "sha256": hashlib.sha256(fd).hexdigest(), "files": len(names)}
+            def write_zip(kind, names):
+                path = os.path.join(dest, f"{pid}-{version}-{kind}.zip")
+                members = {folder_name + "/" + n: plugin_files[n] for n in names}
+                if not same_zip(path, members):
+                    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as w:
+                        for n in sorted(members):
+                            info = zipfile.ZipInfo(n, date_time=(2026, 12, 16, 0, 0, 0))
+                            info.compress_type = zipfile.ZIP_DEFLATED
+                            info.external_attr = 0o644 << 16
+                            w.writestr(info, members[n])
+                data = open(path, "rb").read()
+                if len(data) > 100 * 1024 * 1024:
+                    raise SystemExit(f"{path}: GitHub refuses files over 100 MB")
+                written.append(path)
+                return {"url": f"plugins/{pid}/{os.path.basename(path)}", "size": len(data),
+                        "sha256": hashlib.sha256(data).hexdigest(), "files": len(names)}
+            written = []
+            mpc_names = [n for n in rel if not is_desktop(n)]
+            download = write_zip("mpc", mpc_names)
+            full = write_zip("all", rel) if len(mpc_names) != len(rel) else None
+            for f in glob.glob(os.path.join(dest, "*.zip")):
+                if f not in written:
+                    os.remove(f)
             builds = []
             if manifest.get("file32") in rel: builds.append("mpc-arm32")
             if manifest.get("file64") in rel: builds.append("mpc-arm64")
@@ -240,17 +299,10 @@ def main():
             if any(r.startswith((manifest.get("macOS-intel64") or "\0") + "/") for r in rel): builds.append("mac-intel64")
             if manifest.get("windows-intel64") in rel: builds.append("windows-x64")
             user_data = [d for d in ("Content",) if any(r.startswith(d + "/") for r in rel)]
-            entry.update({
-                "status": "available", "folder": folder_name,
-                "download": {"url": f"plugins/{pid}/{os.path.basename(out_zip)}", "size": len(data),
-                             "sha256": hashlib.sha256(data).hexdigest(), "files": len(mpc_names)},
-                "builds": builds, "userData": user_data,
-            })
+            entry.update({"status": "available", "folder": folder_name, "download": download, "builds": builds, "userData": user_data})
             if full:
                 entry["downloadFull"] = full
-            bi = folder + "Plugin Skins/browser_images/soundsmode.png"
-            if bi in zf.namelist():
-                tile_bytes = zf.read(bi)
+            tile_bytes = plugin_files.get("Plugin Skins/browser_images/soundsmode.png")
         else:
             mpath = os.path.join(repo_dir, e.get("manifest", "plugin.json"))
             if os.path.exists(mpath):
@@ -267,30 +319,31 @@ def main():
             "category": manifest.get("category", ""), "uid": manifest.get("uid", ""),
             "summary": desc, "released": e.get("released", ""), "changelog": e.get("changelog", ""),
         })
-        # tile: the plugin's own Sounds-mode tile, else a repo tile
+        # tile: the plugin's own Sounds-mode tile, else a repo tile, else made from the first picture
         tile_dst = os.path.join(dest, "tile.png")
-        if tile_bytes:
-            open(tile_dst, "wb").write(tile_bytes)
-        else:
+        if not reuse:
+            shots = []
+            for g in e.get("images", []):
+                for f in sorted(glob.glob(os.path.join(repo_dir, g))):
+                    if not os.path.basename(f).startswith("tile") and f not in shots:
+                        shots.append(f)
+            if not shots and "Plugin Skins/TUI.json" in plugin_files:
+                skin = {n[len("Plugin Skins/"):]: d for n, d in plugin_files.items() if n.startswith("Plugin Skins/")}
+                for _, im in skin_preview.pages(skin, pick=e.get("screens")):
+                    shots.append(io.BytesIO())
+                    im.save(shots[-1], "PNG")
             t = first([e["tile"]] if e.get("tile") else [], repo_dir)
-            if t:
+            if tile_bytes:
+                open(tile_dst, "wb").write(tile_bytes)
+            elif t:
                 Image.open(t).convert("RGBA").save(tile_dst)
-        shots_for_tile = [f for g in e.get("images", []) for f in sorted(glob.glob(os.path.join(repo_dir, g)))]
-        if not os.path.exists(tile_dst) and shots_for_tile:
-            make_tile(shots_for_tile[0], name, tile_dst)
+            elif shots:
+                make_tile(shots[0], name, tile_dst)
+            for i, f in enumerate(shots[:6]):
+                save_jpeg(f, os.path.join(dest, f"shot{i + 1}.jpg"))
         if os.path.exists(tile_dst):
             entry["tile"] = f"plugins/{pid}/tile.png"
-        shots = []
-        for g in e.get("images", []):
-            for f in sorted(glob.glob(os.path.join(repo_dir, g))):
-                if os.path.basename(f).startswith("tile") or f in shots:
-                    continue
-                shots.append(f)
-        entry["images"] = []
-        for i, f in enumerate(shots[:6]):
-            dst = os.path.join(dest, f"shot{i + 1}.jpg")
-            save_jpeg(f, dst)
-            entry["images"].append(f"plugins/{pid}/shot{i + 1}.jpg")
+        entry["images"] = [f"plugins/{pid}/{os.path.basename(f)}" for f in sorted(glob.glob(os.path.join(dest, "shot*.jpg")))]
         entry.update(store.get("defaults", {}))
         entry.update(store.get("plugins", {}).get(pid, {}))
         out.append(entry)
