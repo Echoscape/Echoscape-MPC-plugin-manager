@@ -38,7 +38,10 @@ Every plugin page, the drive panel and the 🐞 **Feedback** button open a short
 
 ## The catalog
 
-Plugins: Chop Lab, Drop Zone, Fatal Error, Ghost Echoes, Seedbank, Pixel Pop, Glaze, Capsule and Series 9. Coming soon: Akiba, Constellation, Contour, Loop Shifter and Glitch Grid.
+80 plugins, plus the Plugin Store itself. All of them have builds for both MPC generations.
+
+- **Instruments:** Alloy, Chop Lab, Chrome Horizon, Constellation, Crate Lab, Culture, Daydream, Drumline, Hive Mind, HoloVox, HyperDrum, Kage Groove, Kitsune Vox, Lantern Drums, Loop Shifter, Loop Shifter 2, Mono Eye, Neon Foundry, Overgrowth, Scrawl, Seedbank, Splinter, Starline, Step Shrine, Supernova, Synthetic Muse, Wave Lanes.
+- **Effects:** Abyss, Aesthetica, Akiba, Altiverse, Aurora Vox, Bloom, Brain Freeze, Capsule, Colorwheel, Contour, Cosmos Grain, Drop Zone, ERAs 1960s, ERAs 1970s, ERAs 1980s, ERAs 1990s, ERAs 2000s, ERAs 2010s, ERAs 2020s, Fatal Error, Ghost Echoes, Glaze, Glee Club, Glitch Grid, Glitter Bomb, Grain Ghost, Infinite Warp, Lift Off, Loop Kaiten, Mall Verb, Meltdown, Meltdown Classic, Mixtape 95, Model 6, Multiverse, Overdrive Kizuna, Pixel Pop, Prism Shift, Recoil, Rift, Series 9, Shoegaze Board, Spectra Phase, Spectra Resynth, Spectra Shape, Spectra Verb, Squeaky Clean, Static Shock, Stutter Pop, SubSpace, Sugar Rush, Vox 2000, Warp Zone.
 
 | File | What it is |
 |---|---|
@@ -48,11 +51,15 @@ Plugins: Chop Lab, Drop Zone, Fatal Error, Ghost Echoes, Seedbank, Pixel Pop, Gl
 | `tools/store.json` | Store settings: links, and per-plugin `price` (`free`, `pay-what-you-want` or e.g. `$15`), `buy` link, `badge` (NEW / UPDATED), `featured`, `source` |
 | `tools/build_catalog.py` | Builds all of the above from the plugin repos, plus the issue forms |
 
-**Adding or updating a plugin:** put its MPC zip in its repo (any zip that holds `ECHOSCAPE - VST - <Name>/plugin.json` works), add or edit its line in `tools/sources.json`, clone the plugin repos side by side, then run:
+**Adding or updating a plugin:** put its MPC zip in its repo (any zip that holds `ECHOSCAPE - VST - <Name>/plugin.json` works; for one zip per MPC generation, list both and they are merged), add or edit its line in `tools/sources.json`, clone the plugin repos side by side, then run:
 
 ```sh
 python3 tools/build_catalog.py <folder with the plugin repos>
 ```
+
+**Personal-use presets and samples** must not go in the store. List them under `exclude` (with `keep` for exceptions) in `tools/sources.json` and the build leaves them out of the public zip.
+
+A plugin whose release zip is not on your computer keeps the zip that is already in `plugins/<id>/`. A repo without screenshots gets pictures drawn from the plugin's skin (`tools/skin_preview.py`).
 
 Commit and push. The website and the desktop app read the catalog from GitHub, so everyone sees the new version without updating anything.
 
