@@ -14,6 +14,8 @@ Entries without a "zip" are listed as "coming-soon". If "zip" is set but its fil
 keeps the zip, tile and screenshots already in plugins/<id>/.
 "zip" can be a list, for plugins released as one zip per MPC generation: ["dist/*-MPC-Gen1.zip", "dist/*-MPC-Gen2.zip"]
 are merged into one plugin folder that holds both builds.
+When plugins/<id>/ already holds a newer version than the repo's release zips (a skin repaired here), that one is kept.
+"tools/tiles/<id>.png" is the store tile of a plugin; it comes before any other tile.
 "exclude" (with "keep" for exceptions) lists files that must not be published, such as presets and samples that are for
 personal use only: patterns of paths inside the plugin folder, where * also matches "/".
 "screens" names touch-screen pages to draw from the plugin's skin (tools/skin_preview.py) when the repo has no pictures.
@@ -28,10 +30,13 @@ Skins (catalog "skins"): every "<Vendor> - <Format> - <Instrument>" folder of th
 over the instrument's own "Plugin Skins" folder (target mode "folder": the store locates the instrument folder).
 
 Preset packs (catalog "presetPacks"): tools/packs.json, see README "Preset packs".
+
+Windows plugins and Android apps (catalog "windows", "android"): tools/build_downloads.py.
 """
-import datetime, fnmatch, glob, hashlib, io, json, os, re, sys, zipfile
+import datetime, fnmatch, glob, hashlib, io, json, os, re, shutil, sys, zipfile
 from PIL import Image
 
+import build_downloads
 import skin_preview
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -232,6 +237,11 @@ def build_packs(store):
     return out
 
 
+def zip_version(paths):
+    """The version in a plugin zip's plugin.json as a tuple of numbers, to compare two zips."""
+    return tuple(int(n) for n in re.findall(r"\d+", read_plugin(paths, (), ())[1].get("version", "0")))
+
+
 def main():
     src = json.load(open(os.path.join(HERE, "sources.json")))
     store = json.load(open(os.path.join(HERE, "store.json")))
@@ -256,6 +266,11 @@ def main():
                 raise SystemExit(f"{pid}: release zip not found: {patterns}")
             print(f"  note: {pid}: release zip not on this computer, keeping the published one")
             sources, reuse = published[-1:], True
+        kept = sorted(glob.glob(os.path.join(dest, "*-mpc.zip")))
+        if sources and not reuse and kept and zip_version(kept[-1:]) > zip_version(sources):
+            print(f"  note: {pid}: the published version is newer than the release zip, keeping it")
+            sources = sorted(glob.glob(os.path.join(dest, "*-all.zip"))) or kept
+            sources, reuse = sources[-1:], True
         old = {} if reuse else {f: open(f, "rb").read() for f in glob.glob(os.path.join(dest, "*")) if not f.endswith(".zip")}
         for f in old:
             os.remove(f)
@@ -329,7 +344,9 @@ def main():
                         shots.append(f)
             if not shots and "Plugin Skins/TUI.json" in plugin_files:
                 skin = {n[len("Plugin Skins/"):]: d for n, d in plugin_files.items() if n.startswith("Plugin Skins/")}
-                for _, im in skin_preview.pages(skin, pick=e.get("screens")):
+                pfile = os.path.join(HERE, "params", f"{pid}.json")
+                params = json.load(open(pfile, encoding="utf-8")) if os.path.exists(pfile) else None
+                for _, im in skin_preview.pages(skin, limit=6, pick=e.get("screens"), params=params):
                     shots.append(io.BytesIO())
                     im.save(shots[-1], "PNG")
             t = first([e["tile"]] if e.get("tile") else [], repo_dir)
@@ -341,6 +358,9 @@ def main():
                 make_tile(shots[0], name, tile_dst)
             for i, f in enumerate(shots[:6]):
                 save_jpeg(f, os.path.join(dest, f"shot{i + 1}.jpg"))
+        own_tile = os.path.join(HERE, "tiles", f"{pid}.png")
+        if os.path.exists(own_tile):
+            shutil.copyfile(own_tile, tile_dst)
         if os.path.exists(tile_dst):
             entry["tile"] = f"plugins/{pid}/tile.png"
         entry["images"] = [f"plugins/{pid}/{os.path.basename(f)}" for f in sorted(glob.glob(os.path.join(dest, "shot*.jpg")))]
@@ -355,6 +375,7 @@ def main():
         "schema": 2, "store": store.get("store", {}),
         "updated": datetime.date.today().isoformat(),
         "plugins": out, "skins": skins, "presetPacks": packs,
+        **build_downloads.build(SRC),
     }
     json.dump(cat, open(os.path.join(ROOT, "catalog.json"), "w"), indent=1)
     print("catalog.json:", len(out), "plugins,", len(skins), "skins,", len(packs), "preset packs")

@@ -11,7 +11,7 @@
   "issues": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/issues",
   "feedbackEmail": "ThumperMusic86@gmail.com"
  },
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "plugins": [
   {
    "id": "chop-lab",
@@ -444,10 +444,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Akiba",
    "download": {
-    "url": "plugins/akiba/akiba-1.0.0-mpc.zip",
-    "size": 4435611,
-    "sha256": "2b549cf407296edab0f6d533da33e525ecfe1ac57506706998c427f2698d3c68",
-    "files": 483
+    "url": "plugins/akiba/akiba-1.0.1-mpc.zip",
+    "size": 6835357,
+    "sha256": "40bf8bccbbf186ff9fd64807f7409b0cd5fd3076d48d25738a830ed2040c6453",
+    "files": 496
    },
    "builds": [
     "mpc-arm32",
@@ -456,20 +456,21 @@
    "userData": [],
    "name": "Akiba",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "ECak",
    "summary": "Creative multi-FX rack. 8 slots x 26 effects, an 8x16 FX sequencer grid, an 8x8 modulation matrix, ANIMATE / RANDOMIZE / dice, XY pad and macro. Neon Tokyo interface.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: fixed knobs that were drawn cut in half, and new page design.",
    "tile": "plugins/akiba/tile.png",
    "images": [
     "plugins/akiba/shot1.jpg",
     "plugins/akiba/shot2.jpg",
     "plugins/akiba/shot3.jpg",
     "plugins/akiba/shot4.jpg",
-    "plugins/akiba/shot5.jpg"
+    "plugins/akiba/shot5.jpg",
+    "plugins/akiba/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -489,10 +490,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Constellation",
    "download": {
-    "url": "plugins/constellation/constellation-1.2.0-mpc.zip",
-    "size": 1617756,
-    "sha256": "dee878cf843142107aa63782a38b97bb8bfdaa3fad18512debe554cca0496b1d",
-    "files": 174
+    "url": "plugins/constellation/constellation-1.2.1-mpc.zip",
+    "size": 4999463,
+    "sha256": "3f4d548c6c140351b3c2a1a5ccc9caa51903fc05390c386f8182f0710817adc5",
+    "files": 198
    },
    "builds": [
     "mpc-arm32",
@@ -503,19 +504,21 @@
    ],
    "name": "Constellation",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.2.0",
+   "version": "1.2.1",
    "kind": "instrument",
    "category": "Synth",
    "uid": "ECst",
    "summary": "One-shot randomiser. Eight slots of one-shots (48 built-in, your WAVs, or saved projects' sample pools); every note can pick a different slot. 40 presets by instrument type, pick modes, per-note variation, 16-step arpeggiator with a touch step sequencer, an 8-route mod matrix, filter, motion and a full FX chain with FX presets.",
    "released": "2026-12-17",
-   "changelog": "1.2: touch step sequencer, 8-route mod matrix, FX preset knobs, 16 new sounds (808s, basses, pianos, bells, chip) and 40 presets by instrument type.",
+   "changelog": "1.2.1: new page design. 1.2: touch step sequencer, 8-route mod matrix, FX preset knobs, 16 new sounds (808s, basses, pianos, bells, chip) and 40 presets by instrument type.",
    "tile": "plugins/constellation/tile.png",
    "images": [
     "plugins/constellation/shot1.jpg",
     "plugins/constellation/shot2.jpg",
     "plugins/constellation/shot3.jpg",
-    "plugins/constellation/shot4.jpg"
+    "plugins/constellation/shot4.jpg",
+    "plugins/constellation/shot5.jpg",
+    "plugins/constellation/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic",
@@ -569,10 +572,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Loop Shifter",
    "download": {
-    "url": "plugins/loop-shifter/loop-shifter-2.1.0-mpc.zip",
-    "size": 647849,
-    "sha256": "774fda5cffa805712d00069f5e7e35c9981168cdf6403a0500b0af3bd97c8156",
-    "files": 15
+    "url": "plugins/loop-shifter/loop-shifter-2.1.1-mpc.zip",
+    "size": 1313977,
+    "sha256": "82ce68c3a4da1dc7a37a9a055f0f984ee464eaa4a61ca350a493696d0eb66c1c",
+    "files": 21
    },
    "builds": [
     "mpc-arm32",
@@ -583,19 +586,21 @@
    ],
    "name": "Loop Shifter",
    "manufacturer": "ECHOSCAPE",
-   "version": "2.1.0",
+   "version": "2.1.1",
    "kind": "instrument",
    "category": "Sampler",
    "uid": "ENeb",
    "summary": "4-track loop remixer and sequencer: slices loops and re-sequences them with shuffle, reverse, density, pitch, dynamics and ratchets; 12 variations on MIDI notes; per-track filter, crush, delay and reverb.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "2.1.1: new page design.",
    "tile": "plugins/loop-shifter/tile.png",
    "images": [
     "plugins/loop-shifter/shot1.jpg",
     "plugins/loop-shifter/shot2.jpg",
     "plugins/loop-shifter/shot3.jpg",
-    "plugins/loop-shifter/shot4.jpg"
+    "plugins/loop-shifter/shot4.jpg",
+    "plugins/loop-shifter/shot5.jpg",
+    "plugins/loop-shifter/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -720,7 +725,9 @@
     "plugins/synthetic-muse/shot1.jpg",
     "plugins/synthetic-muse/shot2.jpg",
     "plugins/synthetic-muse/shot3.jpg",
-    "plugins/synthetic-muse/shot4.jpg"
+    "plugins/synthetic-muse/shot4.jpg",
+    "plugins/synthetic-muse/shot5.jpg",
+    "plugins/synthetic-muse/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -805,7 +812,9 @@
     "plugins/culture/shot1.jpg",
     "plugins/culture/shot2.jpg",
     "plugins/culture/shot3.jpg",
-    "plugins/culture/shot4.jpg"
+    "plugins/culture/shot4.jpg",
+    "plugins/culture/shot5.jpg",
+    "plugins/culture/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -884,7 +893,9 @@
    "images": [
     "plugins/scrawl/shot1.jpg",
     "plugins/scrawl/shot2.jpg",
-    "plugins/scrawl/shot3.jpg"
+    "plugins/scrawl/shot3.jpg",
+    "plugins/scrawl/shot4.jpg",
+    "plugins/scrawl/shot5.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -924,7 +935,9 @@
     "plugins/starline/shot1.jpg",
     "plugins/starline/shot2.jpg",
     "plugins/starline/shot3.jpg",
-    "plugins/starline/shot4.jpg"
+    "plugins/starline/shot4.jpg",
+    "plugins/starline/shot5.jpg",
+    "plugins/starline/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -963,7 +976,9 @@
     "plugins/chrome-horizon/shot1.jpg",
     "plugins/chrome-horizon/shot2.jpg",
     "plugins/chrome-horizon/shot3.jpg",
-    "plugins/chrome-horizon/shot4.jpg"
+    "plugins/chrome-horizon/shot4.jpg",
+    "plugins/chrome-horizon/shot5.jpg",
+    "plugins/chrome-horizon/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -979,9 +994,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Neon Foundry",
    "download": {
-    "url": "plugins/neon-foundry/neon-foundry-1.0.0-mpc.zip",
-    "size": 1534880,
-    "sha256": "517afecf4fb6d0d3e45db9620a3dc26ccf44b2b4f1ea6a70d8c27c77115873fc",
+    "url": "plugins/neon-foundry/neon-foundry-1.0.1-mpc.zip",
+    "size": 1134637,
+    "sha256": "f879f8106df67a24b7bfb693168336e1bbb85dc6b5510497d9326ebc498add2c",
     "files": 18
    },
    "builds": [
@@ -991,18 +1006,21 @@
    "userData": [],
    "name": "Neon Foundry",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "instrument",
    "category": "Synth",
    "uid": "E0Vy",
    "summary": "Modulation-heavy poly synth: 2 oscillators with 8 modes (VA sync, PWM, supersaw, fractal, wavetable, FM, formant, waveguide), sub + noise, 8 filter models, looping env, 2 LFOs, 2 step sequencers, 8-slot mod matrix, Morph, arpeggiator, 3 FX. Showa-era hardware skin.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork.",
    "tile": "plugins/neon-foundry/tile.png",
    "images": [
     "plugins/neon-foundry/shot1.jpg",
     "plugins/neon-foundry/shot2.jpg",
-    "plugins/neon-foundry/shot3.jpg"
+    "plugins/neon-foundry/shot3.jpg",
+    "plugins/neon-foundry/shot4.jpg",
+    "plugins/neon-foundry/shot5.jpg",
+    "plugins/neon-foundry/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -1018,10 +1036,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Mono Eye",
    "download": {
-    "url": "plugins/mono-eye/mono-eye-1.0.0-mpc.zip",
-    "size": 712266,
-    "sha256": "fae447e81d76a109510db3304e4f65f42e6e36fdb2b575601fc0f918eaa74d93",
-    "files": 17
+    "url": "plugins/mono-eye/mono-eye-1.0.1-mpc.zip",
+    "size": 868997,
+    "sha256": "3f009625b6b653f99c53c6fa19caab6a9deebe4e423aa359e01f1d72ee7d1794",
+    "files": 18
    },
    "builds": [
     "mpc-arm32",
@@ -1032,18 +1050,21 @@
    ],
    "name": "Mono Eye",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "instrument",
    "category": "Synth",
    "uid": "E8n2",
    "summary": "Monophonic wobble-bass synth: 2 oscillators x 6 engines (Saw Regiment, Analog Sync, FM, Transformer, Spectromat, Phase Stressor), sub, 2 filters with vowel, Wobble and Sound knobs, mod sequencer, bass processor and a 16-step FX sequencer. 8-bit arcade skin.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork.",
    "tile": "plugins/mono-eye/tile.png",
    "images": [
     "plugins/mono-eye/shot1.jpg",
     "plugins/mono-eye/shot2.jpg",
-    "plugins/mono-eye/shot3.jpg"
+    "plugins/mono-eye/shot3.jpg",
+    "plugins/mono-eye/shot4.jpg",
+    "plugins/mono-eye/shot5.jpg",
+    "plugins/mono-eye/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -1058,9 +1079,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Step Shrine",
    "download": {
-    "url": "plugins/step-shrine/step-shrine-1.0.0-mpc.zip",
-    "size": 2457110,
-    "sha256": "4248481941726539e3cdc812da779a06c8258de303655fbf01bace692eb99df4",
+    "url": "plugins/step-shrine/step-shrine-1.0.1-mpc.zip",
+    "size": 2010930,
+    "sha256": "25c7c027162a570e07d6313d491b944707e752bc2d44b99a35a6df10cd0debac",
     "files": 22
    },
    "builds": [
@@ -1072,18 +1093,21 @@
    ],
    "name": "Step Shrine",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "instrument",
    "category": "Synth",
    "uid": "Efqw",
    "summary": "Polymetric step-sequencer synth in the Thesys style: 32-step Pitch, Velocity, Gate, Chord and Mod lanes with their own length and direction, scale quantise, 6-voice synth (6 waves, sub, filter, ADSR, glide, drive), delay and reverb. Reads Thesys .sbe presets from Content. Retro diner neon skin.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork.",
    "tile": "plugins/step-shrine/tile.png",
    "images": [
     "plugins/step-shrine/shot1.jpg",
     "plugins/step-shrine/shot2.jpg",
-    "plugins/step-shrine/shot3.jpg"
+    "plugins/step-shrine/shot3.jpg",
+    "plugins/step-shrine/shot4.jpg",
+    "plugins/step-shrine/shot5.jpg",
+    "plugins/step-shrine/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -1098,9 +1122,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Overgrowth",
    "download": {
-    "url": "plugins/overgrowth/overgrowth-1.0.0-mpc.zip",
-    "size": 803552,
-    "sha256": "3993cf082d4f9566a926b7d84847aab7cb9fbf9377f76d986d97d2b53cf151c3",
+    "url": "plugins/overgrowth/overgrowth-1.0.1-mpc.zip",
+    "size": 945998,
+    "sha256": "56b47a5ed19a6baf64567a9a0e71f70eb396bbc23824e63d64a88bc225c7a32d",
     "files": 27
    },
    "builds": [
@@ -1112,17 +1136,21 @@
    ],
    "name": "Overgrowth",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "instrument",
    "category": "Synth",
    "uid": "EBVa",
    "summary": "Generative botanica instrument: hold a pad and six lanes of 16-step patterns (kalimba, felt piano, harp, strings, choir, vox chops, field textures) bloom in your scale, with orbit motion, warmth, shimmer reverb and Bloom.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork.",
    "tile": "plugins/overgrowth/tile.png",
    "images": [
     "plugins/overgrowth/shot1.jpg",
-    "plugins/overgrowth/shot2.jpg"
+    "plugins/overgrowth/shot2.jpg",
+    "plugins/overgrowth/shot3.jpg",
+    "plugins/overgrowth/shot4.jpg",
+    "plugins/overgrowth/shot5.jpg",
+    "plugins/overgrowth/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -1137,9 +1165,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Hive Mind",
    "download": {
-    "url": "plugins/hive-mind/hive-mind-1.0.0-mpc.zip",
-    "size": 3202719,
-    "sha256": "c1b09b3ab5c0a4ac8d3c1f174d1fcfefab293426dcefc37ceef05fc8a6719167",
+    "url": "plugins/hive-mind/hive-mind-1.0.1-mpc.zip",
+    "size": 2749745,
+    "sha256": "275b7a2c4bb82c471bdc71ee2f163cd554b612d4012f59c0f6d508e879cc97cd",
     "files": 21
    },
    "builds": [
@@ -1151,18 +1179,21 @@
    ],
    "name": "Hive Mind",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "instrument",
    "category": "Synth",
    "uid": "EdIa",
    "summary": "Generative 8-voice groove instrument in the Nest style: each voice has its own trigger generator (Euclid, Random, Turing, Clock, Binary, Follow), scale-quantised pitch source and sound (7 drums, bass, pluck, keys, mallet, string, bell); Density, Chaos and Mutate; reverb, delay, drive and rain. Reads Nest .sbep presets from Content. Rainy neon alley skin.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork.",
    "tile": "plugins/hive-mind/tile.png",
    "images": [
     "plugins/hive-mind/shot1.jpg",
     "plugins/hive-mind/shot2.jpg",
-    "plugins/hive-mind/shot3.jpg"
+    "plugins/hive-mind/shot3.jpg",
+    "plugins/hive-mind/shot4.jpg",
+    "plugins/hive-mind/shot5.jpg",
+    "plugins/hive-mind/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -1178,9 +1209,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Kage Groove",
    "download": {
-    "url": "plugins/kage-groove/kage-groove-1.0.0-mpc.zip",
-    "size": 2602026,
-    "sha256": "a0cddd44a0524f63684ff7786e1fb150b992e8a823e30f6998e303c1db88cd87",
+    "url": "plugins/kage-groove/kage-groove-1.0.1-mpc.zip",
+    "size": 2583605,
+    "sha256": "e98b2c9b4dcf7bde9e80e4238182b2a2a30df4c02995e142c45f1cdee0c191df",
     "files": 30
    },
    "builds": [
@@ -1192,18 +1223,21 @@
    ],
    "name": "Kage Groove",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "instrument",
    "category": "Synth",
    "uid": "EHtz",
    "summary": "Groove box in the Egoist style: 16-step loop slicer, acid bass line, kick/snare/hat sequencer and a 7-lane FX sequencer (looper, tape stop, chorus, lo-fi, reverb, delay, filter). Runs with the MPC transport; reads Egoist .sbep presets from Content. Neon tube-art skin.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork.",
    "tile": "plugins/kage-groove/tile.png",
    "images": [
     "plugins/kage-groove/shot1.jpg",
     "plugins/kage-groove/shot2.jpg",
-    "plugins/kage-groove/shot3.jpg"
+    "plugins/kage-groove/shot3.jpg",
+    "plugins/kage-groove/shot4.jpg",
+    "plugins/kage-groove/shot5.jpg",
+    "plugins/kage-groove/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -1219,9 +1253,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Kitsune Vox",
    "download": {
-    "url": "plugins/kitsune-vox/kitsune-vox-1.0.0-mpc.zip",
-    "size": 6278265,
-    "sha256": "6298dda8b3352c1e11d3b5aa2edc1590eef35b3ec05ab38225df15f2d2848378",
+    "url": "plugins/kitsune-vox/kitsune-vox-1.0.1-mpc.zip",
+    "size": 6132772,
+    "sha256": "957895b5e7d782900c88eedbd5c3f4e4bdb54dc8d87ad589a110a29e18a86f08",
     "files": 53
    },
    "builds": [
@@ -1233,19 +1267,21 @@
    ],
    "name": "Kitsune Vox",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "instrument",
    "category": "Sampler",
    "uid": "EsnR",
    "summary": "Pad-played vocal chop instrument: 16 chop slots on pads with per-chop start/end, pitch, speed, tempo fit, direction, play mode, choke, envelope, pan and level. Pad X, Pad Y and Pressure (MPCe-mappable, plus channel and poly aftertouch) steer the effects of held chops. Mod, delay, reverb, four macros, 16-step chop sequencer. Loads your own WAVs. Midnight fox-shrine skin.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: new page design.",
    "tile": "plugins/kitsune-vox/tile.png",
    "images": [
     "plugins/kitsune-vox/shot1.jpg",
     "plugins/kitsune-vox/shot2.jpg",
     "plugins/kitsune-vox/shot3.jpg",
-    "plugins/kitsune-vox/shot4.jpg"
+    "plugins/kitsune-vox/shot4.jpg",
+    "plugins/kitsune-vox/shot5.jpg",
+    "plugins/kitsune-vox/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -1287,7 +1323,9 @@
     "plugins/drumline/shot1.jpg",
     "plugins/drumline/shot2.jpg",
     "plugins/drumline/shot3.jpg",
-    "plugins/drumline/shot4.jpg"
+    "plugins/drumline/shot4.jpg",
+    "plugins/drumline/shot5.jpg",
+    "plugins/drumline/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -1302,9 +1340,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Lantern Drums",
    "download": {
-    "url": "plugins/lantern-drums/lantern-drums-1.0.0-mpc.zip",
-    "size": 12045065,
-    "sha256": "e551cd33b44b7ce8b5ff580d973b2b9fdb06906d33b94b36f879f87dc0a8019d",
+    "url": "plugins/lantern-drums/lantern-drums-1.0.1-mpc.zip",
+    "size": 6770928,
+    "sha256": "76ca6d520768c46eee01487ae1088fa6f06d802524291893e94052d48cf1be67",
     "files": 31
    },
    "builds": [
@@ -1316,18 +1354,21 @@
    ],
    "name": "Lantern Drums",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "instrument",
    "category": "Drums",
    "uid": "EuwU",
    "summary": "8-instrument layered drum machine in the DrumComputer style: synth tone + two sample layers per instrument, bipolar filter, drive, 16-step velocity sequencer with per-lane length, glue compressor, delay, reverb. Sample library from Content; reads DrumComputer .sbb kits. Shadow-play neon skin.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork.",
    "tile": "plugins/lantern-drums/tile.png",
    "images": [
     "plugins/lantern-drums/shot1.jpg",
     "plugins/lantern-drums/shot2.jpg",
-    "plugins/lantern-drums/shot3.jpg"
+    "plugins/lantern-drums/shot3.jpg",
+    "plugins/lantern-drums/shot4.jpg",
+    "plugins/lantern-drums/shot5.jpg",
+    "plugins/lantern-drums/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -1342,10 +1383,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - HyperDrum",
    "download": {
-    "url": "plugins/hyperdrum/hyperdrum-1.0.0-mpc.zip",
-    "size": 519625,
-    "sha256": "c1658600dd79830a9033e63313531fc4b543a0c264fc66d56a083906b6e22607",
-    "files": 33
+    "url": "plugins/hyperdrum/hyperdrum-1.0.1-mpc.zip",
+    "size": 1503710,
+    "sha256": "77d92b89089f1df3e2c7abee4ebacb387c3b6169bc75a0e40e51dc543b2ff3d1",
+    "files": 40
    },
    "builds": [
     "mpc-arm32",
@@ -1354,16 +1395,21 @@
    "userData": [],
    "name": "HyperDrum",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "instrument",
    "category": "Instrument",
    "uid": "EHDr",
    "summary": "An 8-track performance drum synth. 23 structures, dual wavetable oscillators, noise and tick sources, 6 filters, 16 kits, LIVE ROLL, FEEL, RND, VSP, 5 master FX, MEQ, reverb and tape delay.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: new page design.",
    "tile": "plugins/hyperdrum/tile.png",
    "images": [
-    "plugins/hyperdrum/shot1.jpg"
+    "plugins/hyperdrum/shot1.jpg",
+    "plugins/hyperdrum/shot2.jpg",
+    "plugins/hyperdrum/shot3.jpg",
+    "plugins/hyperdrum/shot4.jpg",
+    "plugins/hyperdrum/shot5.jpg",
+    "plugins/hyperdrum/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -1379,10 +1425,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Daydream",
    "download": {
-    "url": "plugins/daydream/daydream-1.0.0-mpc.zip",
-    "size": 576492,
-    "sha256": "5e67ef446820b29e1891f75c7e435a19dda60b87f654c320375e6f24c7e8b6df",
-    "files": 39
+    "url": "plugins/daydream/daydream-1.0.1-mpc.zip",
+    "size": 853562,
+    "sha256": "6fb1b5f633f1c81999cafc9b98c130e5db4f8c8ed3ba6c990ac09b17285e9d8c",
+    "files": 41
    },
    "builds": [
     "mpc-arm32",
@@ -1393,13 +1439,13 @@
    ],
    "name": "Daydream",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "instrument",
    "category": "Instrument",
    "uid": "EdDr",
    "summary": "Genre-flavoured MIDI variations (chords, bass, melody, arp, drums) of a captured loop, a .mid file or a genre progression, played with built-in sounds and exported as .mid.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: new page design.",
    "tile": "plugins/daydream/tile.png",
    "images": [
     "plugins/daydream/shot1.jpg",
@@ -1420,10 +1466,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - HoloVox",
    "download": {
-    "url": "plugins/holovox/holovox-1.0.0-mpc.zip",
-    "size": 767878,
-    "sha256": "d952c3b5c66650431584140773fe8752bac84e78add6006dda614fec9b2317be",
-    "files": 36
+    "url": "plugins/holovox/holovox-1.0.1-mpc.zip",
+    "size": 1321388,
+    "sha256": "79090ffd54c5840ce2a2e10390da25bfe95c9c9d015a373f9e745463edace92c",
+    "files": 40
    },
    "builds": [
     "mpc-arm32",
@@ -1434,13 +1480,13 @@
    ],
    "name": "HoloVox",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "instrument",
    "category": "Instrument",
    "uid": "EhVx",
    "summary": "A singing vocal synth that sings your lyrics. Sing, choir and tempo-synced chop modes, six voices, built-in FX and macros.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: new page design.",
    "tile": "plugins/holovox/tile.png",
    "images": [
     "plugins/holovox/shot1.jpg",
@@ -1463,10 +1509,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Splinter",
    "download": {
-    "url": "plugins/splinter/splinter-1.0.0-mpc.zip",
-    "size": 1139640,
-    "sha256": "f6113d8611789d9ba9b8eb14da5060db3460c1986daea7ed1a5fba66e3e904fc",
-    "files": 105
+    "url": "plugins/splinter/splinter-1.0.1-mpc.zip",
+    "size": 1276836,
+    "sha256": "442f64464d688ead12d8648a03a7f9743d21e391e2d454552296fae901ac23be",
+    "files": 110
    },
    "builds": [
     "mpc-arm32",
@@ -1475,13 +1521,13 @@
    "userData": [],
    "name": "Splinter",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "instrument",
    "category": "Synth",
    "uid": "ESpl",
    "summary": "Slice sequencer. Up to four loops (built-in or WAVs from the drive) are sliced, then ROLL builds new patterns that stay in time and in key. Per-step editing, two FX buses, plays .splinter presets from the desktop version.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: new page design.",
    "tile": "plugins/splinter/tile.png",
    "images": [
     "plugins/splinter/shot1.jpg",
@@ -1505,10 +1551,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Loop Shifter 2",
    "download": {
-    "url": "plugins/loop-shifter-2/loop-shifter-2-1.0.0-mpc.zip",
-    "size": 1488049,
-    "sha256": "0807954a2d28cf118080d1796f5549b740277f2391208bbdb155753730b4e65f",
-    "files": 15
+    "url": "plugins/loop-shifter-2/loop-shifter-2-1.0.1-mpc.zip",
+    "size": 2754064,
+    "sha256": "e94c4016cb619daa012e57c30416925af3f5ea25c65770cfe76169fe78c58be8",
+    "files": 26
    },
    "builds": [
     "mpc-arm32",
@@ -1519,16 +1565,21 @@
    ],
    "name": "Loop Shifter 2",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "instrument",
    "category": "Synth",
    "uid": "EKVO",
    "summary": "4-track loop remixer. Each loop is cut into 16 slices with a 16-step sequencer per track, step glitch effects and a live glitch override. Loops from Content/Loops and a 'Loop Shifter Loops' folder on the drive.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: new page design.",
    "tile": "plugins/loop-shifter-2/tile.png",
    "images": [
-    "plugins/loop-shifter-2/shot1.jpg"
+    "plugins/loop-shifter-2/shot1.jpg",
+    "plugins/loop-shifter-2/shot2.jpg",
+    "plugins/loop-shifter-2/shot3.jpg",
+    "plugins/loop-shifter-2/shot4.jpg",
+    "plugins/loop-shifter-2/shot5.jpg",
+    "plugins/loop-shifter-2/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -1544,10 +1595,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Supernova",
    "download": {
-    "url": "plugins/supernova/supernova-1.0.0-mpc.zip",
-    "size": 2379833,
-    "sha256": "41976d1cb27d5b86fb5780ec8386ae8f114a9f4473bcda14e793d28df1eb57e0",
-    "files": 256
+    "url": "plugins/supernova/supernova-1.0.1-mpc.zip",
+    "size": 2680151,
+    "sha256": "6b6e1de6589583543bbac7b4db6ff85a8e56a30fd782eb15ef7d60675c5c6531",
+    "files": 264
    },
    "builds": [
     "mpc-arm32",
@@ -1558,16 +1609,21 @@
    ],
    "name": "Supernova",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "instrument",
    "category": "Synth",
    "uid": "ESnv",
    "summary": "Riser / drop / impact instrument. Sweep, noise and chord generators with 17 Start-to-End curves over a tempo-synced length, a 23-type filter, drive, LFOs, pumper, delay, reverb, an end-of-rise HIT (sub boom + crash) and a FALL. Also plays The Riser presets (.tfx).",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: new page design.",
    "tile": "plugins/supernova/tile.png",
    "images": [
-    "plugins/supernova/shot1.jpg"
+    "plugins/supernova/shot1.jpg",
+    "plugins/supernova/shot2.jpg",
+    "plugins/supernova/shot3.jpg",
+    "plugins/supernova/shot4.jpg",
+    "plugins/supernova/shot5.jpg",
+    "plugins/supernova/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -1701,10 +1757,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Multiverse",
    "download": {
-    "url": "plugins/multiverse/multiverse-1.0.0-mpc.zip",
-    "size": 551014,
-    "sha256": "6b0f3761069f6fa9654bb4ea248ccd66f47bcb7404422fde5d1d68420bf38f9d",
-    "files": 8
+    "url": "plugins/multiverse/multiverse-1.0.1-mpc.zip",
+    "size": 1048350,
+    "sha256": "27e622efbe4e4f3cb04d3a4e19be5bf77be05c10ff9247c8272692a1b5f7925b",
+    "files": 12
    },
    "builds": [
     "mpc-arm32",
@@ -1713,16 +1769,19 @@
    "userData": [],
    "name": "Multiverse",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "EMv1",
    "summary": "Six-slot multistomp effect chain with 834 Zoom-inspired DSP models.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: new page design.",
    "tile": "plugins/multiverse/tile.png",
    "images": [
-    "plugins/multiverse/shot1.jpg"
+    "plugins/multiverse/shot1.jpg",
+    "plugins/multiverse/shot2.jpg",
+    "plugins/multiverse/shot3.jpg",
+    "plugins/multiverse/shot4.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -2095,10 +2154,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Meltdown",
    "download": {
-    "url": "plugins/meltdown/meltdown-2.0.0-mpc.zip",
-    "size": 1857121,
-    "sha256": "a7c53f3f5166e9be294d7c9c19cd14b762f3204a1b17caf7f0b610763f43ec7d",
-    "files": 212
+    "url": "plugins/meltdown/meltdown-2.0.1-mpc.zip",
+    "size": 3444513,
+    "sha256": "0886b09fdc5d380166212e0fcc5756890d71c033d2de2635d6fef0ed5c57fe70",
+    "files": 223
    },
    "builds": [
     "mpc-arm32",
@@ -2109,13 +2168,13 @@
    ],
    "name": "Meltdown",
    "manufacturer": "ECHOSCAPE",
-   "version": "2.0.0",
+   "version": "2.0.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "EMlt",
    "summary": "A three-stage band-split distortion (34 drive types, feedback, stage FX, tone, width, drawn envelopes and macros) that also plays Thermal presets (.xml).",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "2.0.1: new page design.",
    "tile": "plugins/meltdown/tile.png",
    "images": [
     "plugins/meltdown/shot1.jpg",
@@ -2138,10 +2197,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Meltdown Classic",
    "download": {
-    "url": "plugins/meltdown-classic/meltdown-classic-1.2.0-mpc.zip",
-    "size": 2785242,
-    "sha256": "a05a03490c7a2eed7db0e0760b73cbc4bc9f03555898c2d7a55487ce402584f5",
-    "files": 38
+    "url": "plugins/meltdown-classic/meltdown-classic-1.2.1-mpc.zip",
+    "size": 3209257,
+    "sha256": "b171351c81c3ff627567fdbfc1ee88d9dcbc32c056542a58f25cbdf0d6c52578",
+    "files": 41
    },
    "builds": [
     "mpc-arm32",
@@ -2150,16 +2209,19 @@
    "userData": [],
    "name": "Meltdown Classic",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.2.0",
+   "version": "1.2.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "Es2K",
    "summary": "An elastic morphing waveshaper with a tuned oscillator, perturbator, resonator, squeezer, micro feedback loop and reverb.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.2.1: fixed knobs that were drawn cut in half, and new page design.",
    "tile": "plugins/meltdown-classic/tile.png",
    "images": [
-    "plugins/meltdown-classic/shot1.jpg"
+    "plugins/meltdown-classic/shot1.jpg",
+    "plugins/meltdown-classic/shot2.jpg",
+    "plugins/meltdown-classic/shot3.jpg",
+    "plugins/meltdown-classic/shot4.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -2174,10 +2236,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Rift",
    "download": {
-    "url": "plugins/rift/rift-2.0.0-mpc.zip",
-    "size": 1449024,
-    "sha256": "56e692f5098b484163c55aaf7e3316f58121662d9d0f2bcbe03121908f011c72",
-    "files": 121
+    "url": "plugins/rift/rift-2.0.1-mpc.zip",
+    "size": 1793559,
+    "sha256": "7e04beb2cd29ff2e3a33354aef3f89085ef22ad9b91b0a4f9796babc81262ab3",
+    "files": 125
    },
    "builds": [
     "mpc-arm32",
@@ -2188,13 +2250,13 @@
    ],
    "name": "Rift",
    "manufacturer": "ECHOSCAPE",
-   "version": "2.0.0",
+   "version": "2.0.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "ERft",
    "summary": "A granular multi-effect (pitch, stretch, freeze, grain delay, FX slots, drawn envelopes and macros) that also plays Portal presets (.xml).",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "2.0.1: new page design.",
    "tile": "plugins/rift/tile.png",
    "images": [
     "plugins/rift/shot1.jpg",
@@ -2217,9 +2279,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Cosmos Grain",
    "download": {
-    "url": "plugins/cosmos-grain/cosmos-grain-1.0.0-mpc.zip",
-    "size": 1673841,
-    "sha256": "5b534b5513b97a81fb244e942bc16b99344f8b69cb0cffb0a2f9e299c9a7cffe",
+    "url": "plugins/cosmos-grain/cosmos-grain-1.0.1-mpc.zip",
+    "size": 2460237,
+    "sha256": "65be1ba10aee44c1d9ae1d41460cbe57982cfcc89452007f1072568b7dc58013",
     "files": 20
    },
    "builds": [
@@ -2231,18 +2293,21 @@
    ],
    "name": "Cosmos Grain",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "effect",
    "category": "Fx",
    "uid": "E3m0",
    "summary": "Three-stream granular effect in the Autochroma style: rolling buffer with freeze, per-stream rate/duration/offset/pitch+scale/reverse/spread/pan/gain/quantize, live/scan/fixed modes, grain shape, filters, and four modulators (LFO, envelope, macro, pulse, random) with two destinations each. Reads Autochroma .impreset presets from Content. Line-art skin.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork.",
    "tile": "plugins/cosmos-grain/tile.png",
    "images": [
     "plugins/cosmos-grain/shot1.jpg",
     "plugins/cosmos-grain/shot2.jpg",
-    "plugins/cosmos-grain/shot3.jpg"
+    "plugins/cosmos-grain/shot3.jpg",
+    "plugins/cosmos-grain/shot4.jpg",
+    "plugins/cosmos-grain/shot5.jpg",
+    "plugins/cosmos-grain/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -2257,9 +2322,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Grain Ghost",
    "download": {
-    "url": "plugins/grain-ghost/grain-ghost-1.0.0-mpc.zip",
-    "size": 1136791,
-    "sha256": "ca7cb06a4bf60c870e601c725bf9a2f231def3d5a86d28dbb3e542074b04ac74",
+    "url": "plugins/grain-ghost/grain-ghost-1.0.1-mpc.zip",
+    "size": 1145413,
+    "sha256": "e009eb74d4b1e2c6cbec3ad9c599cf2d710cf8498d33ac2367e3560dd093aca5",
     "files": 15
    },
    "builds": [
@@ -2269,19 +2334,21 @@
    "userData": [],
    "name": "Grain Ghost",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "effect",
    "category": "Fx",
    "uid": "EtN4",
    "summary": "Realtime granular effect in the Graindad style: loop capture (continuous, host-synced, transient or MIDI), up to 64 grains in Freeze / Stutter / Glitch / Texturize modes, 12 main controls driven by the Harvester with Auto-Pilot, 16-step trigger sequencer, LFO and randomizer, filter, delay and reverb (hall, spring, shimmer). Haunted-night skin with BOO the grain ghost.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork.",
    "tile": "plugins/grain-ghost/tile.png",
    "images": [
     "plugins/grain-ghost/shot1.jpg",
     "plugins/grain-ghost/shot2.jpg",
     "plugins/grain-ghost/shot3.jpg",
-    "plugins/grain-ghost/shot4.jpg"
+    "plugins/grain-ghost/shot4.jpg",
+    "plugins/grain-ghost/shot5.jpg",
+    "plugins/grain-ghost/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -2335,10 +2402,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Glitter Bomb",
    "download": {
-    "url": "plugins/glitter-bomb/glitter-bomb-1.1.0-mpc.zip",
-    "size": 516367,
-    "sha256": "39c83b20e2f06b7cc86f3c7616cd7979863987f59588c979541b4188d57c865d",
-    "files": 82
+    "url": "plugins/glitter-bomb/glitter-bomb-1.1.1-mpc.zip",
+    "size": 2133329,
+    "sha256": "b0e26a77a252f1fd48a8867106cf83d4c1a00697fb9e7303eace18352c889e8c",
+    "files": 95
    },
    "builds": [
     "mpc-arm32",
@@ -2349,13 +2416,13 @@
    ],
    "name": "Glitter Bomb",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.1.0",
+   "version": "1.1.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "EgBm",
    "summary": "A lane-sequenced glitch multi-effect that plays Glitch 2 presets (.g2prg / .g2bnk).",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.1.1: new page design.",
    "tile": "plugins/glitter-bomb/tile.png",
    "images": [
     "plugins/glitter-bomb/shot1.jpg",
@@ -2378,9 +2445,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Loop Kaiten",
    "download": {
-    "url": "plugins/loop-kaiten/loop-kaiten-1.0.0-mpc.zip",
-    "size": 2070628,
-    "sha256": "1b4013dcba905a810fec8bc69f70723e8e7ca659530232ca43fb42f9fe841e9a",
+    "url": "plugins/loop-kaiten/loop-kaiten-1.0.1-mpc.zip",
+    "size": 1958715,
+    "sha256": "062d07fdb79e0d42edc5b69e2d24c068943d910fc990a778c1f40ce69f185366",
     "files": 21
    },
    "builds": [
@@ -2392,19 +2459,21 @@
    ],
    "name": "Loop Kaiten",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "Etj7",
    "summary": "16-step loop-slicing effect sequencer: Slice, Loop, Env, Filter, FX1 and FX2 lanes with 20 types per step plus Tie. Looperator preset import. Cyberpunk skin.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork.",
    "tile": "plugins/loop-kaiten/tile.png",
    "images": [
     "plugins/loop-kaiten/shot1.jpg",
     "plugins/loop-kaiten/shot2.jpg",
     "plugins/loop-kaiten/shot3.jpg",
-    "plugins/loop-kaiten/shot4.jpg"
+    "plugins/loop-kaiten/shot4.jpg",
+    "plugins/loop-kaiten/shot5.jpg",
+    "plugins/loop-kaiten/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -2443,7 +2512,11 @@
    "tile": "plugins/overdrive-kizuna/tile.png",
    "images": [
     "plugins/overdrive-kizuna/shot1.jpg",
-    "plugins/overdrive-kizuna/shot2.jpg"
+    "plugins/overdrive-kizuna/shot2.jpg",
+    "plugins/overdrive-kizuna/shot3.jpg",
+    "plugins/overdrive-kizuna/shot4.jpg",
+    "plugins/overdrive-kizuna/shot5.jpg",
+    "plugins/overdrive-kizuna/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -2459,9 +2532,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Prism Shift",
    "download": {
-    "url": "plugins/prism-shift/prism-shift-1.0.0-mpc.zip",
-    "size": 447676,
-    "sha256": "48de8e7645852b5ffc56d36c6885c5360d979cb411f971cae285b2361934a004",
+    "url": "plugins/prism-shift/prism-shift-1.0.1-mpc.zip",
+    "size": 491372,
+    "sha256": "17367500b0802b4667434b737aa804a2aa8969c6687d55608436ce3258d4d389",
     "files": 16
    },
    "builds": [
@@ -2473,19 +2546,20 @@
    ],
    "name": "Prism Shift",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "effect",
    "category": "Fx",
    "uid": "Egh9",
    "summary": "Spectral / resynthesis sound-design effect in the Transfigure style: 8 STFT algorithms (freeze bloom, spectral delay, band isolate, shift/stretch, stereo scatter, robot/whisper, gate, crystallize), a peak-tracking resynth with scales, two FX slots, XY macros, Freeze, LFO and envelope modulation. Reads Transfigure .sbtr presets from Content. 16-bit action-game skin.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork.",
    "tile": "plugins/prism-shift/tile.png",
    "images": [
     "plugins/prism-shift/shot1.jpg",
     "plugins/prism-shift/shot2.jpg",
     "plugins/prism-shift/shot3.jpg",
-    "plugins/prism-shift/shot4.jpg"
+    "plugins/prism-shift/shot4.jpg",
+    "plugins/prism-shift/shot5.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -2648,10 +2722,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Warp Zone",
    "download": {
-    "url": "plugins/warp-zone/warp-zone-1.0.0-mpc.zip",
-    "size": 1556658,
-    "sha256": "6ccf35098b90f7a8ee7add9247e896b3030ef2ff9d0bf2ea0372016b99829091",
-    "files": 196
+    "url": "plugins/warp-zone/warp-zone-1.0.1-mpc.zip",
+    "size": 1791056,
+    "sha256": "0c87c5f263407c76400d13b7264912a11c96fcbb9281c82ca979310f601e70bd",
+    "files": 204
    },
    "builds": [
     "mpc-arm32",
@@ -2662,16 +2736,21 @@
    ],
    "name": "Warp Zone",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "EWrp",
    "summary": "A transition / motion multi-effect (7 slots, 28 modules, Start/End ranges moved by one motion: Macro, Sequencer, LFO, Follower, Sidechain or Gate) with an XY pad (Amount x Dry/Wet). Also plays Transit and Transit 2 presets (.baby).",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: new page design.",
    "tile": "plugins/warp-zone/tile.png",
    "images": [
-    "plugins/warp-zone/shot1.jpg"
+    "plugins/warp-zone/shot1.jpg",
+    "plugins/warp-zone/shot2.jpg",
+    "plugins/warp-zone/shot3.jpg",
+    "plugins/warp-zone/shot4.jpg",
+    "plugins/warp-zone/shot5.jpg",
+    "plugins/warp-zone/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -2944,10 +3023,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Aurora Vox",
    "download": {
-    "url": "plugins/aurora-vox/aurora-vox-1.1.0-mpc.zip",
-    "size": 4632935,
-    "sha256": "26123bdaafad42ff938c8f51053ad7afc81471ecec1827e8c9a90fae9b2d0919",
-    "files": 553
+    "url": "plugins/aurora-vox/aurora-vox-1.1.1-mpc.zip",
+    "size": 5258740,
+    "sha256": "5fe8f4b726308301571912626a993ef80e0a202fb26ee636e94c4e2366a86766",
+    "files": 559
    },
    "builds": [
     "mpc-arm32",
@@ -2958,13 +3037,13 @@
    ],
    "name": "Aurora Vox",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.1.0",
+   "version": "1.1.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "EAvx",
    "summary": "Vocal resynthesis effect with a 16-band vocoder, pitch-tracking carrier synth, key-aware harmonies and voice correction, a BLEND page of six LFO / step / time-ramp modulation dials, and a spectral-line UI. Reads Waves OVox and Vocal Bender .xps presets.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.1.1: fixed knobs that were drawn cut in half, and new page design.",
    "tile": "plugins/aurora-vox/tile.png",
    "images": [
     "plugins/aurora-vox/shot1.jpg",
@@ -3027,10 +3106,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Static Shock",
    "download": {
-    "url": "plugins/static-shock/static-shock-1.2.0-mpc.zip",
-    "size": 2069067,
-    "sha256": "85c297b5b604ddd31b067ccdddb66a45c85814dde87b02dbb68da246a1ec8926",
-    "files": 27
+    "url": "plugins/static-shock/static-shock-1.2.1-mpc.zip",
+    "size": 2146720,
+    "sha256": "173da914b5ef8cb5085dc49b33d2e6a7d14a18d1beb17758f10a7e703f6bdc49",
+    "files": 29
    },
    "builds": [
     "mpc-arm32",
@@ -3039,16 +3118,18 @@
    "userData": [],
    "name": "Static Shock",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.2.0",
+   "version": "1.2.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "EAhD",
    "summary": "Scale-locked resonator with a morphing waveshaper: single, fifth, triad, seventh and stack voicings, and an XY pad for morph and chaos.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.2.1: fixed knobs that were drawn cut in half, and new page design.",
    "tile": "plugins/static-shock/tile.png",
    "images": [
-    "plugins/static-shock/shot1.jpg"
+    "plugins/static-shock/shot1.jpg",
+    "plugins/static-shock/shot2.jpg",
+    "plugins/static-shock/shot3.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -3063,10 +3144,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Brain Freeze",
    "download": {
-    "url": "plugins/brain-freeze/brain-freeze-1.2.0-mpc.zip",
-    "size": 2959115,
-    "sha256": "05990e4a27b78f7bc4cbd0586dbf5a5e225fe32c34d5f0b6805e364925d0f44e",
-    "files": 34
+    "url": "plugins/brain-freeze/brain-freeze-1.2.1-mpc.zip",
+    "size": 3257635,
+    "sha256": "d397d7d4a105500c01455c1b584b6924ec8d36c79bcf695beccebd7eee128461",
+    "files": 36
    },
    "builds": [
     "mpc-arm32",
@@ -3075,13 +3156,13 @@
    "userData": [],
    "name": "Brain Freeze",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.2.0",
+   "version": "1.2.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "EoYV",
    "summary": "An FFT freeze texturizer with 4 rotating buffers, crystal, robot, frequency shift, 10 filters, chopper and space.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.2.1: fixed knobs that were drawn cut in half, and new page design.",
    "tile": "plugins/brain-freeze/tile.png",
    "images": [
     "plugins/brain-freeze/shot1.jpg",
@@ -3102,10 +3183,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Recoil",
    "download": {
-    "url": "plugins/recoil/recoil-1.0.0-mpc.zip",
-    "size": 1810912,
-    "sha256": "5187291c43254925a6f2b80d3ddeb5af954a08793dc8e8c2a81b789602118969",
-    "files": 146
+    "url": "plugins/recoil/recoil-1.0.1-mpc.zip",
+    "size": 2365172,
+    "sha256": "2ca953ffc9dc9e13929dde858b9e24f00b9062496b984bf77cecc5d56c1a95bb",
+    "files": 150
    },
    "builds": [
     "mpc-arm32",
@@ -3116,13 +3197,13 @@
    ],
    "name": "Recoil",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "ERcl",
    "summary": "Drum layering. Detects every hit and adds a Transient layer on it and a Snapback layer that ends on it. 32 built-in layers, your WAVs, and your saved projects' sample pools.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: new page design.",
    "tile": "plugins/recoil/tile.png",
    "images": [
     "plugins/recoil/shot1.jpg",
@@ -3144,10 +3225,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Abyss",
    "download": {
-    "url": "plugins/abyss/abyss-1.0.0-mpc.zip",
-    "size": 384397,
-    "sha256": "01ab3d73d62ad2794bfadbf3ad30aeaf2a61d18d6db02a75bf975dc1c0033a57",
-    "files": 19
+    "url": "plugins/abyss/abyss-1.0.1-mpc.zip",
+    "size": 706188,
+    "sha256": "34d853226ca6da393b9c89f73ec75da77f1b9e4adfed2b9e5611975828612911",
+    "files": 21
    },
    "builds": [
     "mpc-arm32",
@@ -3156,13 +3237,13 @@
    "userData": [],
    "name": "Abyss",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "EAbs",
    "summary": "A subharmonic generator. Pitch-tracked subs one and two octaves down plus a rebuilt fundamental, shape, harmonics, Lo Boost, and Stereo, Mono, Mono Lows or Sub Only output.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: new page design.",
    "tile": "plugins/abyss/tile.png",
    "images": [
     "plugins/abyss/shot1.jpg",
@@ -3182,10 +3263,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Squeaky Clean",
    "download": {
-    "url": "plugins/squeaky-clean/squeaky-clean-1.2.0-mpc.zip",
-    "size": 2113945,
-    "sha256": "4aa53b5b41880ca8cc350d02a0c99792c713fa39a7966a584c0537f2f44db277",
-    "files": 42
+    "url": "plugins/squeaky-clean/squeaky-clean-1.2.1-mpc.zip",
+    "size": 2216836,
+    "sha256": "f134d2199936618b34fda4a314b48445d94dc8526054d6688637b9945b517fb7",
+    "files": 44
    },
    "builds": [
     "mpc-arm32",
@@ -3194,13 +3275,13 @@
    "userData": [],
    "name": "Squeaky Clean",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.2.0",
+   "version": "1.2.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "EZ4S",
    "summary": "An 8-band look-ahead gate with auto thresholds, band solo, invert and keep.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.2.1: fixed knobs that were drawn cut in half, and new page design.",
    "tile": "plugins/squeaky-clean/tile.png",
    "images": [
     "plugins/squeaky-clean/shot1.jpg",
@@ -3220,10 +3301,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Bloom",
    "download": {
-    "url": "plugins/bloom/bloom-1.0.0-mpc.zip",
-    "size": 382756,
-    "sha256": "329f54d08660df9e5a9f849e75228f3a81e100ad628fa8614116947ccb2786b5",
-    "files": 17
+    "url": "plugins/bloom/bloom-1.0.1-mpc.zip",
+    "size": 584423,
+    "sha256": "f31350955a11a706933ba1fb069de7da8ded4db014647a048745f2a523547257",
+    "files": 18
    },
    "builds": [
     "mpc-arm32",
@@ -3234,13 +3315,13 @@
    ],
    "name": "Bloom",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "Blm1",
    "summary": "Dual-layer rhythmic multi-effect for MPC standalone.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: new page design.",
    "tile": "plugins/bloom/tile.png",
    "images": [
     "plugins/bloom/shot1.jpg"
@@ -4011,6 +4092,1069 @@
     "files": 59
    },
    "price": "free"
+  }
+ ],
+ "windows": [
+  {
+   "id": "chop-lab",
+   "version": "2.0.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/chop-lab/chop-lab-2.0.0-windows-vst3.zip",
+     "size": 1453885,
+     "sha256": "5421bd5d62bc49b2bbc3d3e6066423525aa3ad7d057ae77b042383a778122022"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/chop-lab/chop-lab-2.0.0-windows-clap.zip",
+     "size": 537739,
+     "sha256": "d8c84c72500667fe8a785b2cd57c8650d2a1aff5bfc73f8ccb94eb530647ba4e"
+    }
+   ]
+  },
+  {
+   "id": "drop-zone",
+   "version": "1.2.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "skin",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/drop-zone/drop-zone-1.2.0-windows-vst3.zip",
+     "size": 9785823,
+     "sha256": "8a504864322aca747d1976824c5ad12e5e9fd3b338cc4bd1583b5614572bf24c"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/drop-zone/drop-zone-1.2.0-windows-clap.zip",
+     "size": 9774288,
+     "sha256": "171c8b06bc1ab96f0976169afafb408434c070640618892bc92d45e23fb775c0"
+    }
+   ]
+  },
+  {
+   "id": "fatal-error",
+   "version": "1.2.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "skin",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/fatal-error/fatal-error-1.2.0-windows-vst3.zip",
+     "size": 4436329,
+     "sha256": "721f6e779875a7ea7a05e7bfd1dbec5116712dab1c5e668ff8647c44635cb01a"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/fatal-error/fatal-error-1.2.0-windows-clap.zip",
+     "size": 4433401,
+     "sha256": "18c4212288e8757203937844d7df9faf32a0103e45d22e60cdabc773d1559aea"
+    }
+   ]
+  },
+  {
+   "id": "ghost-echoes",
+   "version": "1.1.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "skin",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/ghost-echoes/ghost-echoes-1.1.0-windows-vst3.zip",
+     "size": 4442293,
+     "sha256": "d783d477fa5a1200fd30dbacfe5329022a15a4373797314b4aee6cde73b5be5c"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/ghost-echoes/ghost-echoes-1.1.0-windows-clap.zip",
+     "size": 4439455,
+     "sha256": "132149889c45d2928f2eb350b532e15a5664a9178dfbd13e67e37f23d9eea796"
+    }
+   ]
+  },
+  {
+   "id": "seedbank",
+   "version": "1.0.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "skin",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/seedbank/seedbank-1.0.0-windows-vst3.zip",
+     "size": 1093209,
+     "sha256": "6fc77f84af2ab1bb91ff23ff84c8c7d5f2d273e110e5c4f36d5d3d31a110c551"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/seedbank/seedbank-1.0.0-windows-clap.zip",
+     "size": 1082482,
+     "sha256": "704935a4499ab633c8d3e9851aa2ce8be8ce7fa26d5ed1f120bd2e352a3464fc"
+    }
+   ]
+  },
+  {
+   "id": "pixel-pop",
+   "version": "1.0.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "skin",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/pixel-pop/pixel-pop-1.0.0-windows-vst3.zip",
+     "size": 2621938,
+     "sha256": "c70cd965933c7f9f1b3e40a2d83d06601cf9fd0889be160a5a96e4103de5ea96"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/pixel-pop/pixel-pop-1.0.0-windows-clap.zip",
+     "size": 2610129,
+     "sha256": "ed8f3431125479f1ee0c2c97f06f5e43750af9e8c81da76eff89c0330108dec2"
+    }
+   ]
+  },
+  {
+   "id": "glaze",
+   "version": "1.0.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "skin",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/glaze/glaze-1.0.0-windows-vst3.zip",
+     "size": 1355492,
+     "sha256": "a50c1f3ec0960ca05c4c8fe6dea2726d01ab1d51a22280bae4d79f9538bdb60f"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/glaze/glaze-1.0.0-windows-clap.zip",
+     "size": 1345196,
+     "sha256": "c6019bb14b22b55c70966de95d76bd5232404375a9c23b6bfb6ec88ab78da683"
+    }
+   ]
+  },
+  {
+   "id": "capsule",
+   "version": "1.0.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "skin",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/capsule/capsule-1.0.0-windows-vst3.zip",
+     "size": 1978830,
+     "sha256": "9c5ffc2f6668a02cff709c45f62b09dc4e8923ed8658a4dfe83c45dd3281aa49"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/capsule/capsule-1.0.0-windows-clap.zip",
+     "size": 1968815,
+     "sha256": "fdf10c163e5d5c0552cce6f9e0c1406df752e15119fd848d6417168e2d3b090e"
+    }
+   ]
+  },
+  {
+   "id": "series-9",
+   "version": "1.0.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "skin",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/series-9/series-9-1.0.0-windows-vst3.zip",
+     "size": 5437691,
+     "sha256": "27b94a699a23ab38c9d5aa714d744665b787d51d4da1cd779bb71e8b38db72a2"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/series-9/series-9-1.0.0-windows-clap.zip",
+     "size": 5436431,
+     "sha256": "99e3c3533a9fd1d4ee79f7916c124a418cfbacca3b49b1d04e0255d08fefb7ca"
+    }
+   ]
+  },
+  {
+   "id": "akiba",
+   "version": "1.0.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "skin",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/akiba/akiba-1.0.0-windows-vst3.zip",
+     "size": 5052240,
+     "sha256": "a0366eafd531b0463cd579751221c1514511ac1435054ba1b255231c3f8da160"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/akiba/akiba-1.0.0-windows-clap.zip",
+     "size": 5038368,
+     "sha256": "272a1d5c2d19aa22e6290990a0bef24c77250aa90a066309a4aabff7614f1755"
+    }
+   ]
+  },
+  {
+   "id": "constellation",
+   "version": "1.2.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "skin",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/constellation/constellation-1.2.0-windows-vst3.zip",
+     "size": 2066107,
+     "sha256": "1af1ac6f51fb1796a493db396909c35027eff9a4cf9246a5915235c8058e39e1"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/constellation/constellation-1.2.0-windows-clap.zip",
+     "size": 2053099,
+     "sha256": "fd9bb9b10bbdd55183b080bab6e3cb733d3753b2562baf3c8924e8dfd152761a"
+    }
+   ]
+  },
+  {
+   "id": "contour",
+   "version": "1.0.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "skin",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/contour/contour-1.0.0-windows-vst3.zip",
+     "size": 2124650,
+     "sha256": "ff0c19b8174fd2da0105806453f63869c24b1c4bff81c3a2dcac1768fd372061"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/contour/contour-1.0.0-windows-clap.zip",
+     "size": 2109382,
+     "sha256": "87877794a52adcefa40276cc18ec830f17a77a7d487733b4ef52b9cb75177c6f"
+    }
+   ]
+  },
+  {
+   "id": "loop-shifter",
+   "version": "2.1.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/loop-shifter/loop-shifter-2.1.0-windows-vst3.zip",
+     "size": 297424,
+     "sha256": "79b6805453c0639c4373ca36fd5484c01a67e526eac54d56a1b7a81889ac68a4"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/loop-shifter/loop-shifter-2.1.0-windows-clap.zip",
+     "size": 568182,
+     "sha256": "f79610cb97250a9c8b33947d4f7a93502e835e981802094ae2f0fc90535bb57f"
+    }
+   ]
+  },
+  {
+   "id": "glitch-grid",
+   "version": "1.2.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "skin",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/glitch-grid/glitch-grid-1.2.0-windows-vst3.zip",
+     "size": 2943114,
+     "sha256": "2570bd4d9218a7cf84f238305fb7c2af6eb1d1d0e0f2cb5a121adc6d753e6e26"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/glitch-grid/glitch-grid-1.2.0-windows-clap.zip",
+     "size": 2940598,
+     "sha256": "3a67ada51fa4678bd7cc12f7dda641dfda21819a5609d9dcf5cef66f25f7c646"
+    }
+   ]
+  },
+  {
+   "id": "daydream",
+   "version": "1.0.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/daydream/daydream-1.0.0-windows-vst3.zip",
+     "size": 900438,
+     "sha256": "51e7d15b8cc3d4793525826037971ad0e94c9b44b9e8c85ace6d5a8941402912"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/daydream/daydream-1.0.0-windows-clap.zip",
+     "size": 279471,
+     "sha256": "95ee67b93dabc4e74413c761d793a7e21d725577d74f1a5ef8f0d62febf04e80"
+    }
+   ]
+  },
+  {
+   "id": "holovox",
+   "version": "1.0.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/holovox/holovox-1.0.0-windows-vst3.zip",
+     "size": 836122,
+     "sha256": "6851e9a9c1ce5ca09cd9585e9a52e7d4c5b38328811b4f4e625b0407cc1b4f96"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/holovox/holovox-1.0.0-windows-clap.zip",
+     "size": 208787,
+     "sha256": "c65315f4c624040532801e4b026c792f41801e1c43096e38bda94c7d4146316a"
+    }
+   ]
+  },
+  {
+   "id": "splinter",
+   "version": "1.0.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/splinter/splinter-1.0.0-windows-vst3.zip",
+     "size": 874288,
+     "sha256": "e96db8ad2128a1868e4de17a5f76928f9133229e3c21d038cbb12be507aa5bd9"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/splinter/splinter-1.0.0-windows-clap.zip",
+     "size": 253576,
+     "sha256": "fb8b9087cbbf48a3e94ab11caedaa9ef6bcad750356b0ddb4d196235db2ad125"
+    }
+   ]
+  },
+  {
+   "id": "loop-shifter-2",
+   "version": "1.0.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/loop-shifter-2/loop-shifter-2-1.0.0-windows-vst3.zip",
+     "size": 1923040,
+     "sha256": "5b7f4ca47c252078f7bd62bc7da420fb5827932d9242f2489865d17f6949cf53"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/loop-shifter-2/loop-shifter-2-1.0.0-windows-clap.zip",
+     "size": 1298963,
+     "sha256": "82691f778929985d605817188cd1f6efeaef92f85c68b6b22c091b89e57ea901"
+    }
+   ]
+  },
+  {
+   "id": "subspace",
+   "version": "1.0.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "own",
+   "files": [
+    {
+     "format": "VST3 + CLAP",
+     "url": "windows/subspace/subspace-1.0.0-windows-vst3-clap.zip",
+     "size": 1716411,
+     "sha256": "217e54706123172f55ca2ce7476bcac391491162bb526d968c4ded2131f19e5c"
+    }
+   ]
+  },
+  {
+   "id": "altiverse",
+   "version": "1.0.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/altiverse/altiverse-1.0.0-windows-vst3.zip",
+     "size": 956394,
+     "sha256": "5c916e9e1fe299adb0ac794a5b9f5b69d294ee6cca23cef91ea4867329f28d1b"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/altiverse/altiverse-1.0.0-windows-clap.zip",
+     "size": 559606,
+     "sha256": "08ca74966bddabeb0899365e8a028c0c56301db028778551bb543553146ae137"
+    }
+   ]
+  },
+  {
+   "id": "eras-1960s",
+   "version": "1.1.0",
+   "arch": [
+    "x64",
+    "arm64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/eras-1960s/eras-1960s-1.1.0-windows-vst3.zip",
+     "size": 473862,
+     "sha256": "c6c900287cdf35e3eb961b4c53f9b25a053ed84b4393b1be89aa37d56c762f4f"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/eras-1960s/eras-1960s-1.1.0-windows-clap.zip",
+     "size": 463365,
+     "sha256": "4485fe9f4d2ef5aa99403a58385393bec9752eb6d993b6060aac77ef1f1e43ab"
+    }
+   ]
+  },
+  {
+   "id": "eras-1970s",
+   "version": "1.1.0",
+   "arch": [
+    "x64",
+    "arm64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/eras-1970s/eras-1970s-1.1.0-windows-vst3.zip",
+     "size": 473918,
+     "sha256": "1479302d625da6b85a36b81ffd4e0d06001265e6912c3c1f33a66d8a00321a83"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/eras-1970s/eras-1970s-1.1.0-windows-clap.zip",
+     "size": 463412,
+     "sha256": "70653b6f4d67ed652e13ef99fa0dea6994be11040695ff02f5a500b66528b396"
+    }
+   ]
+  },
+  {
+   "id": "eras-1980s",
+   "version": "1.1.0",
+   "arch": [
+    "x64",
+    "arm64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/eras-1980s/eras-1980s-1.1.0-windows-vst3.zip",
+     "size": 473886,
+     "sha256": "f3b6edd227155e9a9b73d9852568778984cc6a26eea1cac9f6067c1eee43a5ef"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/eras-1980s/eras-1980s-1.1.0-windows-clap.zip",
+     "size": 463351,
+     "sha256": "c94707bfebce07e818ebff0a95a282b604259bd7c85c98a93a551909032c1606"
+    }
+   ]
+  },
+  {
+   "id": "eras-1990s",
+   "version": "1.1.0",
+   "arch": [
+    "x64",
+    "arm64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/eras-1990s/eras-1990s-1.1.0-windows-vst3.zip",
+     "size": 473960,
+     "sha256": "1cec12b7b74fe5e7db633f16547670fc54484e832ba16d4b0612157fae4c02db"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/eras-1990s/eras-1990s-1.1.0-windows-clap.zip",
+     "size": 463414,
+     "sha256": "bdf0a916d02839827dc23eafb12094fee7a6efeb1b48667d7c317438ed657b82"
+    }
+   ]
+  },
+  {
+   "id": "eras-2000s",
+   "version": "1.1.0",
+   "arch": [
+    "x64",
+    "arm64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/eras-2000s/eras-2000s-1.1.0-windows-vst3.zip",
+     "size": 473817,
+     "sha256": "c7261a8085e90995ec0d1d3c6c6f517b31b3e61656042968adfed09519d97b2e"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/eras-2000s/eras-2000s-1.1.0-windows-clap.zip",
+     "size": 463194,
+     "sha256": "b45fddcfc5c0efce81e05588b487eb05d494ab1da796134365bd0aa745ae360c"
+    }
+   ]
+  },
+  {
+   "id": "eras-2010s",
+   "version": "1.1.0",
+   "arch": [
+    "x64",
+    "arm64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/eras-2010s/eras-2010s-1.1.0-windows-vst3.zip",
+     "size": 473987,
+     "sha256": "3ef8891c4b9774370f88ee83f89ff33f82c301f9a0fe8b26a0dd33b2bab57872"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/eras-2010s/eras-2010s-1.1.0-windows-clap.zip",
+     "size": 463399,
+     "sha256": "fbfcfca42a8e7d7089c3e92dfe7cb506dcfc34b5ed30afb1bd9099a7d57c61f3"
+    }
+   ]
+  },
+  {
+   "id": "eras-2020s",
+   "version": "1.1.0",
+   "arch": [
+    "x64",
+    "arm64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/eras-2020s/eras-2020s-1.1.0-windows-vst3.zip",
+     "size": 473900,
+     "sha256": "db71bb42940eb78326c2cacedcfee18020595019b226c8b40b115ef5a53b1b5d"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/eras-2020s/eras-2020s-1.1.0-windows-clap.zip",
+     "size": 463283,
+     "sha256": "c619fe1c695d56b37737ece9a2c5774b2b8d33b5d42bbf0550b16c1e46b6b792"
+    }
+   ]
+  },
+  {
+   "id": "model-6",
+   "version": "1.0.0",
+   "arch": [
+    "x64",
+    "arm64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/model-6/model-6-1.0.0-windows-vst3.zip",
+     "size": 282145,
+     "sha256": "7e3f76f88942b6312a20ecdca5ca30c99583f5e3a17e08975ecb85749be0770b"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/model-6/model-6-1.0.0-windows-clap.zip",
+     "size": 272630,
+     "sha256": "8a6e4296ac6c00c666bf011ffe8ee413c1649690bd00d1281524dd055367f339"
+    }
+   ]
+  },
+  {
+   "id": "shoegaze-board",
+   "version": "1.1.0",
+   "arch": [
+    "x64",
+    "arm64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/shoegaze-board/shoegaze-board-1.1.0-windows-vst3.zip",
+     "size": 428125,
+     "sha256": "6950ffb63192dee424cff537958387c88b3f2ecb9db2fabfede19fc98b6af0a6"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/shoegaze-board/shoegaze-board-1.1.0-windows-clap.zip",
+     "size": 417972,
+     "sha256": "b0d7885941e868a26d82074a42650dfcf87d4cf701a2a7df747e097f65e0ab26"
+    }
+   ]
+  },
+  {
+   "id": "meltdown",
+   "version": "2.0.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/meltdown/meltdown-2.0.0-windows-vst3.zip",
+     "size": 877761,
+     "sha256": "f76fec383cb0361c1a096d4576a743465497b48075447017e68619c30c89cc5e"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/meltdown/meltdown-2.0.0-windows-clap.zip",
+     "size": 254104,
+     "sha256": "f00d7971f8bfa7a526da63e91abb66ab4507e1f43a6168be12f92c1a7614d9c5"
+    }
+   ]
+  },
+  {
+   "id": "meltdown-classic",
+   "version": "1.2.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/meltdown-classic/meltdown-classic-1.2.0-windows-vst3.zip",
+     "size": 816733,
+     "sha256": "71eae2dc1f459059fad2ef2b8eb63de472d9a2059c548a1ca307e5a4e588f550"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/meltdown-classic/meltdown-classic-1.2.0-windows-clap.zip",
+     "size": 188511,
+     "sha256": "511fa6513dc11a1a21a52e511f9f0a299def1117ac97d08e99476515ffd4b864"
+    }
+   ]
+  },
+  {
+   "id": "rift",
+   "version": "2.0.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/rift/rift-2.0.0-windows-vst3.zip",
+     "size": 872598,
+     "sha256": "ac19e2ada25a3f8fdb8096cc4ade1710e52c15376914b18e7fcf939726a58ae5"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/rift/rift-2.0.0-windows-clap.zip",
+     "size": 248548,
+     "sha256": "6feab46f212f6de1c25fd0a31fa41378114d67fe4dc140a9f7fb19c3790f6810"
+    }
+   ]
+  },
+  {
+   "id": "stutter-pop",
+   "version": "1.1.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/stutter-pop/stutter-pop-1.1.0-windows-vst3.zip",
+     "size": 873395,
+     "sha256": "6b4b934f27abd5b9071c311579bba77d4441d5d59edbbd8a44b85aadb9ea23ed"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/stutter-pop/stutter-pop-1.1.0-windows-clap.zip",
+     "size": 247835,
+     "sha256": "b656b9500a727a483c084b0bc9499b740abcc9270c2312e184821fe4724788d9"
+    }
+   ]
+  },
+  {
+   "id": "glitter-bomb",
+   "version": "1.1.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/glitter-bomb/glitter-bomb-1.1.0-windows-vst3.zip",
+     "size": 849710,
+     "sha256": "144059d6153faab25930ce796a85498b418f43b00d5d7cdc5875542cc5e06eaa"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/glitter-bomb/glitter-bomb-1.1.0-windows-clap.zip",
+     "size": 224519,
+     "sha256": "c5934e84687224331f4e6b37f670c5deb534a539acdb07dfbe94ced70a7fae76"
+    }
+   ]
+  },
+  {
+   "id": "spectra-phase",
+   "version": "1.2.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/spectra-phase/spectra-phase-1.2.0-windows-vst3.zip",
+     "size": 127216,
+     "sha256": "2c8b55d746e0ed52afc3708d1406af70c00c50469647519b08f06fc42fb91548"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/spectra-phase/spectra-phase-1.2.0-windows-clap.zip",
+     "size": 225852,
+     "sha256": "6c41c0a19558b326b26b1efc6889672b62963cfa2b6ff1dee869060321825a8d"
+    }
+   ]
+  },
+  {
+   "id": "spectra-resynth",
+   "version": "1.2.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/spectra-resynth/spectra-resynth-1.2.0-windows-vst3.zip",
+     "size": 133903,
+     "sha256": "caf1fae1f6a1c7444bc3f6088146239cec061779b01abfd6259b8055f12af3ff"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/spectra-resynth/spectra-resynth-1.2.0-windows-clap.zip",
+     "size": 238724,
+     "sha256": "168db099f270760203ed106a0d01eddd6a6e23616e88ef12b6ceaf0719dc36de"
+    }
+   ]
+  },
+  {
+   "id": "spectra-shape",
+   "version": "1.2.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/spectra-shape/spectra-shape-1.2.0-windows-vst3.zip",
+     "size": 133438,
+     "sha256": "895aa0c0ac436daadacd3d3fb63f75697097465069c8e18bb59df212d7c4269b"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/spectra-shape/spectra-shape-1.2.0-windows-clap.zip",
+     "size": 237292,
+     "sha256": "d52701de1d80bb4161d50b273f1a9eb57e7f020fc25118c3a30f1e8f4463fce0"
+    }
+   ]
+  },
+  {
+   "id": "spectra-verb",
+   "version": "1.2.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/spectra-verb/spectra-verb-1.2.0-windows-vst3.zip",
+     "size": 128835,
+     "sha256": "06efd606f524a08aabfeecee376cf567232a106752aaeda6c1d912fa2477da28"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/spectra-verb/spectra-verb-1.2.0-windows-clap.zip",
+     "size": 228433,
+     "sha256": "fe0eabb0b5c79a0f1fd705902214b1002c99f6eef4d69a0d8ef9b227a6f5be44"
+    }
+   ]
+  },
+  {
+   "id": "lift-off",
+   "version": "1.0.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "skin",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/lift-off/lift-off-1.0.0-windows-vst3.zip",
+     "size": 2678018,
+     "sha256": "2b58e33492ee6e0bb36148fc721cb1e894e77e135b8d28d2a83ac51253899da6"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/lift-off/lift-off-1.0.0-windows-clap.zip",
+     "size": 2676973,
+     "sha256": "d6d9afaedbd127708e49a7b16f108523feba418cdce2f4f49a15aac3e6a70aa4"
+    }
+   ]
+  },
+  {
+   "id": "sugar-rush",
+   "version": "1.0.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "skin",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/sugar-rush/sugar-rush-1.0.0-windows-vst3.zip",
+     "size": 1793354,
+     "sha256": "6030abea1b5948472dfe552eb28ca769f6a0024f1b8e482e1be9af18a24d08ef"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/sugar-rush/sugar-rush-1.0.0-windows-clap.zip",
+     "size": 1791325,
+     "sha256": "a93003fdfb9ac63060d2d4682dc61dc4d882b58e7580d5d8dd6bef89b8eaa249"
+    }
+   ]
+  },
+  {
+   "id": "aesthetica",
+   "version": "1.0.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/aesthetica/aesthetica-1.0.0-windows-vst3.zip",
+     "size": 135338,
+     "sha256": "8edbed3263681958b634a33eb97bfab50636431947389839b41024e0f506201c"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/aesthetica/aesthetica-1.0.0-windows-clap.zip",
+     "size": 241702,
+     "sha256": "e29b5b5cae9aedbcff95ee66f6a46c348db938b1f54fe29ce794be4feed8d9b5"
+    }
+   ]
+  },
+  {
+   "id": "aurora-vox",
+   "version": "1.1.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/aurora-vox/aurora-vox-1.1.0-windows-vst3.zip",
+     "size": 877437,
+     "sha256": "c345b9b7ee35922765baf99ab2164ded0103ae9c60191eff0a9c6a4d0aca666c"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/aurora-vox/aurora-vox-1.1.0-windows-clap.zip",
+     "size": 253242,
+     "sha256": "15cb4992f7c94dc1bcd7f90c91a4ad8662869253853cfce1bf5c863307b2a495"
+    }
+   ]
+  },
+  {
+   "id": "colorwheel",
+   "version": "1.0.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/colorwheel/colorwheel-1.0.0-windows-vst3.zip",
+     "size": 811729,
+     "sha256": "707543b592156538d1ee2051d63af32357b0f2ffaf0fd2d0da2ea3a87c485e3a"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/colorwheel/colorwheel-1.0.0-windows-clap.zip",
+     "size": 183349,
+     "sha256": "37e6233190455c7bfec08716209b6319602646766e950c1d78307552bc2705af"
+    }
+   ]
+  },
+  {
+   "id": "brain-freeze",
+   "version": "1.2.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/brain-freeze/brain-freeze-1.2.0-windows-vst3.zip",
+     "size": 812920,
+     "sha256": "ddf75b4989b69c714a752ebecd7f036c3db1ddb2ad70a440d5f642a7bea72a71"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/brain-freeze/brain-freeze-1.2.0-windows-clap.zip",
+     "size": 183912,
+     "sha256": "1555ad8ccb8fa095194e9155721ee3ef824ba6905b343576ed575dc28bef1b21"
+    }
+   ]
+  },
+  {
+   "id": "recoil",
+   "version": "1.0.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/recoil/recoil-1.0.0-windows-vst3.zip",
+     "size": 2097355,
+     "sha256": "c758910705eca1e55b2e83c9f553da744a19d17d87bb623e53e8d3bf0684cf51"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/recoil/recoil-1.0.0-windows-clap.zip",
+     "size": 1473347,
+     "sha256": "74390ea311ed4633fb670a23eea81316851f132dd06394be9f0267d41912ea41"
+    }
+   ]
+  },
+  {
+   "id": "abyss",
+   "version": "1.0.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/abyss/abyss-1.0.0-windows-vst3.zip",
+     "size": 806414,
+     "sha256": "212623fab137b2fc94ba56c41d96bbf530efa70fca4e206728579c994ecd6a5d"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/abyss/abyss-1.0.0-windows-clap.zip",
+     "size": 176811,
+     "sha256": "799d4d8e5cf20832a080c5d99eadbdc9e6f5a6d84c39c0112f775a9c42084b38"
+    }
+   ]
+  },
+  {
+   "id": "squeaky-clean",
+   "version": "1.2.0",
+   "arch": [
+    "x64"
+   ],
+   "window": "daw",
+   "files": [
+    {
+     "format": "VST3",
+     "url": "windows/squeaky-clean/squeaky-clean-1.2.0-windows-vst3.zip",
+     "size": 801923,
+     "sha256": "125f6d78365e998bf08d6ecb215118d4da4bb4e3c17daadc1496ca91879aa8ca"
+    },
+    {
+     "format": "CLAP",
+     "url": "windows/squeaky-clean/squeaky-clean-1.2.0-windows-clap.zip",
+     "size": 172482,
+     "sha256": "345dea333966c97e5674b4c7f3c856c33ab7ef5e75db9c596e13078403555f63"
+    }
+   ]
+  }
+ ],
+ "android": [
+  {
+   "id": "chop-lab-android",
+   "name": "Chop Lab",
+   "version": "2.2",
+   "requires": "Android 6.0 or later",
+   "repo": "Echoscape/MPC-Chop-Lab",
+   "released": "2026-12-18",
+   "summary": "The sample chopper as a phone and tablet app: import or record audio, detect tempo and key, chop it to pads, build drums and songs, and export WAVs, MPC programs and MIDI.",
+   "changelog": "2.2: mute and solo for all chops or all drums at once, on the Chop, Drum machine and Sequencer pages.",
+   "permissions": "Asks for the microphone (only to record samples) and internet access.",
+   "download": {
+    "url": "android/chop-lab-android/chop-lab-android-2.2.apk",
+    "size": 66406,
+    "sha256": "a6dfc183efa037cd4c11449a92dd0448dad12eb79d104a318105965a66a3b79d"
+   },
+   "images": [
+    "android/chop-lab-android/shot1.jpg",
+    "android/chop-lab-android/shot2.jpg",
+    "android/chop-lab-android/shot3.jpg",
+    "android/chop-lab-android/shot4.jpg"
+   ]
   }
  ]
 }

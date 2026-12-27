@@ -135,7 +135,7 @@ img{display:block;max-width:100%}
 .check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;line-height:1.45}
 .check input{margin-top:4px;width:18px;height:18px;accent-color:var(--mg)}
 .pathok{color:var(--ok)} .pathbad{color:var(--warn)}
-.chip.k-skin{color:var(--mg);border-color:rgba(255,63,180,.5)} .chip.k-preset{color:var(--warn);border-color:rgba(255,207,74,.5)}
+.chip.k-android{color:var(--ok);border-color:rgba(92,255,176,.45)} .chip.k-skin{color:var(--mg);border-color:rgba(255,63,180,.5)} .chip.k-preset{color:var(--warn);border-color:rgba(255,207,74,.5)}
 .sheet header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
 .sheet header h3{margin:0;font-family:var(--disp);letter-spacing:.12em}
 .sheet .sc{padding:18px 20px;overflow:auto;display:flex;flex-direction:column;gap:14px;flex:1}
@@ -704,6 +704,77 @@ async function packRestore() {
   S.busy = false; openPack(p.id); render();
 }
 
+/* ---------- Windows plugins and Android apps ----------
+   catalog.windows: the Windows VST3 / CLAP zips of a plugin (name, picture and text come from the plugin with the same id).
+   catalog.android: APKs. Both are plain downloads: nothing here is written to an MPC drive. */
+const windowsOf = id => (S.cat.windows || []).find(w => w.id === id);
+const androidApps = () => S.cat.android || [];
+const appById = id => androidApps().find(a => a.id === id);
+const matches = text => { const q = S.q.trim().toLowerCase(); return !q || text.toLowerCase().includes(q); };
+const windowsFiltered = () => (S.cat.windows || []).filter(w => byId(w.id)).filter(w => { const p = byId(w.id); return matches([p.name, p.summary, p.kind, ...(p.tags || []), 'windows', ...w.files.map(f => f.format)].join(' ')); });
+const androidFiltered = () => androidApps().filter(a => matches([a.name, a.summary, 'android apk app'].join(' ')));
+const WINDOW_TEXT = { skin: 'Opens the same touch screen as on the MPC', own: 'Has its own window', daw: "Uses your DAW's own controls (no custom window)" };
+const winButtons = (w, cls) => w.files.map((f, i) => `<a class="${cls} ${i ? 'sec' : 'pri'}" href="${esc(url(f.url))}" download data-stop title="${esc(f.format)} for Windows, ${fmtMB(f.size)}">⤓ ${esc(f.format)}</a>`).join('');
+function windowsCard(w) {
+  const p = byId(w.id);
+  return `<article class="card" data-open="${esc(p.id)}">
+    <div class="art">${p.tile ? `<img src="${esc(url(p.tile))}" alt="" loading="lazy">` : ''}</div>
+    <div class="body">
+      <h3>${esc(p.name)} <span class="v">v${esc(w.version)}</span></h3>
+      <div class="chips"><span class="chip k-${esc(p.kind)}">${esc(p.kind)}</span><span class="chip">Windows ${w.arch.includes('arm64') ? 'x64 + ARM' : 'x64'}</span></div>
+      <div class="sum">${esc(p.summary)}</div>
+      <div class="foot"><span class="price free">FREE</span><span class="actions" style="gap:6px">${winButtons(w, 'btn sm')}</span></div>
+    </div></article>`;
+}
+function androidCard(a) {
+  return `<article class="card" data-open="${esc(a.id)}">
+    <div class="art">${a.images && a.images.length ? `<img src="${esc(url(a.images[0]))}" alt="" loading="lazy" style="object-position:top">` : ''}</div>
+    <div class="body">
+      <h3>${esc(a.name)} <span class="v">v${esc(a.version)}</span></h3>
+      <div class="chips"><span class="chip k-android">Android app</span></div>
+      <div class="sum">${esc(a.summary)}</div>
+      <div class="foot"><span class="price free">FREE</span><a class="btn sm pri" href="${esc(url(a.download.url))}" download data-stop>⤓ APK</a></div>
+    </div></article>`;
+}
+function renderApps() {
+  const apps = androidFiltered(), wins = windowsFiltered();
+  let html = '';
+  if (apps.length) html += `<div class="section-h">ANDROID APPS · ${apps.length}</div><div class="grid">${apps.map(androidCard).join('')}</div>`;
+  if (wins.length) html += `<div class="section-h">WINDOWS PLUGINS · ${wins.length}</div>
+    <div class="box muted" style="margin-bottom:16px">For DAWs on Windows 10 or 11 (64-bit), no MPC needed. Get <b>VST3</b> if your DAW loads it, or <b>CLAP</b> for DAWs such as Bitwig, Reaper and FL Studio. Unzip, copy the plugin to <span class="pathline" style="word-break:normal">C:\\Program Files\\Common Files\\VST3</span> or <span class="pathline">…\\CLAP</span>, then rescan plugins. Each zip has the steps inside.</div>
+    <div class="grid">${wins.map(windowsCard).join('')}</div>`;
+  $('#content').innerHTML = html || `<div class="loader"><img src="assets/rabbit-glitch.jpg" alt=""><div>Nothing here.</div></div>`;
+}
+function windowsBox(p) {
+  const w = windowsOf(p.id); if (!w) return '';
+  return `<div class="box"><h4>Windows version · ${esc(w.version)}</h4>
+    <div class="muted">For DAWs on Windows 10 or 11 (64-bit${w.arch.includes('arm64') ? ', Intel/AMD or ARM' : ''}). ${esc(WINDOW_TEXT[w.window] || '')}.</div>
+    <div class="actions" style="margin-top:10px">${winButtons(w, 'btn sm')}</div></div>`;
+}
+function openApp(id) {
+  const a = appById(id); if (!a) return;
+  const imgs = a.images || [];
+  $('#product').innerHTML = `<button class="iconbtn x" data-close>✕</button>
+   <div class="pp">
+    <div class="gal"><div class="main"><img id="gmain" src="${esc(url(imgs[0] || ''))}" alt=""></div>
+      ${imgs.length > 1 ? `<div class="thumbs">${imgs.map((s, i) => `<img src="${esc(url(s))}" class="${i ? '' : 'on'}" data-g="${i}" alt="">`).join('')}</div>` : ''}</div>
+    <div class="pinfo">
+      <div class="chips"><span class="chip k-android">Android app</span></div>
+      <h2>${esc(a.name)}</h2>
+      <div class="sum">${esc(a.summary)}</div>
+      <dl class="specs"><dt>Version</dt><dd>${esc(a.version)}</dd><dt>Size</dt><dd>${fmtMB(a.download.size)}</dd><dt>Needs</dt><dd>${esc(a.requires)}</dd>${a.released ? `<dt>Released</dt><dd>${esc(a.released)}</dd>` : ''}</dl>
+      <div class="actions"><a class="btn pri" href="${esc(url(a.download.url))}" download>⤓ Download APK</a>${S.cat.store.kofi ? `<a class="btn sec" href="${esc(S.cat.store.kofi)}" target="_blank" rel="noopener">♥ Tip on Ko-fi</a>` : ''}</div>
+      <div class="box"><h4>Install it</h4><div class="muted guide"><ol>
+        <li>Open this page on your phone or tablet and download the APK.</li>
+        <li>Open the downloaded file. The first time, Android asks you to allow installs from your browser.</li>
+        <li>Press <b>Install</b>. A newer version installs over the old one.</li></ol></div></div>
+      ${a.permissions ? `<div class="muted">${esc(a.permissions)}</div>` : ''}
+      ${a.changelog ? `<div class="box"><h4>What's new</h4><div class="muted">${esc(a.changelog)}</div></div>` : ''}
+      <div class="actions"><button class="btn ghost sm" data-fb="bug" data-id="${esc(a.id)}">🐞 Report a bug</button><button class="btn ghost sm" data-fb="feedback" data-id="${esc(a.id)}">💬 Feedback</button></div>
+    </div></div>`;
+  openLayer('#product');
+}
+
 /* ---------- rendering ---------- */
 function actionBtn(p, big) {
   const st = stateOf(p), cls = big ? 'btn' : 'btn sm';
@@ -726,7 +797,7 @@ function card(p) {
       <div class="foot"><span class="price ${(!p.price || p.price === 'free') ? 'free' : ''}">${st.s === 'soon' ? '' : esc(priceLabel(p))}</span>${actionBtn(p)}</div>
     </div></article>`;
 }
-const TABS = [['all', 'All'], ['instrument', 'Instruments'], ['effect', 'Effects'], ['skins', 'Skins'], ['presets', 'Preset packs'], ['installed', 'On my drive'], ['updates', 'Updates'], ['soon', 'Coming soon']];
+const TABS = [['all', 'All'], ['instrument', 'Instruments'], ['effect', 'Effects'], ['skins', 'Skins'], ['presets', 'Preset packs'], ['apps', 'Windows & Android'], ['installed', 'On my drive'], ['updates', 'Updates'], ['soon', 'Coming soon']];
 const packs = kind => (kind === 'skins' ? S.cat.skins : S.cat.presetPacks) || [];
 const packById = id => [...packs('skins'), ...packs('presets')].find(p => p.id === id);
 function packsFiltered(kind) {
@@ -748,8 +819,9 @@ function filtered(tab) {
 function render() {
   if (!S.cat) return;
   if (location.hash === '#contact') { updateDriveBtn(); return; }
-  $('#tabs').innerHTML = TABS.map(([k, l]) => { const n = (k === 'skins' || k === 'presets') ? packsFiltered(k).length : filtered(k).length; return (k === 'updates' && !n) ? '' : `<button data-tab="${k}" class="${S.tab === k ? 'on' : ''}">${l}<span class="n">${n}</span></button>`; }).join('');
+  $('#tabs').innerHTML = TABS.map(([k, l]) => { const n = k === 'apps' ? androidFiltered().length + windowsFiltered().length : (k === 'skins' || k === 'presets') ? packsFiltered(k).length : filtered(k).length; return (k === 'updates' && !n) ? '' : `<button data-tab="${k}" class="${S.tab === k ? 'on' : ''}">${esc(l)}<span class="n">${n}</span></button>`; }).join('');
   if (S.tab === 'skins' || S.tab === 'presets') { renderPacks(S.tab); updateDriveBtn(); return; }
+  if (S.tab === 'apps') { renderApps(); updateDriveBtn(); return; }
   const list = filtered(S.tab);
   let html = '';
   if (S.tab === 'all' && !S.q) {
@@ -787,7 +859,7 @@ const BUILD_NAMES = { 'mpc-arm32': 'MPC Gen 1 (32-bit)', 'mpc-arm64': 'MPC Gen 2
 function openProduct(id) {
   const p = byId(id); if (!p) return;
   const st = stateOf(p), imgs = p.images && p.images.length ? p.images : (p.tile ? [p.tile] : []);
-  const builds = Object.entries(BUILD_NAMES).filter(([k]) => (p.builds || []).includes(k)).map(([k, v]) => `<span class="bd">${v}</span>`).join('') + ((p.builds || []).some(b => !b.startsWith('mpc')) ? '' : `<span class="muted" style="font-size:12px;align-self:center">MPC standalone only</span>`);
+  const builds = Object.entries(BUILD_NAMES).filter(([k]) => (p.builds || []).includes(k)).map(([k, v]) => `<span class="bd">${v}</span>`).join('') + ((p.builds || []).some(b => !b.startsWith('mpc')) ? '' : `${windowsOf(p.id) ? '' : '<span class="muted" style="font-size:12px;align-self:center">MPC standalone only</span>'}`) + (windowsOf(p.id) ? '<span class="bd">Windows DAWs</span>' : '');
   $('#product').innerHTML = `<button class="iconbtn x" data-close>✕</button>
    <div class="pp">
     <div class="gal"><div class="main"><img id="gmain" src="${esc(url(imgs[0] || ''))}" alt=""></div>
@@ -800,6 +872,7 @@ function openProduct(id) {
         <dt>Size</dt><dd>${fmtMB(p.download.size)}</dd><dt>Price</dt><dd>${esc(priceLabel(p))}</dd>
         ${p.released ? `<dt>Released</dt><dd>${esc(p.released)}</dd>` : ''}<dt>Folder</dt><dd class="pathline">VST2 Plugins/${esc(p.folder)}</dd></dl>
         <div><div class="muted" style="margin-bottom:6px">Runs on</div><div class="builds">${builds}</div></div>` : `<div class="box muted">In the lab: this one is built for the MPC but not packaged for the store yet. Check back soon.</div>`}
+      ${windowsBox(p)}
       ${p.changelog ? `<div class="box"><h4>What's new</h4><div class="muted">${esc(p.changelog)}</div></div>` : ''}
       ${p.tags && p.tags.length ? `<div class="chips">${p.tags.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}
       <div class="actions">${actionBtn(p, true)}
@@ -910,12 +983,15 @@ window.addEventListener('hashchange', route);
 /* ---------- feedback & bug reports ----------
    Opens a GitHub issue form pre-filled with what the user typed plus the plugin version on their drive.
    Fallbacks: copy the report (to paste in a DM) or email it when the store has an address set. */
-const DEVICES = ['MPC Live III', 'MPC Live II', 'MPC Live', 'MPC One+', 'MPC One', 'MPC X SE', 'MPC X', 'MPC Key 37', 'MPC Key 61', 'MPC Sample', 'Force', 'MPC desktop software (Windows)', 'MPC desktop software (Mac)', 'Other / not on an MPC'];
+const DEVICES = ['MPC Live III', 'MPC Live II', 'MPC Live', 'MPC One+', 'MPC One', 'MPC X SE', 'MPC X', 'MPC Key 37', 'MPC Key 61', 'MPC Sample', 'Force', 'MPC desktop software (Windows)', 'MPC desktop software (Mac)', 'Windows computer (DAW plugin)', 'Android phone or tablet', 'Other / not on an MPC'];
 const FB = { bug: ['🐞 Bug', 'Something broke', 'bug_report.yml', '[Bug] '], feedback: ['💬 Feedback', 'What you think', 'feedback.yml', '[Feedback] '], idea: ['✨ Idea', 'A feature or plugin', 'idea.yml', '[Idea] '] };
 function openFeedback(type = 'bug', id) {
   const saved = JSON.parse(localStorage.getItem('echoscape-fb') || '{}');
   const names = plugins().map(p => p.name).concat(['The Plugin Store app', 'Something else'].concat(type === 'idea' ? ['A brand-new plugin'] : []));
-  const pre = id ? byId(id).name : (saved.plugin || names[0]);
+  const item = id && (byId(id) || packById(id) || appById(id));
+  const pre = item ? item.name : (saved.plugin || names[0]);
+  if (item && !names.includes(pre)) names.unshift(pre);
+  if (appById(id)) saved.device = 'Android phone or tablet';
   $('#feedback').innerHTML = `<button class="iconbtn x" data-close>✕</button><div class="pinfo">
     <div class="kicker">◢ TALK TO ECHOSCAPE</div><h2 style="font-size:32px">Feedback & bug reports</h2>
     <div class="fbtypes">${Object.entries(FB).map(([k, v]) => `<button data-fbtype="${k}" class="${k === type ? 'on' : ''}">${v[0]}<small>${v[1]}</small></button>`).join('')}</div>
@@ -1007,7 +1083,7 @@ document.addEventListener('click', async e => {
     case 'packrestore': return packRestore();
     case 'chopfolder': try { await S.drive.mkdirRoot('Chop Lab Samples'); toast('Made "Chop Lab Samples" on the drive. Drop your WAVs in it.', 'okk'); } catch (err) { toast(esc(err.message), 'err'); } return;
   }
-  if (t.dataset.open) { if (packById(t.dataset.open)) openPack(t.dataset.open); else openProduct(t.dataset.open); }
+  if (t.dataset.open) { if (packById(t.dataset.open)) openPack(t.dataset.open); else if (appById(t.dataset.open)) openApp(t.dataset.open); else openProduct(t.dataset.open); }
 });
 document.addEventListener('change', e => { if (e.target.id === 'packOk' || e.target.id === 'packKeep') packSync(); });
 $('#driveBtn').onclick = () => { renderDriveSheet(); openLayer('#driveSheet'); };
