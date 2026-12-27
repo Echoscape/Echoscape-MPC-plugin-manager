@@ -1,0 +1,84 @@
+{
+ "plugins": [
+  {
+   "name": "Constellation",
+   "summary": "Fill eight slots with one-shots and let every note you play pick a different one. Constellation measures the pitch of each sound, so whichever one plays, it lands in key.",
+   "url": "https://thumpertrax.gumroad.com/l/pxaaa",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/constellation/tile.png",
+   "shot": "plugins/constellation/shot1.jpg"
+  },
+  {
+   "name": "Akiba",
+   "summary": "Stack up to eight effects, set them moving together, and sequence each one on and off in time. When you want a surprise, one tap builds a whole new rack.",
+   "url": "https://thumpertrax.gumroad.com/l/llfmae",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/akiba/tile.png",
+   "shot": "plugins/akiba/shot1.jpg"
+  },
+  {
+   "name": "Series 9",
+   "summary": "Plug your guitar into the MPC, put Series 9 on the track and play chords. It turns them into other instruments straight from the guitar's own audio, with no MIDI and no special pickup.",
+   "url": "https://thumpertrax.gumroad.com/l/niyqhp",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/series-9/tile.png",
+   "shot": "plugins/series-9/shot1.jpg"
+  },
+  {
+   "name": "Capsule",
+   "summary": "Capsule loads four impulse responses at once and blends them on an XY grid. Put a plate in one corner and a guitar cab in another, then move between them.",
+   "url": "https://thumpertrax.gumroad.com/l/htdfx",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/capsule/tile.png",
+   "shot": "plugins/capsule/shot1.jpg"
+  },
+  {
+   "name": "Glaze",
+   "summary": "Pick a mode, turn the big Effect knob and your track is finished, wrecked or somewhere in between. Every mode is transparent at zero and grows as you turn it up.",
+   "url": "https://thumpertrax.gumroad.com/l/wzjszi",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/glaze/tile.png",
+   "shot": "plugins/glaze/shot1.jpg"
+  },
+  {
+   "name": "Pixel Pop",
+   "summary": "Draw glitches on a touch-screen grid. Pixel Pop has 11 lanes of up to 64 steps, and each lane switches its own effect in and out in time with your track.",
+   "url": "https://thumpertrax.gumroad.com/l/kvyjk",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/pixel-pop/tile.png",
+   "shot": "plugins/pixel-pop/shot1.jpg"
+  },
+  {
+   "name": "Seedbank",
+   "summary": "Press ROLL and Seedbank makes up a key, a chord progression and up to five parts: lead, chords, bass, texture and drums. It plays in sync with the MPC, and the pad you hold sets the key.",
+   "url": "https://thumpertrax.gumroad.com/l/mgozmh",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/seedbank/tile.png",
+   "shot": "plugins/seedbank/shot1.jpg"
+  },
+  {
+   "name": "Ghost Echoes",
+   "summary": "Tap a delay, turn up Mix, done. Set the note value with Speed and the number of repeats with Feedback, or switch to Link and build your own delay chain from any of the 16.",
+   "url": "https://thumpertrax.gumroad.com/l/qncas",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/ghost-echoes/tile.png",
+   "shot": "plugins/ghost-echoes/shot1.jpg"
+  },
+  {
+   "name": "Fatal Error",
+   "summary": "Tap an effect, turn up Mix, done. Every distortion is loudness-matched, so turning it up adds dirt and not just volume. Switch to Link and you can chain any of the 16.",
+   "url": "https://thumpertrax.gumroad.com/l/ryntgh",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/fatal-error/tile.png",
+   "shot": "plugins/fatal-error/shot1.jpg"
+  },
+  {
+   "name": "Drop Zone",
+   "summary": "Drop Zone builds tension over the last bars of every phrase, then hits the drop. Put it on a track or a bus: it adds its own sounds and works on the track underneath, all in time with the MPC.",
+   "url": "https://thumpertrax.gumroad.com/l/fhsji",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/drop-zone/tile.png",
+   "shot": "plugins/drop-zone/shot1.jpg"
+  }
+ ]
+}

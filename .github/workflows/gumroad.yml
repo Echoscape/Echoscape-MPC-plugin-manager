@@ -1,0 +1,24 @@
+# Keeps gumroad.json, which feeds the plugin page on thumpermusic.us, in step with the Gumroad store.
+name: Update Gumroad list
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools
+          sparse-checkout-cone-mode: true
+      - run: python3 tools/build_gumroad.py
+      - name: Commit if the list changed
+        run: |
+          git add gumroad.json
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update the Gumroad plugin list'
+          git push
