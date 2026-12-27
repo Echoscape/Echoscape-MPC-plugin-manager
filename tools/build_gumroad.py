@@ -17,6 +17,8 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STORE = 'https://thumpertrax.gumroad.com'
 SELLER = '6323573920375'
+# Chop Lab's screenshots show the web app, not the MPC, so its tile stands in.
+USE_TILE = {'chop-lab'}
 
 
 def get(url):
@@ -65,7 +67,7 @@ def main():
             continue
         out.append({'name': plugin['name'], 'summary': intro(product) or plugin['summary'],
                     'url': f"{STORE}/l/{product['permalink']}", 'price': price(product),
-                    'tile': plugin['tile'], 'shot': plugin['images'][0]})
+                    'tile': plugin['tile'], 'shot': plugin['tile'] if plugin['id'] in USE_TILE else plugin['images'][0]})
     if not out:
         sys.exit('Gumroad returned no plugins, so gumroad.json was left alone.')
     out.reverse()  # the store lists the oldest first
