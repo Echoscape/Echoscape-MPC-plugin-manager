@@ -119,6 +119,8 @@ body:
         - "Force"
         - "MPC desktop software (Windows)"
         - "MPC desktop software (Mac)"
+        - "Windows computer (DAW plugin)"
+        - "Android phone or tablet"
         - "Other / not on an MPC"
     validations:
       required: true

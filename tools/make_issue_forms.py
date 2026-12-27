@@ -4,7 +4,8 @@ Run after build_catalog.py (it calls this itself)."""
 import json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEVICES = ['MPC Live III', 'MPC Live II', 'MPC Live', 'MPC One+', 'MPC One', 'MPC X SE', 'MPC X', 'MPC Key 37', 'MPC Key 61',
-           'MPC Sample', 'Force', 'MPC desktop software (Windows)', 'MPC desktop software (Mac)', 'Other / not on an MPC']
+           'MPC Sample', 'Force', 'MPC desktop software (Windows)', 'MPC desktop software (Mac)', 'Windows computer (DAW plugin)',
+           'Android phone or tablet', 'Other / not on an MPC']
 
 
 def opts(items, pad=8):

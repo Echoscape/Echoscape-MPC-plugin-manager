@@ -1,0 +1,401 @@
+{
+ "_comment": "The store's 'Windows & Android' tab, built by tools/build_downloads.py. 'windows': one entry per plugin that has a Windows build; 'id' is the plugin's id in sources.json (name, picture and text come from there), 'files' are globs inside the plugin's repo, one zip per plugin format, copied as they are. 'window': 'own' marks a plugin with its own Windows interface (the skin window and plain DAW controls are detected from the zip). 'android': APKs, found relative to the folder with the repos; use only APKs signed with the ECHOSCAPE release key, because Android refuses to update an app signed with another key.",
+ "windows": [
+  {
+   "id": "chop-lab",
+   "repo": "Echoscape/MPC-Chop-Lab",
+   "files": {
+    "VST3": "releases/Chop-Lab-*-Windows-VST3.zip",
+    "CLAP": "releases/Chop-Lab-*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "drop-zone",
+   "repo": "Echoscape/DROP-ZONE-MPC-VST",
+   "files": {
+    "VST3": "releases/Drop-Zone-*-Windows-VST3.zip",
+    "CLAP": "releases/Drop-Zone-*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "fatal-error",
+   "repo": "Echoscape/FATAL-ERROR-MPC-VST",
+   "files": {
+    "VST3": "releases/Fatal-Error-*-Windows-VST3.zip",
+    "CLAP": "releases/Fatal-Error-*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "ghost-echoes",
+   "repo": "Echoscape/GHOST-ECHOES-MPC-VST",
+   "files": {
+    "VST3": "releases/Ghost-Echoes-*-Windows-VST3.zip",
+    "CLAP": "releases/Ghost-Echoes-*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "seedbank",
+   "repo": "Echoscape/SEEDBANK-MPC-VST",
+   "files": {
+    "VST3": "releases/Seedbank-*-Windows-VST3.zip",
+    "CLAP": "releases/Seedbank-*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "pixel-pop",
+   "repo": "Echoscape/PIXEL-POP-MPC-VST",
+   "files": {
+    "VST3": "releases/Pixel-Pop-*-Windows-VST3.zip",
+    "CLAP": "releases/Pixel-Pop-*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "glaze",
+   "repo": "Echoscape/GLAZE-MPC-VST",
+   "files": {
+    "VST3": "releases/Glaze-*-Windows-VST3.zip",
+    "CLAP": "releases/Glaze-*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "capsule",
+   "repo": "Echoscape/CAPSULE-MPC-VST",
+   "files": {
+    "VST3": "releases/Capsule-*-Windows-VST3.zip",
+    "CLAP": "releases/Capsule-*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "series-9",
+   "repo": "Echoscape/SERIES-9-MPC-VST",
+   "files": {
+    "VST3": "releases/Series-9-*-Windows-VST3.zip",
+    "CLAP": "releases/Series-9-*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "akiba",
+   "repo": "Echoscape/AKIBA-MPC-VST",
+   "files": {
+    "VST3": "releases/Akiba_*_Windows_VST3.zip",
+    "CLAP": "releases/Akiba_*_Windows_CLAP.zip"
+   }
+  },
+  {
+   "id": "constellation",
+   "repo": "Echoscape/CONSTELLATION-MPC-VST",
+   "files": {
+    "VST3": "dist/Constellation-*-Windows-VST3.zip",
+    "CLAP": "dist/Constellation-*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "contour",
+   "repo": "Echoscape/COUNTOUR-MPC-VST",
+   "files": {
+    "VST3": "releases/Contour_*_Windows_VST3.zip",
+    "CLAP": "releases/Contour_*_Windows_CLAP.zip"
+   }
+  },
+  {
+   "id": "loop-shifter",
+   "repo": "Echoscape/LOOP-SHIFTER-MPC-VST",
+   "files": {
+    "VST3": "releases/Loop_Shifter_*_Windows_VST3.zip",
+    "CLAP": "releases/Loop_Shifter_*_CLAP_Windows_Linux.zip"
+   }
+  },
+  {
+   "id": "glitch-grid",
+   "repo": "Echoscape/GLITCH-GRID-MPC-VST",
+   "files": {
+    "VST3": "releases/Glitch_Grid_*_Windows_VST3.zip",
+    "CLAP": "releases/Glitch_Grid_*_Windows_CLAP.zip"
+   }
+  },
+  {
+   "id": "daydream",
+   "repo": "Echoscape/DAYDREAM-MPC-VST",
+   "files": {
+    "VST3": "dist/ECHOSCAPE-Daydream-v*-Windows-VST3.zip",
+    "CLAP": "dist/ECHOSCAPE-Daydream-v*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "holovox",
+   "repo": "Echoscape/HOLOVOX-MPC-VST",
+   "files": {
+    "VST3": "dist/ECHOSCAPE-HoloVox-v*-Windows-VST3.zip",
+    "CLAP": "dist/ECHOSCAPE-HoloVox-v*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "splinter",
+   "repo": "Echoscape/SPLINTER-MPC-VST",
+   "files": {
+    "VST3": "dist/ECHOSCAPE-Splinter-v*-Windows-VST3.zip",
+    "CLAP": "dist/ECHOSCAPE-Splinter-v*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "loop-shifter-2",
+   "repo": "Echoscape/LOOP-SHIFTER-MPC-VST",
+   "files": {
+    "VST3": "dist/ECHOSCAPE-Loop-Shifter-2-v*-Windows-VST3.zip",
+    "CLAP": "dist/ECHOSCAPE-Loop-Shifter-2-v*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "subspace",
+   "repo": "Echoscape/SUBSPACE-MPC-VST",
+   "files": {
+    "VST3 + CLAP": "releases/SubSpace-*-Windows-x64.zip"
+   },
+   "window": "own"
+  },
+  {
+   "id": "altiverse",
+   "repo": "Echoscape/Multiverse-VST",
+   "files": {
+    "VST3": "altiverse/dist/ECHOSCAPE-Altiverse-v*-Windows-VST3.zip",
+    "CLAP": "altiverse/dist/ECHOSCAPE-Altiverse-v*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "eras-1960s",
+   "repo": "Echoscape/Eras-1960s---Echoscape-MPC-VST",
+   "files": {
+    "VST3": "download/ERAs-1960s-v*-Windows-VST3.zip",
+    "CLAP": "download/ERAs-1960s-v*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "eras-1970s",
+   "repo": "Echoscape/Eras-1970s---Echoscape-MPC-VST",
+   "files": {
+    "VST3": "download/ERAs-1970s-v*-Windows-VST3.zip",
+    "CLAP": "download/ERAs-1970s-v*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "eras-1980s",
+   "repo": "Echoscape/Eras-1980s---Echoscape-MPC-VST",
+   "files": {
+    "VST3": "download/ERAs-1980s-v*-Windows-VST3.zip",
+    "CLAP": "download/ERAs-1980s-v*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "eras-1990s",
+   "repo": "Echoscape/Eras-1990s---Echoscape-MPC-VST",
+   "files": {
+    "VST3": "download/ERAs-1990s-v*-Windows-VST3.zip",
+    "CLAP": "download/ERAs-1990s-v*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "eras-2000s",
+   "repo": "Echoscape/Eras-2000s---Echoscape-MPC-VST",
+   "files": {
+    "VST3": "download/ERAs-2000s-v*-Windows-VST3.zip",
+    "CLAP": "download/ERAs-2000s-v*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "eras-2010s",
+   "repo": "Echoscape/Eras-2010s---Echoscape-MPC-VST",
+   "files": {
+    "VST3": "download/ERAs-2010s-v*-Windows-VST3.zip",
+    "CLAP": "download/ERAs-2010s-v*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "eras-2020s",
+   "repo": "Echoscape/ERAS-2020-MPC-VSYPT",
+   "files": {
+    "VST3": "download/ERAs-2020s-v*-Windows-VST3.zip",
+    "CLAP": "download/ERAs-2020s-v*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "model-6",
+   "repo": "Echoscape/MODEL-6-MPC-VST",
+   "files": {
+    "VST3": "download/Model-6-v*-Windows-VST3.zip",
+    "CLAP": "download/Model-6-v*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "shoegaze-board",
+   "repo": "Echoscape/Shoegaze-Pedalboard---MPC-VST",
+   "files": {
+    "VST3": "download/Shoegaze-Board-v*-Windows-VST3.zip",
+    "CLAP": "download/Shoegaze-Board-v*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "meltdown",
+   "repo": "Echoscape/MELTDOWN-MPC-VST",
+   "files": {
+    "VST3": "dist/ECHOSCAPE-Meltdown-v*-Windows-VST3.zip",
+    "CLAP": "dist/ECHOSCAPE-Meltdown-v*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "meltdown-classic",
+   "repo": "Echoscape/MELTDOWN-MPC-VST",
+   "files": {
+    "VST3": "dist/classic/ECHOSCAPE-Meltdown-Classic-v*-Windows-VST3.zip",
+    "CLAP": "dist/classic/ECHOSCAPE-Meltdown-Classic-v*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "rift",
+   "repo": "Echoscape/RIFT-MPC-VST",
+   "files": {
+    "VST3": "dist/ECHOSCAPE-Rift-v*-Windows-VST3.zip",
+    "CLAP": "dist/ECHOSCAPE-Rift-v*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "stutter-pop",
+   "repo": "Echoscape/STUTTER-POP-MPC-VST",
+   "files": {
+    "VST3": "dist/ECHOSCAPE-Stutter-Pop-v*-Windows-VST3.zip",
+    "CLAP": "dist/ECHOSCAPE-Stutter-Pop-v*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "glitter-bomb",
+   "repo": "Echoscape/Glitterbomb-VST-MPC",
+   "files": {
+    "VST3": "dist/ECHOSCAPE-Glitter-Bomb-v*-Windows-VST3.zip",
+    "CLAP": "dist/ECHOSCAPE-Glitter-Bomb-v*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "spectra-phase",
+   "repo": "Echoscape/Spectra-Plugin-Suite-MPC-VST",
+   "files": {
+    "VST3": "releases/Spectra_Phase_*_Windows_VST3.zip",
+    "CLAP": "releases/Spectra_Phase_*_CLAP_Windows_Linux.zip"
+   }
+  },
+  {
+   "id": "spectra-resynth",
+   "repo": "Echoscape/Spectra-Plugin-Suite-MPC-VST",
+   "files": {
+    "VST3": "releases/Spectra_Resynth_*_Windows_VST3.zip",
+    "CLAP": "releases/Spectra_Resynth_*_CLAP_Windows_Linux.zip"
+   }
+  },
+  {
+   "id": "spectra-shape",
+   "repo": "Echoscape/Spectra-Plugin-Suite-MPC-VST",
+   "files": {
+    "VST3": "releases/Spectra_Shape_*_Windows_VST3.zip",
+    "CLAP": "releases/Spectra_Shape_*_CLAP_Windows_Linux.zip"
+   }
+  },
+  {
+   "id": "spectra-verb",
+   "repo": "Echoscape/Spectra-Plugin-Suite-MPC-VST",
+   "files": {
+    "VST3": "releases/Spectra_Verb_*_Windows_VST3.zip",
+    "CLAP": "releases/Spectra_Verb_*_CLAP_Windows_Linux.zip"
+   }
+  },
+  {
+   "id": "lift-off",
+   "repo": "Echoscape/LIFT-OFF-MPC-VST",
+   "files": {
+    "VST3": "releases/Lift_Off_*_Windows_VST3.zip",
+    "CLAP": "releases/Lift_Off_*_Windows_CLAP.zip"
+   }
+  },
+  {
+   "id": "sugar-rush",
+   "repo": "Echoscape/SUGAR-RUSH-MPC-VST",
+   "files": {
+    "VST3": "releases/Sugar_Rush_*_Windows_VST3.zip",
+    "CLAP": "releases/Sugar_Rush_*_Windows_CLAP.zip"
+   }
+  },
+  {
+   "id": "aesthetica",
+   "repo": "Echoscape/AESTHETICA-MPC-VST",
+   "files": {
+    "VST3": "releases/Aesthetica_*_Windows_VST3.zip",
+    "CLAP": "releases/Aesthetica_*_CLAP_Windows_Linux.zip"
+   }
+  },
+  {
+   "id": "aurora-vox",
+   "repo": "Echoscape/AURORA-VOX-MPC-",
+   "files": {
+    "VST3": "dist/ECHOSCAPE-Aurora-Vox-v*-Windows-VST3.zip",
+    "CLAP": "dist/ECHOSCAPE-Aurora-Vox-v*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "colorwheel",
+   "repo": "Echoscape/COLORWHEEL-MPC-VST",
+   "files": {
+    "VST3": "dist/ECHOSCAPE-Colorwheel-v*-Windows-VST3.zip",
+    "CLAP": "dist/ECHOSCAPE-Colorwheel-v*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "brain-freeze",
+   "repo": "Echoscape/BRAIN-FREEZE-MPC-VST",
+   "files": {
+    "VST3": "dist/ECHOSCAPE-Brain-Freeze-v*-Windows-VST3.zip",
+    "CLAP": "dist/ECHOSCAPE-Brain-Freeze-v*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "recoil",
+   "repo": "Echoscape/RECOIL-MPC-VST",
+   "files": {
+    "VST3": "dist/ECHOSCAPE-Recoil-v*-Windows-VST3.zip",
+    "CLAP": "dist/ECHOSCAPE-Recoil-v*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "abyss",
+   "repo": "Echoscape/ABYSS-MPC-VST",
+   "files": {
+    "VST3": "dist/ECHOSCAPE-Abyss-v*-Windows-VST3.zip",
+    "CLAP": "dist/ECHOSCAPE-Abyss-v*-Windows-CLAP.zip"
+   }
+  },
+  {
+   "id": "squeaky-clean",
+   "repo": "Echoscape/SQUEAKY-CLEAN-MPC-VST",
+   "files": {
+    "VST3": "dist/ECHOSCAPE-Squeaky-Clean-v*-Windows-VST3.zip",
+    "CLAP": "dist/ECHOSCAPE-Squeaky-Clean-v*-Windows-CLAP.zip"
+   }
+  }
+ ],
+ "android": [
+  {
+   "id": "chop-lab-android",
+   "name": "Chop Lab",
+   "version": "2.2",
+   "apk": "chop-lab-release/ChopLab-2.2.apk",
+   "requires": "Android 6.0 or later",
+   "repo": "Echoscape/MPC-Chop-Lab",
+   "released": "2026-12-18",
+   "summary": "The sample chopper as a phone and tablet app: import or record audio, detect tempo and key, chop it to pads, build drums and songs, and export WAVs, MPC programs and MIDI.",
+   "changelog": "2.2: mute and solo for all chops or all drums at once, on the Chop, Drum machine and Sequencer pages.",
+   "images": [
+    "MPC-Chop-Lab/docs/images/chop.png",
+    "MPC-Chop-Lab/docs/images/drums.png",
+    "MPC-Chop-Lab/docs/images/find.png",
+    "MPC-Chop-Lab/docs/images/sequencer.png"
+   ],
+   "permissions": "Asks for the microphone (only to record samples) and internet access."
+  }
+ ]
+}
