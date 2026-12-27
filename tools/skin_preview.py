@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Draws a plugin's touch-screen pages from its skin (Plugin Skins/TUI.json and its images), for plugins whose repo
-has no screenshots. Controls are drawn at a resting value; texts the plugin fills in while it runs stay empty.
+has no screenshots. With the plugin's parameters (tools/params/<id>.json: name, label, display and default of each) the
+controls show their real names and values; without them, controls rest at a neutral value and those texts stay empty.
 
 usage: python3 tools/skin_preview.py <plugin zip> <output folder>
 """
@@ -25,9 +26,9 @@ def font(style):
 
 
 class Skin:
-    def __init__(self, files):
-        """files: {path below Plugin Skins: bytes}"""
-        self.files, self.images = files, {}
+    def __init__(self, files, params=None):
+        """files: {path below Plugin Skins: bytes}; params: [{name, label, display, default}] in parameter order"""
+        self.files, self.images, self.params = files, {}, params or []
         page = json.loads(files["TUI.json"])["pageData"]
         self.tabs = page.get("tabs", [])
         self.defs = {d["key"]: d["value"] for d in page["componentDefinitions"].get("localComponentDefinitions", [])}
@@ -66,7 +67,14 @@ class Skin:
         tx = x + (w - tw) / 2 if "horizontallyCentred" in just else x + w - tw if "right" in just else x
         d.text((tx, y + h / 2), txt, font=f, fill=colour(style["colour"]), anchor="lm")
 
-    def draw(self, im, comp, ox, oy, depth=0):
+    def param(self, data, handles):
+        """The parameter a control is bound to, or None."""
+        name = data.get("handleName", "Data")
+        name = handles.get(name, name)
+        index = name[len("Parameter "):] if name.startswith("Parameter ") else ""
+        return self.params[int(index)] if index.isdigit() and int(index) < len(self.params) else None
+
+    def draw(self, im, comp, ox, oy, depth=0, handles=None):
         if depth > 8:
             return
         bounds = comp.get("bounds", {})
@@ -75,9 +83,12 @@ class Skin:
         x, y, w, h = (round(float(v)) for v in bounds["bounds"].split())
         x, y = x + ox, y + oy
         kind, data = comp["componentData"]["type"], comp["componentData"].get("data", {})
+        handles = dict(handles or {})
+        handles.update({e["key"]: handles.get(e["value"], e["value"]) for e in comp.get("handle remapping", {}).get("map", [])})
+        param = self.param(data, handles)
         if kind in self.defs:
             for c in self.defs[kind].get("componentsData", []):
-                self.draw(im, c, x, y, depth + 1)
+                self.draw(im, c, x, y, depth + 1, handles)
         elif kind == "Image":
             if data.get("imageType") == "FilmStrip":
                 self.paste(im, self.frame(data["image"], data.get("numFrames", 1), 0), x, y, w, h)
@@ -85,13 +96,19 @@ class Skin:
                 self.paste(im, self.image(data.get("image")), x, y, w, h)
         elif kind == "Label" and data.get("type") == "Text":
             self.text(im, data["textStyle"], data.get("text", ""), x, y, w, h)
+        elif kind == "Label" and param and data.get("type") in ("Name", "Value"):
+            value = param["display"] + (" " + param["label"] if param["label"] and param["label"] not in param["display"] else "")
+            self.text(im, data["textStyle"], param["name"] if data["type"] == "Name" else value, x, y, w, h)
         elif kind == "Button":
-            on = data.get("numButtonsInGroup", 1) > 1 and data.get("buttonId") == 0
+            count = data.get("numButtonsInGroup", 1)
+            on = count > 1 and data.get("buttonId") == 0
+            if param:
+                on = round(param["default"] * (count - 1)) == data.get("buttonId", 0) if count > 1 else param["default"] >= 0.5
             self.paste(im, self.image(data.get("onImage" if on else "offImage")), x, y, w, h)
         elif kind == "Indicator":
             self.paste(im, self.image(data.get("offImage")), x, y, w, h)
         elif kind == "Knob" and data.get("knobType") == "FilmStrip":
-            self.paste(im, self.frame(data["filmStrip"], data.get("numFrames", 1), 0.5), x, y, w, h)
+            self.paste(im, self.frame(data["filmStrip"], data.get("numFrames", 1), param["default"] if param else 0.5), x, y, w, h)
         elif kind == "Knob" and data.get("knobType") == "RotatingImage":
             self.paste(im, self.image(data.get("backgroundImage")), x, y, w, h)
             self.paste(im, self.image(data.get("foregroundImage")), x, y, w, h)
@@ -125,9 +142,9 @@ class Skin:
         return im.convert("RGB")
 
 
-def pages(files, limit=4, pick=None):
+def pages(files, limit=4, pick=None, params=None):
     """[(tab name, picture)] of the first pages with a different look, or of the tabs named in pick."""
-    skin, out, seen = Skin(files), [], set()
+    skin, out, seen = Skin(files, params), [], set()
     tabs = skin.tabs
     if pick:
         tabs = [t for p in pick for t in tabs if t.get("tabName", "").upper() == p.upper()]
