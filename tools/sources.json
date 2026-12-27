@@ -191,7 +191,8 @@
         "dist/ECHOSCAPE-Akiba-v*-MPC-Gen1.zip",
         "dist/ECHOSCAPE-Akiba-v*-MPC-Gen2.zip"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: fixed knobs that were drawn cut in half, and new page design."
     },
     {
       "id": "constellation",
@@ -215,7 +216,7 @@
       ],
       "zip": "dist/Constellation-*-MPC.zip",
       "released": "2026-12-17",
-      "changelog": "1.2: touch step sequencer, 8-route mod matrix, FX preset knobs, 16 new sounds (808s, basses, pianos, bells, chip) and 40 presets by instrument type."
+      "changelog": "1.2.1: new page design. 1.2: touch step sequencer, 8-route mod matrix, FX preset knobs, 16 new sounds (808s, basses, pianos, bells, chip) and 40 presets by instrument type."
     },
     {
       "id": "contour",
@@ -255,7 +256,8 @@
         "releases/Loop_Shifter_*_MPC_Gen1_32bit.zip",
         "releases/Loop_Shifter_*_MPC_Gen2_64bit.zip"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "2.1.1: new page design."
     },
     {
       "id": "glitch-grid",
@@ -445,7 +447,8 @@
         "OSC",
         "FILTER"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork."
     },
     {
       "id": "mono-eye",
@@ -464,7 +467,8 @@
         "OSC",
         "ENV"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork."
     },
     {
       "id": "step-shrine",
@@ -482,7 +486,8 @@
         "LANES",
         "SYNTH"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork."
     },
     {
       "id": "overgrowth",
@@ -499,7 +504,8 @@
         "PLAY",
         "SKY FX"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork."
     },
     {
       "id": "hive-mind",
@@ -517,7 +523,8 @@
         "VOICE 1",
         "MIX"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork."
     },
     {
       "id": "kage-groove",
@@ -536,7 +543,8 @@
         "SLICER",
         "BASS SYNTH"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork."
     },
     {
       "id": "kitsune-vox",
@@ -556,7 +564,8 @@
         "STEPS",
         "CHOP 1"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: new page design."
     },
     {
       "id": "drumline",
@@ -591,7 +600,8 @@
         "SOUND 1",
         "SOUND 2"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork."
     },
     {
       "id": "hyperdrum",
@@ -607,7 +617,8 @@
       "screens": [
         "PERFORM"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: new page design."
     },
     {
       "id": "daydream",
@@ -624,7 +635,8 @@
       "images": [
         "previews/*.png"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: new page design."
     },
     {
       "id": "holovox",
@@ -645,7 +657,8 @@
         "previews/HoloVox_FX.png",
         "previews/HoloVox_MACRO.png"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: new page design."
     },
     {
       "id": "splinter",
@@ -667,7 +680,8 @@
         "previews/Splinter_STEP.png",
         "previews/Splinter_BUS_A.png"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: new page design."
     },
     {
       "id": "loop-shifter-2",
@@ -684,7 +698,8 @@
       "screens": [
         "MIX"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: new page design."
     },
     {
       "id": "supernova",
@@ -707,7 +722,8 @@
       "keep": [
         "Content/Presets/ECHOSCAPE/*"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: new page design."
     },
     {
       "id": "glee-club",
@@ -777,7 +793,8 @@
       "screens": [
         "BOARD"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: new page design."
     },
     {
       "id": "eras-1960s",
@@ -967,7 +984,8 @@
         "previews/Meltdown_MOD.png",
         "previews/Meltdown_MASTER.png"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "2.0.1: new page design."
     },
     {
       "id": "meltdown-classic",
@@ -983,7 +1001,8 @@
       "images": [
         "previews/MeltdownClassic_PERFORM.png"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.2.1: fixed knobs that were drawn cut in half, and new page design."
     },
     {
       "id": "rift",
@@ -1004,7 +1023,8 @@
         "previews/Rift_MOD.png",
         "previews/Rift_MASTER.png"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "2.0.1: new page design."
     },
     {
       "id": "cosmos-grain",
@@ -1028,7 +1048,8 @@
       "keep": [
         "*README*"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork."
     },
     {
       "id": "grain-ghost",
@@ -1047,7 +1068,8 @@
         "HARVEST",
         "MOD"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork."
     },
     {
       "id": "stutter-pop",
@@ -1085,7 +1107,8 @@
         "previews/GlitterBomb_Delay.png",
         "previews/GlitterBomb_Lofi.png"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.1.1: new page design."
     },
     {
       "id": "loop-kaiten",
@@ -1110,7 +1133,8 @@
       "keep": [
         "*README*"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork."
     },
     {
       "id": "overdrive-kizuna",
@@ -1147,7 +1171,8 @@
         "RESYNTH",
         "FX"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork."
     },
     {
       "id": "spectra-phase",
@@ -1241,7 +1266,8 @@
       "keep": [
         "Content/Presets/ECHOSCAPE/*"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: new page design."
     },
     {
       "id": "infinite-warp",
@@ -1382,7 +1408,8 @@
         "previews/AuroraVox_FX.png",
         "previews/AuroraVox_MOD.png"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.1.1: fixed knobs that were drawn cut in half, and new page design."
     },
     {
       "id": "colorwheel",
@@ -1419,7 +1446,8 @@
         "PERFORM"
       ],
       "summary": "Scale-locked resonator with a morphing waveshaper: single, fifth, triad, seventh and stack voicings, and an XY pad for morph and chaos.",
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.2.1: fixed knobs that were drawn cut in half, and new page design."
     },
     {
       "id": "brain-freeze",
@@ -1437,7 +1465,8 @@
         "previews/BrainFreeze_FREEZE.png",
         "previews/BrainFreeze_COLOR.png"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.2.1: fixed knobs that were drawn cut in half, and new page design."
     },
     {
       "id": "recoil",
@@ -1458,7 +1487,8 @@
         "previews/Recoil_TRIGGER.png",
         "previews/Recoil_OUTPUT.png"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: new page design."
     },
     {
       "id": "abyss",
@@ -1476,7 +1506,8 @@
         "previews/Abyss_MAIN.png",
         "previews/Abyss_DETECT.png"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: new page design."
     },
     {
       "id": "squeaky-clean",
@@ -1494,7 +1525,8 @@
         "previews/SqueakyClean_BANDS.png",
         "previews/SqueakyClean_CLEAN.png"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.2.1: fixed knobs that were drawn cut in half, and new page design."
     },
     {
       "id": "bloom",
@@ -1510,7 +1542,8 @@
       "screens": [
         "BLOOM"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: new page design."
     }
   ],
   "skins": {
