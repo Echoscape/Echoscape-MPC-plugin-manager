@@ -28,10 +28,13 @@ Skins (catalog "skins"): every "<Vendor> - <Format> - <Instrument>" folder of th
 over the instrument's own "Plugin Skins" folder (target mode "folder": the store locates the instrument folder).
 
 Preset packs (catalog "presetPacks"): tools/packs.json, see README "Preset packs".
+
+Windows plugins and Android apps (catalog "windows", "android"): tools/build_downloads.py.
 """
 import datetime, fnmatch, glob, hashlib, io, json, os, re, sys, zipfile
 from PIL import Image
 
+import build_downloads
 import skin_preview
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -355,6 +358,7 @@ def main():
         "schema": 2, "store": store.get("store", {}),
         "updated": datetime.date.today().isoformat(),
         "plugins": out, "skins": skins, "presetPacks": packs,
+        **build_downloads.build(SRC),
     }
     json.dump(cat, open(os.path.join(ROOT, "catalog.json"), "w"), indent=1)
     print("catalog.json:", len(out), "plugins,", len(skins), "skins,", len(packs), "preset packs")

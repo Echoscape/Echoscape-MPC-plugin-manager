@@ -106,6 +106,24 @@ new `ECHOSCAPE …` banks to the instrument's `Preset Banks` folder, so factory 
 Plugins: the MPC store installs the MPC build of each plugin. The catalog's `download` zip holds only the MPC
 binaries; `downloadFull` (all builds, for the MPC desktop software) is what the computer store uses.
 
+## Windows plugins and Android apps
+
+The **Windows & Android** tab has the Windows versions of the plugins (VST3 and CLAP, for any 64-bit DAW) and the Android
+apps, as plain downloads. A plugin with a Windows version also shows it on its own page. The lists are in
+[`tools/downloads.json`](tools/downloads.json); the files are copied to `windows/<id>/` and `android/<id>/`:
+
+```sh
+python3 tools/build_downloads.py <folder with the plugin repos>
+```
+
+That updates only this tab (`build_catalog.py` also runs it).
+
+- **New Windows build:** put `...-Windows-VST3.zip` and `...-Windows-CLAP.zip` in the plugin's repo, add or edit its entry
+  under `windows`, and run the script. It stops if a zip holds files that are not in the plugin's public MPC zip, so
+  personal-use presets and samples stay out.
+- **New APK:** put it at the entry's `apk` path, change its `version`, and run the script. It must be signed with the same
+  ECHOSCAPE release key as before: Android won't update an app that was signed with another key.
+
 ## On the MPC itself: the Plugin Store plugin
 
 The store also runs **as a plugin on standalone MPCs** (MPC OS 3.10.1 or later), so
