@@ -288,7 +288,10 @@
     {
       "id": "alloy",
       "repo": "Echoscape/ALLOY-MPC-VST",
-      "zip": "../Alloy-build/alloy-1.2.0-mpc.zip",
+      "zip": [
+        "../Alloy-build/Alloy-1.3-MPC-Gen1.zip",
+        "../Alloy-build/Alloy-1.3-MPC-Gen2.zip"
+      ],
       "tags": [
         "synth",
         "sampler",
@@ -297,13 +300,14 @@
       ],
       "images": [
         "images/main.png",
-        "images/layer_a.png",
-        "images/layer_b.png",
+        "images/pads.png",
         "images/matrix.png",
+        "images/layer_a.png",
         "images/motion.png",
         "images/fx.png"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.3.0: each corner of an MPCe pad can do its own job, with one switch to turn it on or off (MPC Live III and XL). The mod matrix is now drawn as patch cables. New neon look on every page."
     },
     {
       "id": "synthetic-muse",
