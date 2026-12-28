@@ -146,6 +146,11 @@ each zip's SHA-256 before writing anything. Source and build script: [`mpc-plugi
 (`sh mpc-plugin/build.sh`, needs zig). It has been tested with a desktop test host, not yet on
 MPC hardware: please report anything odd through the CONTACT page.
 
+### As an app tile (test version, MPC OS 3.11)
+
+[`mpc-launcher/`](mpc-launcher/) holds a first version of the store as a launcher in the MPC's mode menu. It has not been
+tested on an MPC yet and is not in the store.
+
 ## Desktop app
 
 `desktop/` is an Electron shell around the same page, with a small file bridge that can only write inside the drive the user picked.

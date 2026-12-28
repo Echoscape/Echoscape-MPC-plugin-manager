@@ -1,0 +1,30 @@
+ECHOSCAPE Store launcher - TEST VERSION
+=======================================
+For standalone MPC and Force with MPC OS 3.11 or later.
+It has only been tested on a computer so far, not on an MPC. Try it with nothing important open.
+
+INSTALL
+1. Unzip. Copy the "Launchers" folder to the top level of an SD card or USB drive
+   (so you get  <drive>/Launchers/ECHOSCAPE Store/launcher.json ), and put it in the MPC.
+   If the drive already has a "Launchers" folder, copy "ECHOSCAPE Store" into that one.
+2. On the MPC: Menu > Preferences > Enhancements. Turn on "Enable Enhancements" and
+   "External Plugin Support". Leave "Launchers" on.
+3. Make sure the MPC is on Wi-Fi.
+
+USE
+1. SAVE YOUR PROJECT. The store closes the MPC software, and MPC does not save by itself.
+2. Open the mode menu and go to the last page. Tap "ECHOSCAPE STORE: TAP TWICE".
+   The menu closes and nothing else happens yet.
+3. Open the mode menu again. The tile now says "SAVED? TAP TO OPEN". Tap it within two minutes.
+4. The first time, tap the circle on the screen. This lines up the touchscreen.
+5. Install, update or remove what you like, then tap BACK TO MPC. MPC starts again, with
+   the new plugins in its plugin list. Open your project again.
+
+IF SOMETHING IS WRONG
+- The screen stays black or doesn't react: wait. MPC comes back by itself after about a minute
+  on the "Tap the circle" screen, or after five minutes in the store.
+- If it still doesn't come back, hold the power button to switch the MPC off, then on again.
+- Touches land in the wrong place: delete "touch.cal" in the "ECHOSCAPE Store" folder.
+- Please send the file "store.log" from the "ECHOSCAPE Store" folder with any problem report.
+
+REMOVE IT: delete the "ECHOSCAPE Store" folder. It changes nothing in the MPC's own system.
