@@ -200,10 +200,12 @@
       "manifest": "mpc/plugin.json",
       "tile": "thumbnails/mpc-tile-270x110.png",
       "images": [
+        "docs/images/sky.png",
+        "docs/images/star.png",
         "docs/images/steps.png",
-        "docs/images/mod.png",
-        "docs/images/fx-preset.png",
-        "docs/images/*.png"
+        "docs/images/pads.png",
+        "docs/images/motion.png",
+        "docs/images/space.png"
       ],
       "tags": [
         "one-shots",
@@ -211,12 +213,17 @@
         "arp",
         "step sequencer",
         "mod matrix",
+        "MPCe pads",
         "808",
         "chiptune"
       ],
-      "zip": "dist/Constellation-*-MPC.zip",
+      "zip": [
+        "dist/Constellation-*-MPC-Gen1.zip",
+        "dist/Constellation-*-MPC-Gen2.zip"
+      ],
       "released": "2026-12-17",
-      "changelog": "1.2.1: new page design. 1.2: touch step sequencer, 8-route mod matrix, FX preset knobs, 16 new sounds (808s, basses, pianos, bells, chip) and 40 presets by instrument type."
+      "changelog": "1.3.0: a new stained-glass sky interface. Every sound is a star creature that shows what kind of sound it is, and the 27 pages are now 11. MPCe pads can play a different star from each corner, and pad pressure and position can move any mod matrix target. Step boxes now count one tap once. 1.2: touch step sequencer, 8-route mod matrix, FX preset knobs, 16 new sounds (808s, basses, pianos, bells, chip) and 40 presets by instrument type.",
+      "summary": "One-shot randomiser. Eight stars each hold a one-shot (48 built-in, your WAVs, or saved projects' sample pools), and every note can pick a different star. 40 presets, per-note variation, a 16-step arpeggiator with a touch step sequencer, an 8-route mod matrix, filter, motion and a full FX chain."
     },
     {
       "id": "contour",
