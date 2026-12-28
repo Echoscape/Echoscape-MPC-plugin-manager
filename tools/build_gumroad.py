@@ -11,12 +11,10 @@ import json
 import os
 import re
 import sys
-import urllib.parse
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STORE = 'https://thumpertrax.gumroad.com'
-SELLER = '6323573920375'
 # Chop Lab's screenshots show the web app, not the MPC, so its tile stands in.
 USE_TILE = {'chop-lab'}
 
@@ -28,25 +26,20 @@ def get(url):
 
 
 def products():
-    """All products on the Gumroad profile, in the store's own order."""
-    page = get(STORE + '/').replace('&quot;', '"')
-    section = re.search(r'"sections":\[\{"id":"([^"]+)"', page)
-    if not section:
-        sys.exit('No product section found on the Gumroad profile page.')
-    found = []
-    while True:
-        query = urllib.parse.urlencode({'user_id': SELLER, 'section_id': section[1],
-                                        'from': len(found) + 1, 'size': 50})
-        data = json.loads(get(f'{STORE}/products/search?{query}'))
+    """The product page of everything on the Gumroad store, newest first."""
+    found, total = [], 1
+    while len(found) < total:
+        data = json.loads(get(f'{STORE}/landing/products?offset={len(found)}&limit=100'))
+        if not data.get('success') or not data['products']:
+            sys.exit('Gumroad did not return the full product list, so gumroad.json was left alone.')
         found += data['products']
-        if len(found) >= data['total'] or not data['products']:
-            return found
+        total = data['products_total']
+    return [json.loads(get(p['url'].split('?')[0] + '.json')) for p in found]
 
 
 def intro(product):
     """The first paragraph of the Gumroad page, as plain text."""
-    page = json.loads(get(f"{STORE}/l/{product['permalink']}.json"))
-    first = re.search(r'<p>(.*?)</p>', page['description_html'], re.S)
+    first = re.search(r'<p>(.*?)</p>', product['description_html'], re.S)
     return html.unescape(re.sub(r'<[^>]+>', '', first[1])).strip() if first else ''
 
 
@@ -70,7 +63,6 @@ def main():
                     'tile': plugin['tile'], 'shot': plugin['tile'] if plugin['id'] in USE_TILE else plugin['images'][0]})
     if not out:
         sys.exit('Gumroad returned no plugins, so gumroad.json was left alone.')
-    out.reverse()  # the store lists the oldest first
     with open(os.path.join(ROOT, 'gumroad.json'), 'w', encoding='utf-8') as f:
         json.dump({'plugins': out}, f, indent=1, ensure_ascii=False)
         f.write('\n')
