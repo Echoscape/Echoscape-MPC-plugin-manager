@@ -35,7 +35,7 @@
         "utility"
       ],
       "released": "2026-12-19",
-      "changelog": "1.1.1: every preset pack shows a thumbnail. A pack uses its instrument's skin thumbnail (one per device); Sprite and Flavor Pro have their own. 1.1: SKINS and PRESETS views. Finds an MPC instrument's folder by name, warns you to back up the factory skin, keeps a copy of every file a skin replaces and can RESTORE them. Plugins install the MPC build only."
+      "changelog": "1.1.2: one tap counts once. An MPC sends a tap as two presses, so NEXT could turn two pages and one tap on REMOVE could confirm itself. 1.1.1: every preset pack shows a thumbnail. A pack uses its instrument's skin thumbnail (one per device); Sprite and Flavor Pro have their own. 1.1: SKINS and PRESETS views. Finds an MPC instrument's folder by name, warns you to back up the factory skin, keeps a copy of every file a skin replaces and can RESTORE them. Plugins install the MPC build only."
     },
     {
       "id": "drop-zone",
@@ -200,10 +200,12 @@
       "manifest": "mpc/plugin.json",
       "tile": "thumbnails/mpc-tile-270x110.png",
       "images": [
+        "docs/images/sky.png",
+        "docs/images/star.png",
         "docs/images/steps.png",
-        "docs/images/mod.png",
-        "docs/images/fx-preset.png",
-        "docs/images/*.png"
+        "docs/images/pads.png",
+        "docs/images/motion.png",
+        "docs/images/space.png"
       ],
       "tags": [
         "one-shots",
@@ -211,12 +213,17 @@
         "arp",
         "step sequencer",
         "mod matrix",
+        "MPCe pads",
         "808",
         "chiptune"
       ],
-      "zip": "dist/Constellation-*-MPC.zip",
+      "zip": [
+        "dist/Constellation-*-MPC-Gen1.zip",
+        "dist/Constellation-*-MPC-Gen2.zip"
+      ],
       "released": "2026-12-17",
-      "changelog": "1.2.1: new page design. 1.2: touch step sequencer, 8-route mod matrix, FX preset knobs, 16 new sounds (808s, basses, pianos, bells, chip) and 40 presets by instrument type."
+      "changelog": "1.3.0: a new stained-glass sky interface. Every sound is a star creature that shows what kind of sound it is, and the 27 pages are now 11. MPCe pads can play a different star from each corner, and pad pressure and position can move any mod matrix target. Step boxes now count one tap once. 1.2: touch step sequencer, 8-route mod matrix, FX preset knobs, 16 new sounds (808s, basses, pianos, bells, chip) and 40 presets by instrument type.",
+      "summary": "One-shot randomiser. Eight stars each hold a one-shot (48 built-in, your WAVs, or saved projects' sample pools), and every note can pick a different star. 40 presets, per-note variation, a 16-step arpeggiator with a touch step sequencer, an 8-route mod matrix, filter, motion and a full FX chain."
     },
     {
       "id": "contour",
@@ -243,10 +250,10 @@
       "name": "Loop Shifter",
       "tile": "art/browser-tile-270x110.png",
       "images": [
-        "art/screen-main.png",
-        "art/screen-track-1.png",
-        "art/screen-browse.png",
-        "art/catalog-1280x628.png"
+        "art/screen-remix.png",
+        "art/screen-loop.png",
+        "art/screen-load.png",
+        "art/screen-mix.png"
       ],
       "tags": [
         "looper",
@@ -257,7 +264,8 @@
         "releases/Loop_Shifter_*_MPC_Gen2_64bit.zip"
       ],
       "released": "2026-12-25",
-      "changelog": "2.1.1: new page design."
+      "changelog": "2.2.0: a new interface. Your four loops show as coloured slices that scramble when you remix. New: Wild, Keep, Go Back, and tap-to-load for your own loops. Projects made with 2.1 sound the same. 2.1.1: new page design.",
+      "summary": "Load four loops and play the remixes from your pads. Every loop shows as 16 coloured slices, so you can see what a remix did. Shuffle, reverse, repeat, pitch and effects for each loop, and loops from your own drives."
     },
     {
       "id": "glitch-grid",
@@ -280,7 +288,10 @@
     {
       "id": "alloy",
       "repo": "Echoscape/ALLOY-MPC-VST",
-      "zip": "../Alloy-build/alloy-1.2.0-mpc.zip",
+      "zip": [
+        "../Alloy-build/Alloy-1.3-MPC-Gen1.zip",
+        "../Alloy-build/Alloy-1.3-MPC-Gen2.zip"
+      ],
       "tags": [
         "synth",
         "sampler",
@@ -289,13 +300,14 @@
       ],
       "images": [
         "images/main.png",
-        "images/layer_a.png",
-        "images/layer_b.png",
+        "images/pads.png",
         "images/matrix.png",
+        "images/layer_a.png",
         "images/motion.png",
         "images/fx.png"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.3.0: each corner of an MPCe pad can do its own job, with one switch to turn it on or off (MPC Live III and XL). The mod matrix is now drawn as patch cables. New neon look on every page."
     },
     {
       "id": "synthetic-muse",
@@ -570,19 +582,26 @@
     {
       "id": "drumline",
       "repo": "Echoscape/DRUMLINE-MPC-VST",
-      "zip": "../MPC ZIPS/drumline-1.0.0-mpc.zip",
+      "zip": [
+        "releases/Drumline-*-MPC-Gen1-arm32.zip",
+        "releases/Drumline-*-MPC-Gen2-arm64.zip"
+      ],
       "tags": [
         "drums",
         "snare",
         "marching"
       ],
-      "screens": [
-        "DRUMLINE",
-        "SNARE 1",
-        "BASS + HATS",
-        "SEQUENCER"
+      "images": [
+        "docs/line.png",
+        "docs/loops.png",
+        "docs/drums.png",
+        "docs/steps.png",
+        "docs/pads.png",
+        "docs/space.png"
       ],
-      "released": "2026-12-25"
+      "summary": "A marching drumline with 24 loops. Let a loop play with the MPC, or play its strokes yourself on the pads. Snare, tenors, basses and cymbals, a 32-step sequencer, rolls and ratchets, gated and other drum reverbs, delay, and a stroke in every corner of MPCe pads.",
+      "released": "2026-12-25",
+      "changelog": "2.0.0: rebuilt from scratch with a new screen, 24 loops, pad playing, tenors, rolls, reverbs, delay and pad corners. It sounds different from 1.0.0, and projects made with 1.0.0 open with the new starting sound."
     },
     {
       "id": "lantern-drums",

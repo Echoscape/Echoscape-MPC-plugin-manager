@@ -222,6 +222,8 @@ public:
         } else return;
         dirty_.store(true); cv_.notify_all();
     }
+    // The button that is waiting for a second tap to confirm, or -1.
+    int armedBy() const { return armedBy_.load(); }
     // UI thread: the value text of a text parameter.
     std::string text(int i)
     {
@@ -685,6 +687,7 @@ private:
         }
         if (i != pDetRemove) removeArm_.clear();
         if (i != pDetAct && !(i >= pRowAct0 && i < pRowAct0 + kRows)) armId_.clear();
+        armedBy_ = removeArm_.empty() && armId_.empty() ? -1 : i;
         // release the button
         if (ui_.setValue) ui_.setValue(i, 0.f);
     }
@@ -712,7 +715,7 @@ private:
     std::atomic<int> writing_{0};
     std::string vst2_, own_, base_; Ui ui_; Options opt_;
     std::thread thread_, job_; std::atomic<bool> jobBusy_{false}; std::string busyName_; std::recursive_mutex rm_; std::mutex m_; std::condition_variable cv_; std::atomic<bool> run_{false}, dirty_{false};
-    std::atomic<int> view_{0}, page_{0}, sel_{0}, pending_{-1};
+    std::atomic<int> view_{0}, page_{0}, sel_{0}, pending_{-1}, armedBy_{-1};
     std::mutex dm_; std::vector<Item> items_;
     std::mutex tm_; std::string texts_[kNumParams]; bool flip_[kNumParams] = {}; float vals_[kNumParams] = {};
     std::mutex fm_; std::map<std::string, std::string> dirs_; bool walked_ = false;   // fm_ guards these and found_
