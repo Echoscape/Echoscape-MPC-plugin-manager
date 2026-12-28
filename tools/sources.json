@@ -496,10 +496,13 @@
       "screens": [
         "MAIN",
         "LANES",
-        "SYNTH"
+        "SYNTH",
+        "PITCH 1-16",
+        "VEL 1-16",
+        "CHORD 1-16"
       ],
-      "released": "2026-12-25",
-      "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork."
+      "released": "2026-12-28",
+      "changelog": "1.1.0: the sequence can follow a chord progression, chords are always built from the scale, and pads stay in key."
     },
     {
       "id": "overgrowth",
@@ -514,10 +517,14 @@
       ],
       "screens": [
         "PLAY",
-        "SKY FX"
+        "VOICING",
+        "SKY FX",
+        "LANE 1",
+        "STEPS 1",
+        "MIXER"
       ],
-      "released": "2026-12-25",
-      "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork."
+      "released": "2026-12-28",
+      "changelog": "1.1.0: everything stays in tune: all six lanes follow one chord progression, pads stay in key, bells and chimes are retuned, and every factory preset is rewritten."
     },
     {
       "id": "hive-mind",
@@ -532,11 +539,14 @@
       ],
       "screens": [
         "MAIN",
+        "CHORDS",
         "VOICE 1",
+        "VOICE 2",
+        "VOICE 3",
         "MIX"
       ],
-      "released": "2026-12-25",
-      "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork."
+      "released": "2026-12-28",
+      "changelog": "1.1.0: everything stays in tune: all eight voices follow one chord progression, pads stay in key, drums are tuned to the key, and there is a new CHORDS page."
     },
     {
       "id": "kage-groove",
@@ -553,10 +563,13 @@
       "screens": [
         "MAIN",
         "SLICER",
-        "BASS SYNTH"
+        "BASS NOTES",
+        "BASS SYNTH",
+        "DRUM SOUND",
+        "FX SETTINGS"
       ],
-      "released": "2026-12-25",
-      "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork."
+      "released": "2026-12-28",
+      "changelog": "1.1.0: melodic loops hold their pitch at any tempo, and the bass can follow the loop's key."
     },
     {
       "id": "kitsune-vox",

@@ -1078,10 +1078,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Step Shrine",
    "download": {
-    "url": "plugins/step-shrine/step-shrine-1.0.1-mpc.zip",
-    "size": 2010930,
-    "sha256": "25c7c027162a570e07d6313d491b944707e752bc2d44b99a35a6df10cd0debac",
-    "files": 22
+    "url": "plugins/step-shrine/step-shrine-1.1.0-mpc.zip",
+    "size": 2024312,
+    "sha256": "7dc76d026f8f30b196a0175d4b5734f32074fa1b4f7c63e6e109276ce85b8ae6",
+    "files": 24
    },
    "builds": [
     "mpc-arm32",
@@ -1092,13 +1092,13 @@
    ],
    "name": "Step Shrine",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
+   "version": "1.1.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "Efqw",
    "summary": "Polymetric step-sequencer synth in the Thesys style: 32-step Pitch, Velocity, Gate, Chord and Mod lanes with their own length and direction, scale quantise, 6-voice synth (6 waves, sub, filter, ADSR, glide, drive), delay and reverb. Reads Thesys .sbe presets from Content. Retro diner neon skin.",
-   "released": "2026-12-25",
-   "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork.",
+   "released": "2026-12-28",
+   "changelog": "1.1.0: the sequence can follow a chord progression, chords are always built from the scale, and pads stay in key.",
    "tile": "plugins/step-shrine/tile.png",
    "images": [
     "plugins/step-shrine/shot1.jpg",
@@ -1121,10 +1121,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Overgrowth",
    "download": {
-    "url": "plugins/overgrowth/overgrowth-1.0.1-mpc.zip",
-    "size": 945998,
-    "sha256": "56b47a5ed19a6baf64567a9a0e71f70eb396bbc23824e63d64a88bc225c7a32d",
-    "files": 27
+    "url": "plugins/overgrowth/overgrowth-1.1.0-mpc.zip",
+    "size": 1006132,
+    "sha256": "b7799dfe707a6f9a6f3ee4414d5984da0ed274d760c0eff77b02fb65d203d034",
+    "files": 32
    },
    "builds": [
     "mpc-arm32",
@@ -1135,13 +1135,13 @@
    ],
    "name": "Overgrowth",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
+   "version": "1.1.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "EBVa",
    "summary": "Generative botanica instrument: hold a pad and six lanes of 16-step patterns (kalimba, felt piano, harp, strings, choir, vox chops, field textures) bloom in your scale, with orbit motion, warmth, shimmer reverb and Bloom.",
-   "released": "2026-12-25",
-   "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork.",
+   "released": "2026-12-28",
+   "changelog": "1.1.0: everything stays in tune: all six lanes follow one chord progression, pads stay in key, bells and chimes are retuned, and every factory preset is rewritten.",
    "tile": "plugins/overgrowth/tile.png",
    "images": [
     "plugins/overgrowth/shot1.jpg",
@@ -1164,10 +1164,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Hive Mind",
    "download": {
-    "url": "plugins/hive-mind/hive-mind-1.0.1-mpc.zip",
-    "size": 2749745,
-    "sha256": "275b7a2c4bb82c471bdc71ee2f163cd554b612d4012f59c0f6d508e879cc97cd",
-    "files": 21
+    "url": "plugins/hive-mind/hive-mind-1.1.0-mpc.zip",
+    "size": 3058268,
+    "sha256": "d612d8cc256266e6e2801280b6989f57dea73a763bf27b67f3609bbb2481baf5",
+    "files": 26
    },
    "builds": [
     "mpc-arm32",
@@ -1178,13 +1178,13 @@
    ],
    "name": "Hive Mind",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
+   "version": "1.1.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "EdIa",
    "summary": "Generative 8-voice groove instrument in the Nest style: each voice has its own trigger generator (Euclid, Random, Turing, Clock, Binary, Follow), scale-quantised pitch source and sound (7 drums, bass, pluck, keys, mallet, string, bell); Density, Chaos and Mutate; reverb, delay, drive and rain. Reads Nest .sbep presets from Content. Rainy neon alley skin.",
-   "released": "2026-12-25",
-   "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork.",
+   "released": "2026-12-28",
+   "changelog": "1.1.0: everything stays in tune: all eight voices follow one chord progression, pads stay in key, drums are tuned to the key, and there is a new CHORDS page.",
    "tile": "plugins/hive-mind/tile.png",
    "images": [
     "plugins/hive-mind/shot1.jpg",
@@ -1208,10 +1208,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Kage Groove",
    "download": {
-    "url": "plugins/kage-groove/kage-groove-1.0.1-mpc.zip",
-    "size": 2583605,
-    "sha256": "e98b2c9b4dcf7bde9e80e4238182b2a2a30df4c02995e142c45f1cdee0c191df",
-    "files": 30
+    "url": "plugins/kage-groove/kage-groove-1.1.0-mpc.zip",
+    "size": 2599140,
+    "sha256": "aa41329b92902ad651a2e4ea714c1e7c96a6f78eb37ef171b6f8994cfee857e6",
+    "files": 32
    },
    "builds": [
     "mpc-arm32",
@@ -1222,13 +1222,13 @@
    ],
    "name": "Kage Groove",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
+   "version": "1.1.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "EHtz",
    "summary": "Groove box in the Egoist style: 16-step loop slicer, acid bass line, kick/snare/hat sequencer and a 7-lane FX sequencer (looper, tape stop, chorus, lo-fi, reverb, delay, filter). Runs with the MPC transport; reads Egoist .sbep presets from Content. Neon tube-art skin.",
-   "released": "2026-12-25",
-   "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork.",
+   "released": "2026-12-28",
+   "changelog": "1.1.0: melodic loops hold their pitch at any tempo, and the bass can follow the loop's key.",
    "tile": "plugins/kage-groove/tile.png",
    "images": [
     "plugins/kage-groove/shot1.jpg",
