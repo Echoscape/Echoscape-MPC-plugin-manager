@@ -1,6 +1,86 @@
 {
  "plugins": [
   {
+   "name": "Loop Shifter",
+   "summary": "Load four loops and play the remixes from your pads. Loop Shifter slices each loop into 16th notes and puts them back in a new order, locked to the tempo of your MPC. The C pad is always the untouched loop.",
+   "url": "https://thumpertrax.gumroad.com/l/mscvue",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/loop-shifter/tile.png",
+   "shot": "plugins/loop-shifter/shot1.jpg"
+  },
+  {
+   "name": "Contour",
+   "summary": "Draw a curve on the touch screen and Contour moves the sound with it, in time with the beat. Pump a pad, gate a chord, stutter a loop or do all three in different bands.",
+   "url": "https://thumpertrax.gumroad.com/l/pqxmfi",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/contour/tile.png",
+   "shot": "plugins/contour/shot1.jpg"
+  },
+  {
+   "name": "Daydream",
+   "summary": "Give Daydream a style, a few chords, a beat or a MIDI file. It answers with eight dreams, shown as eight moons: the first stays closest to your idea and the last is the wildest. Tap a moon to hear it, and ask for more like the one you love.",
+   "url": "https://thumpertrax.gumroad.com/l/vuqjzyn",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/daydream/tile.png",
+   "shot": "plugins/daydream/shot1.jpg"
+  },
+  {
+   "name": "Lift Off",
+   "summary": "Push Lift and eight layers climb together. Let go and the sound drops back to dry. Or let Auto Ride build for you, in time with the song.",
+   "url": "https://thumpertrax.gumroad.com/l/pfqdb",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/lift-off/tile.png",
+   "shot": "plugins/lift-off/shot1.jpg"
+  },
+  {
+   "name": "Sugar Rush",
+   "summary": "Tap a candy button and the effect plays its own move in time with your song, so there is no automation to draw. Spin the wheel to set how long the move lasts.",
+   "url": "https://thumpertrax.gumroad.com/l/ospegqm",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/sugar-rush/tile.png",
+   "shot": "plugins/sugar-rush/shot1.jpg"
+  },
+  {
+   "name": "Mall Verb",
+   "summary": "Pick a reverb, turn one knob, done. When one space is not enough, switch to Link and run several of the 16 in a row.",
+   "url": "https://thumpertrax.gumroad.com/l/vfqakv",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/mall-verb/tile.png",
+   "shot": "plugins/mall-verb/shot1.jpg"
+  },
+  {
+   "name": "Kitsune Vox",
+   "summary": "Sixteen vocal chops, one on each pad. Trim, pitch, stretch and flip every chop on its own, then use pad position and pressure to steer the effects while you hold a note.",
+   "url": "https://thumpertrax.gumroad.com/l/rltoc",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/kitsune-vox/tile.png",
+   "shot": "plugins/kitsune-vox/shot1.jpg"
+  },
+  {
+   "name": "Crate Lab",
+   "summary": "Put a WAV in the crate and let Crate Lab dig through it. It finds the tempo, key and tuning, picks the best loops, cuts 16 chops and pulls a 16-pad drum kit out of the song, ready to play on your pads.",
+   "url": "https://thumpertrax.gumroad.com/l/cukikp",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/crate-lab/tile.png",
+   "shot": "plugins/crate-lab/shot1.jpg"
+  },
+  {
+   "name": "Plugin Store",
+   "summary": "Install this one first. The Plugin Store puts the ECHOSCAPE catalog on your MPC screen, so you can add a plugin, update it or remove it without going back to a computer.",
+   "url": "https://thumpertrax.gumroad.com/l/pbtnpn",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/plugin-store/tile.png",
+   "shot": "plugins/plugin-store/shot1.jpg"
+  },
+  {
+   "name": "Chop Lab",
+   "summary": "Drop in a loop or a song and Chop Lab finds its tempo and key, cuts it into chops on 16 pads and helps you flip it. Build drums with your own sounds, sequence a pattern, then export WAVs, MPC programs and MIDI.",
+   "url": "https://thumpertrax.gumroad.com/l/zjwwnut",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/chop-lab/tile.png",
+   "shot": "plugins/chop-lab/tile.png"
+  },
+  {
    "name": "Constellation",
    "summary": "Fill eight slots with one-shots and let every note you play pick a different one. Constellation measures the pitch of each sound, so whichever one plays, it lands in key.",
    "url": "https://thumpertrax.gumroad.com/l/pxaaa",
