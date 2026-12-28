@@ -5137,17 +5137,17 @@
   {
    "id": "chop-lab-android",
    "name": "Chop Lab",
-   "version": "2.4",
+   "version": "2.7",
    "requires": "Android 6.0 or later",
    "repo": "Echoscape/MPC-Chop-Lab",
    "released": "2026-12-27",
    "summary": "The sample chopper as a phone and tablet app: import or record audio, detect tempo and key, chop it to pads, build drums with your own sounds, and export WAVs, MPC programs and MIDI.",
-   "changelog": "2.4: every effect is on the FX tab, and can go on a pad, a bank, a selection or the whole sample. Import your own drum sounds, one at a time or as a whole kit. Drum program export includes all 9 drums. 2.3: handheld mode for the ANBERNIC RG Rotate.",
+   "changelog": "2.7: type or nudge each chop's start time (±1 s and a fine step), and Recipes: 2,100 ways to cut and flip a sample in 21 packs, with Surprise me. 2.6: Freesound search on the Find page, and every loop keeps its credit (CREDITS.txt in the export). 2.5: touch and controller mode for Windows handhelds. 2.4: every effect is on the FX tab, and can go on a pad, a bank, a selection or the whole sample. Import your own drum sounds, one at a time or as a whole kit. Drum program export includes all 9 drums. 2.3: handheld mode for the ANBERNIC RG Rotate.",
    "permissions": "Asks for the microphone (only to record samples) and internet access.",
    "download": {
-    "url": "android/chop-lab-android/chop-lab-android-2.4.apk",
-    "size": 78694,
-    "sha256": "57ec0537bdc88b9c43a363ca052be164e41a28e7ce2934e77f2d537150052d62"
+    "url": "android/chop-lab-android/chop-lab-android-2.7.apk",
+    "size": 95078,
+    "sha256": "a6318885eff5358fc5701665e2b613e744665c9c1acd0e89df976fd83788a7b9"
    },
    "images": [
     "android/chop-lab-android/shot1.jpg",
