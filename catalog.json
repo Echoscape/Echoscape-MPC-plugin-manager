@@ -572,10 +572,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Loop Shifter",
    "download": {
-    "url": "plugins/loop-shifter/loop-shifter-2.1.1-mpc.zip",
-    "size": 1313977,
-    "sha256": "82ce68c3a4da1dc7a37a9a055f0f984ee464eaa4a61ca350a493696d0eb66c1c",
-    "files": 21
+    "url": "plugins/loop-shifter/loop-shifter-2.2.0-mpc.zip",
+    "size": 6296951,
+    "sha256": "da43c4c054f852f0aeadde7b421907bc12eb1feb3ffa8ee9c48dd6bdcfb08e99",
+    "files": 184
    },
    "builds": [
     "mpc-arm32",
@@ -586,21 +586,19 @@
    ],
    "name": "Loop Shifter",
    "manufacturer": "ECHOSCAPE",
-   "version": "2.1.1",
+   "version": "2.2.0",
    "kind": "instrument",
    "category": "Sampler",
    "uid": "ENeb",
-   "summary": "4-track loop remixer and sequencer: slices loops and re-sequences them with shuffle, reverse, density, pitch, dynamics and ratchets; 12 variations on MIDI notes; per-track filter, crush, delay and reverb.",
+   "summary": "Load four loops and play the remixes from your pads. Every loop shows as 16 coloured slices, so you can see what a remix did. Shuffle, reverse, repeat, pitch and effects for each loop, and loops from your own drives.",
    "released": "2026-12-25",
-   "changelog": "2.1.1: new page design.",
+   "changelog": "2.2.0: a new interface. Your four loops show as coloured slices that scramble when you remix. New: Wild, Keep, Go Back, and tap-to-load for your own loops. Projects made with 2.1 sound the same. 2.1.1: new page design.",
    "tile": "plugins/loop-shifter/tile.png",
    "images": [
     "plugins/loop-shifter/shot1.jpg",
     "plugins/loop-shifter/shot2.jpg",
     "plugins/loop-shifter/shot3.jpg",
-    "plugins/loop-shifter/shot4.jpg",
-    "plugins/loop-shifter/shot5.jpg",
-    "plugins/loop-shifter/shot6.jpg"
+    "plugins/loop-shifter/shot4.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
