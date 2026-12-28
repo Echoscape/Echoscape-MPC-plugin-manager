@@ -11,7 +11,7 @@
   "issues": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/issues",
   "feedbackEmail": "ThumperMusic86@gmail.com"
  },
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "plugins": [
   {
    "id": "chop-lab",
@@ -1425,10 +1425,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Daydream",
    "download": {
-    "url": "plugins/daydream/daydream-1.0.1-mpc.zip",
-    "size": 853562,
-    "sha256": "6fb1b5f633f1c81999cafc9b98c130e5db4f8c8ed3ba6c990ac09b17285e9d8c",
-    "files": 41
+    "url": "plugins/daydream/daydream-1.1.0-mpc.zip",
+    "size": 11416960,
+    "sha256": "6f0a663aa8b0fba59db4657a23b26aa5b5985ec9b775438b0fee2435f94a6328",
+    "files": 156
    },
    "builds": [
     "mpc-arm32",
@@ -1439,18 +1439,20 @@
    ],
    "name": "Daydream",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
+   "version": "1.1.0",
    "kind": "instrument",
    "category": "Instrument",
    "uid": "EdDr",
-   "summary": "Genre-flavoured MIDI variations (chords, bass, melody, arp, drums) of a captured loop, a .mid file or a genre progression, played with built-in sounds and exported as .mid.",
+   "summary": "Eight takes on a musical idea, from close to wild. Start from one of ten styles, your own keys or drums, or a MIDI file, and Daydream writes chords, bass, melody, arp and drums, plays them with built-in sounds and saves them as .mid files.",
    "released": "2026-12-25",
-   "changelog": "1.0.1: new page design.",
+   "changelog": "1.1.0: a new night-sky interface with five simple pages. Tap a moon to pick a dream. You now hear yourself while it listens. 1.0.1: new page design.",
    "tile": "plugins/daydream/tile.png",
    "images": [
     "plugins/daydream/shot1.jpg",
     "plugins/daydream/shot2.jpg",
-    "plugins/daydream/shot3.jpg"
+    "plugins/daydream/shot3.jpg",
+    "plugins/daydream/shot4.jpg",
+    "plugins/daydream/shot5.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -5137,17 +5139,17 @@
   {
    "id": "chop-lab-android",
    "name": "Chop Lab",
-   "version": "2.4",
+   "version": "2.7",
    "requires": "Android 6.0 or later",
    "repo": "Echoscape/MPC-Chop-Lab",
    "released": "2026-12-27",
    "summary": "The sample chopper as a phone and tablet app: import or record audio, detect tempo and key, chop it to pads, build drums with your own sounds, and export WAVs, MPC programs and MIDI.",
-   "changelog": "2.4: every effect is on the FX tab, and can go on a pad, a bank, a selection or the whole sample. Import your own drum sounds, one at a time or as a whole kit. Drum program export includes all 9 drums. 2.3: handheld mode for the ANBERNIC RG Rotate.",
+   "changelog": "2.7: type or nudge each chop's start time (±1 s and a fine step), and Recipes: 2,100 ways to cut and flip a sample in 21 packs, with Surprise me. 2.6: Freesound search on the Find page, and every loop keeps its credit (CREDITS.txt in the export). 2.5: touch and controller mode for Windows handhelds. 2.4: every effect is on the FX tab, and can go on a pad, a bank, a selection or the whole sample. Import your own drum sounds, one at a time or as a whole kit. Drum program export includes all 9 drums. 2.3: handheld mode for the ANBERNIC RG Rotate.",
    "permissions": "Asks for the microphone (only to record samples) and internet access.",
    "download": {
-    "url": "android/chop-lab-android/chop-lab-android-2.4.apk",
-    "size": 78694,
-    "sha256": "57ec0537bdc88b9c43a363ca052be164e41a28e7ce2934e77f2d537150052d62"
+    "url": "android/chop-lab-android/chop-lab-android-2.7.apk",
+    "size": 95078,
+    "sha256": "a6318885eff5358fc5701665e2b613e744665c9c1acd0e89df976fd83788a7b9"
    },
    "images": [
     "android/chop-lab-android/shot1.jpg",
