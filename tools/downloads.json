@@ -382,15 +382,16 @@
   {
    "id": "chop-lab-android",
    "name": "Chop Lab",
-   "version": "2.2",
-   "apk": "chop-lab-release/ChopLab-2.2.apk",
+   "version": "2.7",
+   "apk": "chop-lab-release/ChopLab-2.7.apk",
    "requires": "Android 6.0 or later",
    "repo": "Echoscape/MPC-Chop-Lab",
-   "released": "2026-12-18",
-   "summary": "The sample chopper as a phone and tablet app: import or record audio, detect tempo and key, chop it to pads, build drums and songs, and export WAVs, MPC programs and MIDI.",
-   "changelog": "2.2: mute and solo for all chops or all drums at once, on the Chop, Drum machine and Sequencer pages.",
+   "released": "2026-12-27",
+   "summary": "The sample chopper as a phone and tablet app: import or record audio, detect tempo and key, chop it to pads, build drums with your own sounds, and export WAVs, MPC programs and MIDI.",
+   "changelog": "2.7: type or nudge each chop's start time (±1 s and a fine step), and Recipes: 2,100 ways to cut and flip a sample in 21 packs, with Surprise me. 2.6: Freesound search on the Find page, and every loop keeps its credit (CREDITS.txt in the export). 2.5: touch and controller mode for Windows handhelds. 2.4: every effect is on the FX tab, and can go on a pad, a bank, a selection or the whole sample. Import your own drum sounds, one at a time or as a whole kit. Drum program export includes all 9 drums. 2.3: handheld mode for the ANBERNIC RG Rotate.",
    "images": [
     "MPC-Chop-Lab/docs/images/chop.png",
+    "MPC-Chop-Lab/docs/images/fx.png",
     "MPC-Chop-Lab/docs/images/drums.png",
     "MPC-Chop-Lab/docs/images/find.png",
     "MPC-Chop-Lab/docs/images/sequencer.png"
