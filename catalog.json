@@ -76,9 +76,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Plugin Store",
    "download": {
-    "url": "plugins/plugin-store/plugin-store-1.1.1-mpc.zip",
-    "size": 4496667,
-    "sha256": "77a3765ab8533c91ca707830859b00492f69f2d8d9a9dec1bbfb0cbe54f14ad6",
+    "url": "plugins/plugin-store/plugin-store-1.1.2-mpc.zip",
+    "size": 4471746,
+    "sha256": "7f56146c5e88585292978bbbcb062245f6f1f43d0b558b76ec7d8d95158bfc98",
     "files": 35
    },
    "builds": [
@@ -88,13 +88,13 @@
    "userData": [],
    "name": "Plugin Store",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.1.1",
+   "version": "1.1.2",
    "kind": "effect",
    "category": "Utility",
    "uid": "EcPS",
    "summary": "Browse ECHOSCAPE plugins, MPC instrument skins and preset packs, and install, update or remove them over Wi-Fi, right on the MPC. Skins keep a backup of the factory files they replace and can restore them. Its CONTACT page has a QR code for feedback and bug reports.",
-   "released": "2026-12-19",
-   "changelog": "1.1.1: every preset pack shows a thumbnail. A pack uses its instrument's skin thumbnail (one per device); Sprite and Flavor Pro have their own. 1.1: SKINS and PRESETS views. Finds an MPC instrument's folder by name, warns you to back up the factory skin, keeps a copy of every file a skin replaces and can RESTORE them. Plugins install the MPC build only.",
+   "released": "2026-12-28",
+   "changelog": "1.1.2: one tap counts once. An MPC sends a tap as two presses, so NEXT could turn two pages and one tap on REMOVE could confirm itself. 1.1.1: every preset pack shows a thumbnail. A pack uses its instrument's skin thumbnail (one per device); Sprite and Flavor Pro have their own. 1.1: SKINS and PRESETS views. Finds an MPC instrument's folder by name, warns you to back up the factory skin, keeps a copy of every file a skin replaces and can RESTORE them. Plugins install the MPC build only.",
    "tile": "plugins/plugin-store/tile.png",
    "images": [
     "plugins/plugin-store/shot1.jpg",
@@ -484,16 +484,17 @@
     "arp",
     "step sequencer",
     "mod matrix",
+    "MPCe pads",
     "808",
     "chiptune"
    ],
    "status": "available",
    "folder": "ECHOSCAPE - VST - Constellation",
    "download": {
-    "url": "plugins/constellation/constellation-1.2.1-mpc.zip",
-    "size": 4999463,
-    "sha256": "3f4d548c6c140351b3c2a1a5ccc9caa51903fc05390c386f8182f0710817adc5",
-    "files": 198
+    "url": "plugins/constellation/constellation-1.3.0-mpc.zip",
+    "size": 24372175,
+    "sha256": "4c384a8a25717927bdbe8ebeec2d5d529e69e9653933d9988f4183233f1d46fe",
+    "files": 279
    },
    "builds": [
     "mpc-arm32",
@@ -504,13 +505,13 @@
    ],
    "name": "Constellation",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.2.1",
+   "version": "1.3.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "ECst",
-   "summary": "One-shot randomiser. Eight slots of one-shots (48 built-in, your WAVs, or saved projects' sample pools); every note can pick a different slot. 40 presets by instrument type, pick modes, per-note variation, 16-step arpeggiator with a touch step sequencer, an 8-route mod matrix, filter, motion and a full FX chain with FX presets.",
+   "summary": "One-shot randomiser. Eight stars each hold a one-shot (48 built-in, your WAVs, or saved projects' sample pools), and every note can pick a different star. 40 presets, per-note variation, a 16-step arpeggiator with a touch step sequencer, an 8-route mod matrix, filter, motion and a full FX chain.",
    "released": "2026-12-17",
-   "changelog": "1.2.1: new page design. 1.2: touch step sequencer, 8-route mod matrix, FX preset knobs, 16 new sounds (808s, basses, pianos, bells, chip) and 40 presets by instrument type.",
+   "changelog": "1.3.0: a new stained-glass sky interface. Every sound is a star creature that shows what kind of sound it is, and the 27 pages are now 11. MPCe pads can play a different star from each corner, and pad pressure and position can move any mod matrix target. Step boxes now count one tap once. 1.2: touch step sequencer, 8-route mod matrix, FX preset knobs, 16 new sounds (808s, basses, pianos, bells, chip) and 40 presets by instrument type.",
    "tile": "plugins/constellation/tile.png",
    "images": [
     "plugins/constellation/shot1.jpg",
@@ -522,7 +523,7 @@
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic",
-   "badge": "NEW",
+   "badge": "UPDATED",
    "source": "https://github.com/Echoscape/CONSTELLATION-MPC-VST"
   },
   {
@@ -572,10 +573,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Loop Shifter",
    "download": {
-    "url": "plugins/loop-shifter/loop-shifter-2.1.1-mpc.zip",
-    "size": 1313977,
-    "sha256": "82ce68c3a4da1dc7a37a9a055f0f984ee464eaa4a61ca350a493696d0eb66c1c",
-    "files": 21
+    "url": "plugins/loop-shifter/loop-shifter-2.2.0-mpc.zip",
+    "size": 6296951,
+    "sha256": "da43c4c054f852f0aeadde7b421907bc12eb1feb3ffa8ee9c48dd6bdcfb08e99",
+    "files": 184
    },
    "builds": [
     "mpc-arm32",
@@ -586,21 +587,19 @@
    ],
    "name": "Loop Shifter",
    "manufacturer": "ECHOSCAPE",
-   "version": "2.1.1",
+   "version": "2.2.0",
    "kind": "instrument",
    "category": "Sampler",
    "uid": "ENeb",
-   "summary": "4-track loop remixer and sequencer: slices loops and re-sequences them with shuffle, reverse, density, pitch, dynamics and ratchets; 12 variations on MIDI notes; per-track filter, crush, delay and reverb.",
+   "summary": "Load four loops and play the remixes from your pads. Every loop shows as 16 coloured slices, so you can see what a remix did. Shuffle, reverse, repeat, pitch and effects for each loop, and loops from your own drives.",
    "released": "2026-12-25",
-   "changelog": "2.1.1: new page design.",
+   "changelog": "2.2.0: a new interface. Your four loops show as coloured slices that scramble when you remix. New: Wild, Keep, Go Back, and tap-to-load for your own loops. Projects made with 2.1 sound the same. 2.1.1: new page design.",
    "tile": "plugins/loop-shifter/tile.png",
    "images": [
     "plugins/loop-shifter/shot1.jpg",
     "plugins/loop-shifter/shot2.jpg",
     "plugins/loop-shifter/shot3.jpg",
-    "plugins/loop-shifter/shot4.jpg",
-    "plugins/loop-shifter/shot5.jpg",
-    "plugins/loop-shifter/shot6.jpg"
+    "plugins/loop-shifter/shot4.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -655,10 +654,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Alloy",
    "download": {
-    "url": "plugins/alloy/alloy-1.2.0-mpc.zip",
-    "size": 52290033,
-    "sha256": "10b301eee9c7c288296f2dec4b58756bbd7a62beb7c08899f5bd30de3b97babc",
-    "files": 140
+    "url": "plugins/alloy/alloy-1.3.0-mpc.zip",
+    "size": 52015700,
+    "sha256": "a78e01205f1fe38f9531dcbf55a6e942222d520f9261a16a0b7fc53efba9d1c4",
+    "files": 149
    },
    "builds": [
     "mpc-arm32",
@@ -669,13 +668,13 @@
    ],
    "name": "Alloy",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.2.0",
+   "version": "1.3.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "EsAy",
    "summary": "A hybrid instrument that melts two sounds into one. Real instruments or your own samples on one side, synths on the other, and a Morph control in between.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.3.0: each corner of an MPCe pad can do its own job, with one switch to turn it on or off (MPC Live III and XL). The mod matrix is now drawn as patch cables. New neon look on every page.",
    "tile": "plugins/alloy/tile.png",
    "images": [
     "plugins/alloy/shot1.jpg",
@@ -1079,10 +1078,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Step Shrine",
    "download": {
-    "url": "plugins/step-shrine/step-shrine-1.0.1-mpc.zip",
-    "size": 2010930,
-    "sha256": "25c7c027162a570e07d6313d491b944707e752bc2d44b99a35a6df10cd0debac",
-    "files": 22
+    "url": "plugins/step-shrine/step-shrine-1.1.0-mpc.zip",
+    "size": 2024312,
+    "sha256": "7dc76d026f8f30b196a0175d4b5734f32074fa1b4f7c63e6e109276ce85b8ae6",
+    "files": 24
    },
    "builds": [
     "mpc-arm32",
@@ -1093,13 +1092,13 @@
    ],
    "name": "Step Shrine",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
+   "version": "1.1.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "Efqw",
    "summary": "Polymetric step-sequencer synth in the Thesys style: 32-step Pitch, Velocity, Gate, Chord and Mod lanes with their own length and direction, scale quantise, 6-voice synth (6 waves, sub, filter, ADSR, glide, drive), delay and reverb. Reads Thesys .sbe presets from Content. Retro diner neon skin.",
-   "released": "2026-12-25",
-   "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork.",
+   "released": "2026-12-28",
+   "changelog": "1.1.0: the sequence can follow a chord progression, chords are always built from the scale, and pads stay in key.",
    "tile": "plugins/step-shrine/tile.png",
    "images": [
     "plugins/step-shrine/shot1.jpg",
@@ -1122,10 +1121,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Overgrowth",
    "download": {
-    "url": "plugins/overgrowth/overgrowth-1.0.1-mpc.zip",
-    "size": 945998,
-    "sha256": "56b47a5ed19a6baf64567a9a0e71f70eb396bbc23824e63d64a88bc225c7a32d",
-    "files": 27
+    "url": "plugins/overgrowth/overgrowth-1.1.0-mpc.zip",
+    "size": 1006132,
+    "sha256": "b7799dfe707a6f9a6f3ee4414d5984da0ed274d760c0eff77b02fb65d203d034",
+    "files": 32
    },
    "builds": [
     "mpc-arm32",
@@ -1136,13 +1135,13 @@
    ],
    "name": "Overgrowth",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
+   "version": "1.1.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "EBVa",
    "summary": "Generative botanica instrument: hold a pad and six lanes of 16-step patterns (kalimba, felt piano, harp, strings, choir, vox chops, field textures) bloom in your scale, with orbit motion, warmth, shimmer reverb and Bloom.",
-   "released": "2026-12-25",
-   "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork.",
+   "released": "2026-12-28",
+   "changelog": "1.1.0: everything stays in tune: all six lanes follow one chord progression, pads stay in key, bells and chimes are retuned, and every factory preset is rewritten.",
    "tile": "plugins/overgrowth/tile.png",
    "images": [
     "plugins/overgrowth/shot1.jpg",
@@ -1165,10 +1164,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Hive Mind",
    "download": {
-    "url": "plugins/hive-mind/hive-mind-1.0.1-mpc.zip",
-    "size": 2749745,
-    "sha256": "275b7a2c4bb82c471bdc71ee2f163cd554b612d4012f59c0f6d508e879cc97cd",
-    "files": 21
+    "url": "plugins/hive-mind/hive-mind-1.1.0-mpc.zip",
+    "size": 3058268,
+    "sha256": "d612d8cc256266e6e2801280b6989f57dea73a763bf27b67f3609bbb2481baf5",
+    "files": 26
    },
    "builds": [
     "mpc-arm32",
@@ -1179,13 +1178,13 @@
    ],
    "name": "Hive Mind",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
+   "version": "1.1.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "EdIa",
    "summary": "Generative 8-voice groove instrument in the Nest style: each voice has its own trigger generator (Euclid, Random, Turing, Clock, Binary, Follow), scale-quantised pitch source and sound (7 drums, bass, pluck, keys, mallet, string, bell); Density, Chaos and Mutate; reverb, delay, drive and rain. Reads Nest .sbep presets from Content. Rainy neon alley skin.",
-   "released": "2026-12-25",
-   "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork.",
+   "released": "2026-12-28",
+   "changelog": "1.1.0: everything stays in tune: all eight voices follow one chord progression, pads stay in key, drums are tuned to the key, and there is a new CHORDS page.",
    "tile": "plugins/hive-mind/tile.png",
    "images": [
     "plugins/hive-mind/shot1.jpg",
@@ -1209,10 +1208,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Kage Groove",
    "download": {
-    "url": "plugins/kage-groove/kage-groove-1.0.1-mpc.zip",
-    "size": 2583605,
-    "sha256": "e98b2c9b4dcf7bde9e80e4238182b2a2a30df4c02995e142c45f1cdee0c191df",
-    "files": 30
+    "url": "plugins/kage-groove/kage-groove-1.1.0-mpc.zip",
+    "size": 2599140,
+    "sha256": "aa41329b92902ad651a2e4ea714c1e7c96a6f78eb37ef171b6f8994cfee857e6",
+    "files": 32
    },
    "builds": [
     "mpc-arm32",
@@ -1223,13 +1222,13 @@
    ],
    "name": "Kage Groove",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
+   "version": "1.1.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "EHtz",
    "summary": "Groove box in the Egoist style: 16-step loop slicer, acid bass line, kick/snare/hat sequencer and a 7-lane FX sequencer (looper, tape stop, chorus, lo-fi, reverb, delay, filter). Runs with the MPC transport; reads Egoist .sbep presets from Content. Neon tube-art skin.",
-   "released": "2026-12-25",
-   "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork.",
+   "released": "2026-12-28",
+   "changelog": "1.1.0: melodic loops hold their pitch at any tempo, and the bass can follow the loop's key.",
    "tile": "plugins/kage-groove/tile.png",
    "images": [
     "plugins/kage-groove/shot1.jpg",
@@ -1297,10 +1296,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Drumline",
    "download": {
-    "url": "plugins/drumline/drumline-1.0.0-mpc.zip",
-    "size": 1406649,
-    "sha256": "76b275ee77163570d8437003c2975b5306101537103589095b642bd05f176387",
-    "files": 40
+    "url": "plugins/drumline/drumline-2.0.0-mpc.zip",
+    "size": 6107996,
+    "sha256": "96652afba983cc96250139b523699a10f08a6b672a4b7c30d0c1bc06d009c4f0",
+    "files": 289
    },
    "builds": [
     "mpc-arm32",
@@ -1311,13 +1310,13 @@
    ],
    "name": "Drumline",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "2.0.0",
    "kind": "instrument",
    "category": "Drums",
    "uid": "E7AO",
-   "summary": "Marching snare instrument - three physically modelled snare layers with strike points, flams, drags, buzz and open rolls, marching bass and hats, a 32-step drumline sequencer, near/far, snapback and room.",
+   "summary": "A marching drumline with 24 loops. Let a loop play with the MPC, or play its strokes yourself on the pads. Snare, tenors, basses and cymbals, a 32-step sequencer, rolls and ratchets, gated and other drum reverbs, delay, and a stroke in every corner of MPCe pads.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "2.0.0: rebuilt from scratch with a new screen, 24 loops, pad playing, tenors, rolls, reverbs, delay and pad corners. It sounds different from 1.0.0, and projects made with 1.0.0 open with the new starting sound.",
    "tile": "plugins/drumline/tile.png",
    "images": [
     "plugins/drumline/shot1.jpg",
