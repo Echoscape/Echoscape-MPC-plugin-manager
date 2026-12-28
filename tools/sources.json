@@ -570,19 +570,26 @@
     {
       "id": "drumline",
       "repo": "Echoscape/DRUMLINE-MPC-VST",
-      "zip": "../MPC ZIPS/drumline-1.0.0-mpc.zip",
+      "zip": [
+        "releases/Drumline-*-MPC-Gen1-arm32.zip",
+        "releases/Drumline-*-MPC-Gen2-arm64.zip"
+      ],
       "tags": [
         "drums",
         "snare",
         "marching"
       ],
-      "screens": [
-        "DRUMLINE",
-        "SNARE 1",
-        "BASS + HATS",
-        "SEQUENCER"
+      "images": [
+        "docs/line.png",
+        "docs/loops.png",
+        "docs/drums.png",
+        "docs/steps.png",
+        "docs/pads.png",
+        "docs/space.png"
       ],
-      "released": "2026-12-25"
+      "summary": "A marching drumline with 24 loops. Let a loop play with the MPC, or play its strokes yourself on the pads. Snare, tenors, basses and cymbals, a 32-step sequencer, rolls and ratchets, gated and other drum reverbs, delay, and a stroke in every corner of MPCe pads.",
+      "released": "2026-12-25",
+      "changelog": "2.0.0: rebuilt from scratch with a new screen, 24 loops, pad playing, tenors, rolls, reverbs, delay and pad corners. It sounds different from 1.0.0, and projects made with 1.0.0 open with the new starting sound."
     },
     {
       "id": "lantern-drums",
