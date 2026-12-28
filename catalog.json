@@ -11,7 +11,7 @@
   "issues": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/issues",
   "feedbackEmail": "ThumperMusic86@gmail.com"
  },
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "plugins": [
   {
    "id": "chop-lab",
@@ -1425,10 +1425,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Daydream",
    "download": {
-    "url": "plugins/daydream/daydream-1.0.1-mpc.zip",
-    "size": 853562,
-    "sha256": "6fb1b5f633f1c81999cafc9b98c130e5db4f8c8ed3ba6c990ac09b17285e9d8c",
-    "files": 41
+    "url": "plugins/daydream/daydream-1.1.0-mpc.zip",
+    "size": 11416960,
+    "sha256": "6f0a663aa8b0fba59db4657a23b26aa5b5985ec9b775438b0fee2435f94a6328",
+    "files": 156
    },
    "builds": [
     "mpc-arm32",
@@ -1439,18 +1439,20 @@
    ],
    "name": "Daydream",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
+   "version": "1.1.0",
    "kind": "instrument",
    "category": "Instrument",
    "uid": "EdDr",
-   "summary": "Genre-flavoured MIDI variations (chords, bass, melody, arp, drums) of a captured loop, a .mid file or a genre progression, played with built-in sounds and exported as .mid.",
+   "summary": "Eight takes on a musical idea, from close to wild. Start from one of ten styles, your own keys or drums, or a MIDI file, and Daydream writes chords, bass, melody, arp and drums, plays them with built-in sounds and saves them as .mid files.",
    "released": "2026-12-25",
-   "changelog": "1.0.1: new page design.",
+   "changelog": "1.1.0: a new night-sky interface with five simple pages. Tap a moon to pick a dream. You now hear yourself while it listens. 1.0.1: new page design.",
    "tile": "plugins/daydream/tile.png",
    "images": [
     "plugins/daydream/shot1.jpg",
     "plugins/daydream/shot2.jpg",
-    "plugins/daydream/shot3.jpg"
+    "plugins/daydream/shot3.jpg",
+    "plugins/daydream/shot4.jpg",
+    "plugins/daydream/shot5.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
