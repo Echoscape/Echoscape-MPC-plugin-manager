@@ -243,10 +243,10 @@
       "name": "Loop Shifter",
       "tile": "art/browser-tile-270x110.png",
       "images": [
-        "art/screen-main.png",
-        "art/screen-track-1.png",
-        "art/screen-browse.png",
-        "art/catalog-1280x628.png"
+        "art/screen-remix.png",
+        "art/screen-loop.png",
+        "art/screen-load.png",
+        "art/screen-mix.png"
       ],
       "tags": [
         "looper",
@@ -257,7 +257,8 @@
         "releases/Loop_Shifter_*_MPC_Gen2_64bit.zip"
       ],
       "released": "2026-12-25",
-      "changelog": "2.1.1: new page design."
+      "changelog": "2.2.0: a new interface. Your four loops show as coloured slices that scramble when you remix. New: Wild, Keep, Go Back, and tap-to-load for your own loops. Projects made with 2.1 sound the same. 2.1.1: new page design.",
+      "summary": "Load four loops and play the remixes from your pads. Every loop shows as 16 coloured slices, so you can see what a remix did. Shuffle, reverse, repeat, pitch and effects for each loop, and loops from your own drives."
     },
     {
       "id": "glitch-grid",
