@@ -23,7 +23,7 @@ public:
         i.name = "Plugin Store";
         i.vendor = "ECHOSCAPE";
         i.uniqueId = MPC_FOURCC('E', 'c', 'P', 'S');   // == "uid" in plugin.json
-        i.version = 1100;
+        i.version = 1120;
         i.isInstrument = false;
         i.numInputs = 2;
         i.numOutputs = 2;
@@ -51,7 +51,11 @@ public:
     }
     ~PluginStore() override { store_.stop(); }
 
-    void parameterChanged(int index, float plain) override { if (!fromStore()) store_.press(index, plain); }
+    void parameterChanged(int index, float plain) override
+    {
+        if (fromStore() || (isButton(index) && plain >= 0.5f && isLift(index))) return;
+        store_.press(index, plain);
+    }
 
     void process(mpc::ProcessContext& ctx) override
     {
@@ -78,6 +82,25 @@ public:
 
 private:
     static bool& fromStore() { static thread_local bool f = false; return f; }   // a change the store made itself
+
+    static bool isButton(int i)
+    {
+        using namespace store;
+        return i == pPrev || i == pNext || i == pRefresh || i == pDetAct || i == pDetRemove || (i >= pRowAct0 && i < pRowAct0 + kRows);
+    }
+    // The MPC sends one tap on a drawn button as two presses with no release between: the finger going down, then
+    // lifting (30-140 ms apart on a Live III, longer when the finger rests). So the press after one that counted is
+    // its lift. While a button waits for its second tap ("TAP AGAIN"), that holds however long the finger rests:
+    // one tap must never confirm itself.
+    bool isLift(int i)
+    {
+        const long long now = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+        const long long down = downAt_[i].exchange(0);
+        if (down && now - down < (store_.armedBy() == i ? 8000 : 800)) return true;
+        downAt_[i].store(now);
+        return false;
+    }
+    std::atomic<long long> downAt_[store::kNumParams] = {};   // when the press that counted came; 0 = none open
 
     static mpc::Param makeParam(int i)
     {
