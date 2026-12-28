@@ -36,7 +36,11 @@
 #include "mbedtls/sha256.h"
 #include "https.h"
 #include "json.h"
+#ifdef ECHOSCAPE_THUMBS_H
+#include ECHOSCAPE_THUMBS_H   // the launcher (../mpc-launcher) bakes its own, newer set of thumbnails
+#else
 #include "thumbs.h"           // kThumbIds[], kNumThumbs (frames baked into the skin)
+#endif
 extern "C" {
 #include "puff.h"
 }
@@ -87,6 +91,13 @@ struct Item {
 struct Ui {
     std::function<void(int, float)> setValue;        // plain value; the wrapper notifies the host
     std::function<void()> textChanged;               // optional: ask the host to re-read texts
+};
+
+// What differs between the plugin (runs inside the MPC) and the launcher (runs while the MPC software is closed).
+struct Options {
+    std::string cacheFile;                           // where the last catalog is kept; empty: this plugin's Content folder
+    std::string whenShown = "Restart the MPC to see it in the plugin list.";
+    std::string hint = "Pick a plugin, then INSTALL. New plugins appear after the MPC restarts.";
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -183,8 +194,9 @@ inline bool unzipEntry(const std::vector<uint8_t>& z, const ZipEntry& e, std::ve
 class Store {
 public:
     // vst2Dir: the "VST2 Plugins" folder; ownFolder: this plugin's folder name inside it.
-    void start(const std::string& vst2Dir, const std::string& ownFolder, Ui ui)
+    void start(const std::string& vst2Dir, const std::string& ownFolder, Ui ui, Options opt = Options())
     {
+        opt_ = std::move(opt);
         vst2_ = vst2Dir; own_ = ownFolder; ui_ = std::move(ui);
         const char* u = std::getenv("ECHOSCAPE_STORE_URL");
         base_ = u && *u ? u : "https://raw.githubusercontent.com/Echoscape/Echoscape-MPC-plugin-manager/main/";
@@ -193,6 +205,11 @@ public:
     }
     void stop() { { std::lock_guard<std::mutex> lk(m_); run_ = false; } cv_.notify_all(); if (thread_.joinable()) thread_.join(); if (job_.joinable()) job_.join(); }
     ~Store() { stop(); }
+    // The launcher leaves with these: cancel() ends a download and lets no new file work begin; after that,
+    // once writing() is false nothing on the drive is half done.
+    void cancel() { run_ = false; cv_.notify_all(); }
+    bool writing() const { return writing_.load() > 0; }
+    bool busy() const { return jobBusy_.load() || writing(); }
 
     // Audio / UI thread: a parameter moved. Only atomics here.
     void press(int i, float v)
@@ -264,6 +281,7 @@ private:
     }
     void scanDrive()
     {
+        { std::lock_guard<std::mutex> lk(fm_); dirs_.clear(); walked_ = false; }   // folders may have come or gone
         std::vector<std::pair<std::string, std::string>> found;   // folder, version
         std::vector<std::pair<std::string, std::string>> names;   // folder, name
         if (DIR* d = opendir(vst2_.c_str())) {
@@ -301,30 +319,38 @@ private:
         auto add = [&](const std::string& p) { if (isDir(p) && std::find(r.begin(), r.end(), p) == r.end()) r.push_back(p); };
         if (const char* e = std::getenv("ECHOSCAPE_STORE_SEARCH")) { std::string s = e, cur; for (char c : s + ":") { if (c == ':') { if (!cur.empty()) add(cur); cur.clear(); } else cur += c; } }
         add(vst2_.substr(0, vst2_.find_last_of('/')));
-        for (const char* m : { "/media", "/mnt", "/run/media" })
-            if (DIR* d = opendir(m)) { while (dirent* e = readdir(d)) { std::string n = e->d_name; if (n[0] != '.') add(std::string(m) + "/" + n); } closedir(d); }
+        const char* tm = std::getenv("ECHOSCAPE_MEDIA");   // tests: one folder in place of the real mounts
+        for (const std::string m : tm ? std::vector<std::string>{ tm } : std::vector<std::string>{ "/media", "/mnt", "/run/media" })
+            if (DIR* d = opendir(m.c_str())) { while (dirent* e = readdir(d)) { std::string n = e->d_name; if (n[0] != '.') add(m + "/" + n); } closedir(d); }
         for (const char* m : { "/usr/share/Akai", "/opt/Akai", "/Akai" }) add(m);
         return r;
     }
+    // One walk over the drives serves every pack of a scan: dirs_ keeps the first folder seen with each name.
     std::string findFolder(const std::string& name)
     {
-        auto hit = found_.find(lower(name));
+        std::lock_guard<std::mutex> lk(fm_);
+        const std::string want = lower(name);
+        auto hit = found_.find(want);
         if (hit != found_.end() && isDir(hit->second)) return hit->second;
-        const std::string want = lower(name); int budget = 30000;
-        std::vector<std::pair<std::string, int>> q;
-        for (auto& r : searchRoots()) q.push_back({ r, 0 });
-        for (size_t i = 0; i < q.size() && budget > 0; ++i) {
-            DIR* d = opendir(q[i].first.c_str()); if (!d) continue;
-            while (dirent* e = readdir(d)) {
-                std::string n = e->d_name; if (n.empty() || n[0] == '.' || --budget <= 0) continue;
-                const std::string p = q[i].first + "/" + n;
-                if (!isDir(p)) continue;
-                if (lower(n) == want) { closedir(d); found_[want] = p; return p; }
-                if (q[i].second < 5 && n != "Plugin Skins" && n != kBackup) q.push_back({ p, q[i].second + 1 });
+        if (!walked_) {
+            walked_ = true; int budget = 30000;
+            std::vector<std::pair<std::string, int>> q;
+            for (auto& r : searchRoots()) q.push_back({ r, 0 });
+            for (size_t i = 0; i < q.size() && budget > 0 && run_; ++i) {
+                const std::string at = q[i].first; const int depth = q[i].second;
+                DIR* d = opendir(at.c_str()); if (!d) continue;
+                while (dirent* e = readdir(d)) {
+                    std::string n = e->d_name; if (n.empty() || n[0] == '.' || --budget <= 0) continue;
+                    const std::string p = at + "/" + n;
+                    if (!isDir(p)) continue;
+                    dirs_.emplace(lower(n), p);
+                    if (depth < 5 && n != "Plugin Skins" && n != kBackup) q.push_back({ p, depth + 1 });
+                }
+                closedir(d);
             }
-            closedir(d);
         }
-        return "";
+        hit = dirs_.find(want); if (hit == dirs_.end() || !isDir(hit->second)) return "";
+        return found_[want] = hit->second;
     }
     // the folder a pack's files go into
     std::string packDest(const Item& it)
@@ -415,7 +441,7 @@ private:
         { std::lock_guard<std::recursive_mutex> rl(rm_); setText(pStatus, "CONNECTING..."); setVal(pOnline, 0); }
         HttpResult r = httpsGet(base_ + "catalog.json");
         bool ok = r.error.empty() && loadCatalogText(std::string(r.body.begin(), r.body.end()));
-        const std::string cache = vst2_ + "/" + own_ + "/Content/catalog-cache.json";
+        const std::string cache = opt_.cacheFile.empty() ? vst2_ + "/" + own_ + "/Content/catalog-cache.json" : opt_.cacheFile;
         if (ok) { writeFileAtomic(cache, r.body.data(), r.body.size()); online_ = true; }
         else {
             online_ = false; std::string txt;
@@ -538,7 +564,7 @@ private:
         }
         const int vw3 = view_.load();
         setText(pMessage, !note_.empty() ? note_ : vw3 == vSkins ? std::string("Back up an instrument's factory skin before installing one. RESTORE puts the factory files back.")
-                          : std::string("Pick a plugin, then INSTALL. New plugins appear after the MPC restarts."));
+                          : opt_.hint);
     }
 
     // ---- actions --------------------------------------------------------------------------
@@ -585,14 +611,14 @@ private:
             uint8_t h[32]; mbedtls_sha256(r.body.data(), r.body.size(), h, 0);
             if (hex(h, 32) != it.sha256) err = "The download was damaged (checksum mismatch). Try again.";
         }
-        if (err.empty()) { { std::lock_guard<std::recursive_mutex> rl(rm_); busyText_ = "INSTALLING"; note_ = "Installing " + it.name + "..."; } render(); err = it.type == "plugin" ? writePlugin(r.body, it.folder) : writePack(it, r.body); }
+        if (err.empty()) { { std::lock_guard<std::recursive_mutex> rl(rm_); busyText_ = "INSTALLING"; note_ = "Installing " + it.name + "..."; } render(); Writing w(writing_); err = !run_ ? "Cancelled" : it.type == "plugin" ? writePlugin(r.body, it.folder) : writePack(it, r.body); }
         if (err.empty()) scanDrive();
         std::lock_guard<std::recursive_mutex> rl(rm_);
         busyId_.clear();
         if (!err.empty()) note_ = it.name + ": " + err;
         else if (it.type == "skin") note_ = it.name + " skin installed. Reload " + it.instrument + " to see it. RESTORE puts the factory skin back.";
         else if (it.type == "preset") note_ = it.name + " installed.";
-        else note_ = it.name + " " + it.version + " installed. Restart the MPC to see it in the plugin list.";
+        else note_ = it.name + " " + it.version + " installed. " + opt_.whenShown;
     }
     std::string writePlugin(const std::vector<uint8_t>& zip, const std::string& folder)
     {
@@ -652,6 +678,7 @@ private:
             if (findItem(detId_, it) && (it.installed || (it.type == "skin" && it.hasBackup))) {
                 if (removeArm_ == it.id && std::chrono::steady_clock::now() - armTime_ < std::chrono::seconds(6)) {
                     removeArm_.clear();
+                    Writing w(writing_); if (!run_) return;
                     if (it.type == "plugin") remove(it);
                     else { const std::string e = undoPack(it); scanDrive(); note_ = !e.empty() ? it.name + ": " + e : it.type == "skin" ? "Factory " + it.instrument + " skin restored. Reload the instrument." : it.name + " removed."; }
                 }
@@ -684,11 +711,14 @@ private:
         }
     }
 
-    std::string vst2_, own_, base_; Ui ui_;
+    struct Writing { std::atomic<int>& n; explicit Writing(std::atomic<int>& c) : n(c) { ++n; } ~Writing() { --n; } };
+    std::atomic<int> writing_{0};
+    std::string vst2_, own_, base_; Ui ui_; Options opt_;
     std::thread thread_, job_; std::atomic<bool> jobBusy_{false}; std::string busyName_; std::recursive_mutex rm_; std::mutex m_; std::condition_variable cv_; std::atomic<bool> run_{false}, dirty_{false};
     std::atomic<int> view_{0}, page_{0}, sel_{0}, pending_{-1}, armedBy_{-1};
     std::mutex dm_; std::vector<Item> items_;
     std::mutex tm_; std::string texts_[kNumParams]; bool flip_[kNumParams] = {}; float vals_[kNumParams] = {};
+    std::mutex fm_; std::map<std::string, std::string> dirs_; bool walked_ = false;   // fm_ guards these and found_
     std::map<std::string, std::string> found_;          // instrument folder name (lower case) -> where it is
     bool online_ = false; std::string note_, busyId_, busyText_, detId_, removeArm_, armId_; std::chrono::steady_clock::time_point armTime_;
 };

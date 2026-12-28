@@ -5158,5 +5158,27 @@
     "android/chop-lab-android/shot5.jpg"
    ]
   }
+ ],
+ "launchers": [
+  {
+   "id": "store-launcher",
+   "name": "Plugin Store launcher",
+   "version": "1.0.0",
+   "requires": "MPC OS 3.11 or later, standalone, on Wi-Fi",
+   "tested": "MPC Live III. Other models have not been tried yet.",
+   "released": "2026-12-28",
+   "summary": "The Plugin Store as a tile in the MPC's mode menu. It opens full screen, without using up an insert slot, to install, update and remove ECHOSCAPE plugins over Wi-Fi.",
+   "changelog": "1.0.0: first release.",
+   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-launcher",
+   "download": {
+    "url": "launchers/store-launcher/store-launcher-1.0.0.zip",
+    "size": 12630260,
+    "sha256": "fe9deb57da831a426446d0ece4d025e8c861dfe66347147e19a32df771ea8ff3"
+   },
+   "images": [
+    "launchers/store-launcher/shot1.jpg",
+    "launchers/store-launcher/shot2.jpg"
+   ]
+  }
  ]
 }
