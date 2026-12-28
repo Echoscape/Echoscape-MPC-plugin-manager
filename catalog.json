@@ -5144,7 +5144,7 @@
    "repo": "Echoscape/MPC-Chop-Lab",
    "released": "2026-12-27",
    "summary": "The sample chopper as a phone and tablet app: import or record audio, detect tempo and key, chop it to pads, build drums with your own sounds, and export WAVs, MPC programs and MIDI.",
-   "changelog": "2.7: type or nudge each chop's start time (±1 s and a fine step), and Recipes: 2,100 ways to cut and flip a sample in 21 packs, with Surprise me. 2.6: Freesound search on the Find page, and every loop keeps its credit (CREDITS.txt in the export). 2.5: touch and controller mode for Windows handhelds. 2.4: every effect is on the FX tab, and can go on a pad, a bank, a selection or the whole sample. Import your own drum sounds, one at a time or as a whole kit. Drum program export includes all 9 drums. 2.3: handheld mode for the ANBERNIC RG Rotate.",
+   "changelog": "2.7: type or nudge each chop's start time (\u00b11 s and a fine step), and Recipes: 2,100 ways to cut and flip a sample in 21 packs, with Surprise me. 2.6: Freesound search on the Find page, and every loop keeps its credit (CREDITS.txt in the export). 2.5: touch and controller mode for Windows handhelds. 2.4: every effect is on the FX tab, and can go on a pad, a bank, a selection or the whole sample. Import your own drum sounds, one at a time or as a whole kit. Drum program export includes all 9 drums. 2.3: handheld mode for the ANBERNIC RG Rotate.",
    "permissions": "Asks for the microphone (only to record samples) and internet access.",
    "download": {
     "url": "android/chop-lab-android/chop-lab-android-2.7.apk",
@@ -5157,6 +5157,28 @@
     "android/chop-lab-android/shot3.jpg",
     "android/chop-lab-android/shot4.jpg",
     "android/chop-lab-android/shot5.jpg"
+   ]
+  }
+ ],
+ "launchers": [
+  {
+   "id": "store-launcher",
+   "name": "Plugin Store launcher",
+   "version": "1.0.0",
+   "requires": "MPC OS 3.11 or later, standalone, on Wi-Fi",
+   "tested": "MPC Live III. Other models have not been tried yet.",
+   "released": "2026-12-28",
+   "summary": "The Plugin Store as a tile in the MPC's mode menu. It opens full screen, without using up an insert slot, to install, update and remove ECHOSCAPE plugins over Wi-Fi.",
+   "changelog": "1.0.0: first release.",
+   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-launcher",
+   "download": {
+    "url": "launchers/store-launcher/store-launcher-1.0.0.zip",
+    "size": 12564252,
+    "sha256": "7fb87ac2a6f0b121a87a5757ce560be13c3cdbb0a47b7c40858e54aae65d38de"
+   },
+   "images": [
+    "launchers/store-launcher/shot1.jpg",
+    "launchers/store-launcher/shot2.jpg"
    ]
   }
  ]

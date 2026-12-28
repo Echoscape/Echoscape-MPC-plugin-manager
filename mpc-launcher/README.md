@@ -1,10 +1,11 @@
-# ECHOSCAPE Store launcher (test version)
+# ECHOSCAPE Store launcher
 
 The [Plugin Store](../mpc-plugin/) as an app tile in the MPC's mode menu, using the Launchers feature of MPC OS 3.11.
 It runs full screen, with the MPC software closed, and starts MPC again when you leave. The Plugin Store plugin stays for
 MPC OS 3.10 and for use in the middle of a session. How to install and use it: [INSTALL.txt](INSTALL.txt).
 
-**Not tested on an MPC yet.** The tests run the real ARM programs in an emulator with a stand-in screen and touch panel.
+**Version 0.1.0 worked on an MPC Live III (2026-12-28).** 1.0.0 is the same program with new version text and up-to-date
+pictures. No other model has been tried. The automated tests run the real ARM programs in an emulator with a stand-in screen and touch panel.
 
 ![The store](screens/store.png)
 
@@ -27,5 +28,7 @@ MPC OS 3.10 and for use in the middle of a session. How to install and use it: [
     sh build.sh --test
     python3 test/run.py store & python3 test/run.py safety      # QEMU=aarch64 or QEMU=arm runs the MPC programs
 
-Not known until it runs on an MPC: whether `az0x-splashctl` still works this way on 3.11 (seen on 3.10.1), and the direct
-display route on first-generation models.
+Not known yet: how it behaves on first-generation models, which use the direct display route.
+
+**Publishing a new version:** run `sh build.sh`, change `version` under `launchers` in `../tools/downloads.json`, then run
+`python3 ../tools/build_downloads.py <folder with the plugin repos>`.

@@ -1,5 +1,5 @@
 {
- "_comment": "The store's 'Windows & Android' tab, built by tools/build_downloads.py. 'windows': one entry per plugin that has a Windows build; 'id' is the plugin's id in sources.json (name, picture and text come from there), 'files' are globs inside the plugin's repo, one zip per plugin format, copied as they are. 'window': 'own' marks a plugin with its own Windows interface (the skin window and plain DAW controls are detected from the zip). 'android': APKs, found relative to the folder with the repos; use only APKs signed with the ECHOSCAPE release key, because Android refuses to update an app signed with another key.",
+ "_comment": "The store's 'Windows & Android' tab, built by tools/build_downloads.py. 'windows': one entry per plugin that has a Windows build; 'id' is the plugin's id in sources.json (name, picture and text come from there), 'files' are globs inside the plugin's repo, one zip per plugin format, copied as they are. 'window': 'own' marks a plugin with its own Windows interface (the skin window and plain DAW controls are detected from the zip). 'launchers': tiles for the MPC's mode menu, built in this repo; paths are inside this repo. 'android': APKs, found relative to the folder with the repos; use only APKs signed with the ECHOSCAPE release key, because Android refuses to update an app signed with another key.",
  "windows": [
   {
    "id": "chop-lab",
@@ -376,6 +376,24 @@
     "VST3": "dist/ECHOSCAPE-Squeaky-Clean-v*-Windows-VST3.zip",
     "CLAP": "dist/ECHOSCAPE-Squeaky-Clean-v*-Windows-CLAP.zip"
    }
+  }
+ ],
+ "launchers": [
+  {
+   "id": "store-launcher",
+   "name": "Plugin Store launcher",
+   "version": "1.0.0",
+   "zip": "mpc-launcher/dist/ECHOSCAPE-Store-Launcher-1.0.0.zip",
+   "requires": "MPC OS 3.11 or later, standalone, on Wi-Fi",
+   "tested": "MPC Live III. Other models have not been tried yet.",
+   "released": "2026-12-28",
+   "summary": "The Plugin Store as a tile in the MPC's mode menu. It opens full screen, without using up an insert slot, to install, update and remove ECHOSCAPE plugins over Wi-Fi.",
+   "changelog": "1.0.0: first release.",
+   "images": [
+    "mpc-launcher/screens/store.png",
+    "mpc-launcher/screens/first-tap.png"
+   ],
+   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-launcher"
   }
  ],
  "android": [

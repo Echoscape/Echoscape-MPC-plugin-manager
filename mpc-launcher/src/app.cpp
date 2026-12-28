@@ -215,7 +215,7 @@ private:
         const bool pb = down_.bar == bBack; cv_.box(1010, 12, 254, 62, 14, pb ? 0xff3fb4 : 0x8a5cff, 255); cv_.text(kFontTitle, 1137, 43, "BACK TO MPC", 0xffffff, true);
         static const char* const names[] = {"STORE", "CONTACT"};
         for (int t = 0; t < 2; ++t) { const int x = 16 + t * 222; cv_.box(x, kBottom + 14, 206, 58, 12, tab_ == t ? 0x4f6bff : 0x11131f, tab_ == t ? 150 : 255); cv_.box(x, kBottom + 14, 206, 58, 12, tab_ == t ? 0x3ff2ff : 0x263056, 255, 2); cv_.text(kFontText, x + 103, kBottom + 43, names[t], tab_ == t ? 0xeef0ff : 0x9aa1c7, true); }
-        cv_.text(kFontText, 1264 - cv_.width(kFontText, "Test version " VERSION), kBottom + 43, "Test version " VERSION, 0x5a6088);
+        cv_.text(kFontText, 1264 - cv_.width(kFontText, "Version " VERSION), kBottom + 43, "Version " VERSION, 0x5a6088);
         for (int i = kTabs[tab_][0]; i < kTabs[tab_][1]; ++i) {
             const Element& e = kElements[i]; if (!shown(e)) continue;
             const int y = e.y + kTop; cv_.clip(e.x, y, e.w, e.h);

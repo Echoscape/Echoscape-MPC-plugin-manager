@@ -1,7 +1,7 @@
-ECHOSCAPE Store launcher - TEST VERSION
-=======================================
+ECHOSCAPE Store launcher
+========================
 For standalone MPC and Force with MPC OS 3.11 or later.
-It has only been tested on a computer so far, not on an MPC. Try it with nothing important open.
+Tested on an MPC Live III. Other models have not been tried yet, so save your work first.
 
 INSTALL
 1. Unzip. Copy the "Launchers" folder to the top level of an SD card or USB drive

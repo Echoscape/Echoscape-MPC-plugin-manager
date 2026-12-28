@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Builds the store's "Windows & Android" tab from tools/downloads.json.
+"""Builds the store's "Windows & Android" tab and its MPC launchers from tools/downloads.json.
 
 usage: python3 tools/build_downloads.py <folder with the plugin repos cloned side by side>
 
-Updates only the "windows" and "android" lists in catalog.json and the files in windows/ and android/, so it can run on
-its own. tools/build_catalog.py calls it too. The MPC's Plugin Store ignores both lists.
+Updates only the "windows", "android" and "launchers" lists in catalog.json and the files in windows/, android/ and
+launchers/, so it can run on its own. tools/build_catalog.py calls it too. The MPC's Plugin Store ignores all three.
 
   windows/<id>/<id>-<version>-windows-<format>.zip   the release zip from the plugin's repo, unchanged
   android/<id>/<id>-<version>.apk                    the signed APK, unchanged, plus its screenshots
+  launchers/<id>/<id>-<version>.zip                  a mode menu launcher built in this repo, plus its screenshots
 
 If a source file is not on this computer, the entry already in catalog.json is kept. Windows zips may only hold content
 that is already public in the plugin's MPC zip (or fonts, pictures and text): anything else stops the build, so
@@ -98,20 +99,21 @@ def build_windows(cfg, src, old):
     return out
 
 
-def build_android(cfg, src, old):
+def build_files(cfg, src, old, kind, key, ext):
+    """One download with screenshots per entry: APKs (key "apk") and MPC launchers (key "zip")."""
     from PIL import Image
     out = []
     for e in cfg:
-        apk = os.path.join(src, e["apk"])
+        file = os.path.join(src, e[key])
         shots = [os.path.join(src, i) for i in e.get("images", [])]
-        if not os.path.exists(apk) or not all(map(os.path.exists, shots)):
-            print(f"  note: {e['id']}: APK or screenshots not on this computer, " + ("keeping the published one" if e["id"] in old else "left out"))
+        if not os.path.exists(file) or not all(map(os.path.exists, shots)):
+            print(f"  note: {e['id']}: {ext} or screenshots not on this computer, " + ("keeping the published one" if e["id"] in old else "left out"))
             if e["id"] in old:
                 out.append(old[e["id"]])
             continue
-        dest = os.path.join(ROOT, "android", e["id"])
+        dest = os.path.join(ROOT, kind, e["id"])
         os.makedirs(dest, exist_ok=True)
-        dst = put(apk, os.path.join(dest, f"{e['id']}-{e['version']}.apk"))
+        dst = put(file, os.path.join(dest, f"{e['id']}-{e['version']}.{ext}"))
         kept, images = [dst], []
         for i, f in enumerate(shots):
             im = Image.open(f).convert("RGB")
@@ -123,19 +125,20 @@ def build_android(cfg, src, old):
             kept.append(p)
             images.append(os.path.relpath(p, ROOT).replace(os.sep, "/"))
         clean(dest, kept)
-        out.append({**{k: v for k, v in e.items() if k not in ("apk", "images")}, "download": info(dst), "images": images})
-        print(f"{e['id']:18s} android v{e['version']}")
+        out.append({**{k: v for k, v in e.items() if k not in (key, "images")}, "download": info(dst), "images": images})
+        print(f"{e['id']:18s} {kind} v{e['version']}")
     return out
 
 
 def build(src):
-    """Returns {"windows": [...], "android": [...]} for catalog.json."""
+    """Returns {"windows": [...], "android": [...], "launchers": [...]} for catalog.json."""
     cfg = json.load(open(os.path.join(HERE, "downloads.json"), encoding="utf-8"))
     path = os.path.join(ROOT, "catalog.json")
     cat = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
-    old = {k: {e["id"]: e for e in cat.get(k, [])} for k in ("windows", "android")}
+    old = {k: {e["id"]: e for e in cat.get(k, [])} for k in ("windows", "android", "launchers")}
     return {"windows": build_windows(cfg["windows"], src, old["windows"]),
-            "android": build_android(cfg["android"], src, old["android"])}
+            "android": build_files(cfg["android"], src, old["android"], "android", "apk", "apk"),
+            "launchers": build_files(cfg["launchers"], ROOT, old["launchers"], "launchers", "zip", "zip")}
 
 
 if __name__ == "__main__":
@@ -147,4 +150,4 @@ if __name__ == "__main__":
     cat.update(result)
     cat["updated"] = datetime.date.today().isoformat()
     json.dump(cat, open(path, "w", encoding="utf-8"), indent=1)
-    print("catalog.json:", len(cat["windows"]), "Windows plugins,", len(cat["android"]), "Android apps")
+    print("catalog.json:", len(cat["windows"]), "Windows plugins,", len(cat["android"]), "Android apps,", len(cat["launchers"]), "MPC launchers")

@@ -146,10 +146,11 @@ each zip's SHA-256 before writing anything. Source and build script: [`mpc-plugi
 (`sh mpc-plugin/build.sh`, needs zig). It has been tested with a desktop test host, not yet on
 MPC hardware: please report anything odd through the CONTACT page.
 
-### As an app tile (test version, MPC OS 3.11)
+### As an app tile (MPC OS 3.11)
 
-[`mpc-launcher/`](mpc-launcher/) holds a first version of the store as a launcher in the MPC's mode menu. It has not been
-tested on an MPC yet and is not in the store.
+The store also comes as a launcher: a tile in the MPC's mode menu that opens it full screen, with the MPC software closed.
+Download it from its card in the store. It works on an MPC Live III; other models have not been tried. **It closes MPC
+without saving, so save your project first.** Source, build script and install steps: [`mpc-launcher/`](mpc-launcher/).
 
 ## Desktop app
 
