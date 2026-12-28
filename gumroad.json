@@ -2,7 +2,7 @@
  "plugins": [
   {
    "name": "Loop Shifter",
-   "summary": "Load four loops and play the remixes from your pads. Loop Shifter slices each loop into 16th notes and puts them back in a new order, locked to the tempo of your MPC. The C pad is always the untouched loop.",
+   "summary": "Load four loops and play the remixes from your pads. Every loop shows as a row of coloured slices, so you can see what a remix did to it, all locked to the tempo of your MPC. The C pad is always the untouched loop.",
    "url": "https://thumpertrax.gumroad.com/l/mscvue",
    "price": "Pay what you want, from $0",
    "tile": "plugins/loop-shifter/tile.png",
@@ -82,7 +82,7 @@
   },
   {
    "name": "Constellation",
-   "summary": "Fill eight slots with one-shots and let every note you play pick a different one. Constellation measures the pitch of each sound, so whichever one plays, it lands in key.",
+   "summary": "Eight stars, eight one-shots, and every note you play can pick a different one. Constellation measures the pitch of each sound, so whichever star plays, it lands in key.",
    "url": "https://thumpertrax.gumroad.com/l/pxaaa",
    "price": "Pay what you want, from $0",
    "tile": "plugins/constellation/tile.png",
