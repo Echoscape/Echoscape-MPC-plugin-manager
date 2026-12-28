@@ -484,16 +484,17 @@
     "arp",
     "step sequencer",
     "mod matrix",
+    "MPCe pads",
     "808",
     "chiptune"
    ],
    "status": "available",
    "folder": "ECHOSCAPE - VST - Constellation",
    "download": {
-    "url": "plugins/constellation/constellation-1.2.1-mpc.zip",
-    "size": 4999463,
-    "sha256": "3f4d548c6c140351b3c2a1a5ccc9caa51903fc05390c386f8182f0710817adc5",
-    "files": 198
+    "url": "plugins/constellation/constellation-1.3.0-mpc.zip",
+    "size": 24372175,
+    "sha256": "4c384a8a25717927bdbe8ebeec2d5d529e69e9653933d9988f4183233f1d46fe",
+    "files": 279
    },
    "builds": [
     "mpc-arm32",
@@ -504,13 +505,13 @@
    ],
    "name": "Constellation",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.2.1",
+   "version": "1.3.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "ECst",
-   "summary": "One-shot randomiser. Eight slots of one-shots (48 built-in, your WAVs, or saved projects' sample pools); every note can pick a different slot. 40 presets by instrument type, pick modes, per-note variation, 16-step arpeggiator with a touch step sequencer, an 8-route mod matrix, filter, motion and a full FX chain with FX presets.",
+   "summary": "One-shot randomiser. Eight stars each hold a one-shot (48 built-in, your WAVs, or saved projects' sample pools), and every note can pick a different star. 40 presets, per-note variation, a 16-step arpeggiator with a touch step sequencer, an 8-route mod matrix, filter, motion and a full FX chain.",
    "released": "2026-12-17",
-   "changelog": "1.2.1: new page design. 1.2: touch step sequencer, 8-route mod matrix, FX preset knobs, 16 new sounds (808s, basses, pianos, bells, chip) and 40 presets by instrument type.",
+   "changelog": "1.3.0: a new stained-glass sky interface. Every sound is a star creature that shows what kind of sound it is, and the 27 pages are now 11. MPCe pads can play a different star from each corner, and pad pressure and position can move any mod matrix target. Step boxes now count one tap once. 1.2: touch step sequencer, 8-route mod matrix, FX preset knobs, 16 new sounds (808s, basses, pianos, bells, chip) and 40 presets by instrument type.",
    "tile": "plugins/constellation/tile.png",
    "images": [
     "plugins/constellation/shot1.jpg",
@@ -522,7 +523,7 @@
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic",
-   "badge": "NEW",
+   "badge": "UPDATED",
    "source": "https://github.com/Echoscape/CONSTELLATION-MPC-VST"
   },
   {
