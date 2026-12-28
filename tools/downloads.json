@@ -391,7 +391,7 @@
    "changelog": "1.0.0: first release.",
    "images": [
     "mpc-launcher/screens/store.png",
-    "mpc-launcher/screens/first-tap.png"
+    "mpc-launcher/screens/downloading.png"
    ],
    "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-launcher"
   }

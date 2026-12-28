@@ -5172,8 +5172,8 @@
    "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-launcher",
    "download": {
     "url": "launchers/store-launcher/store-launcher-1.0.0.zip",
-    "size": 12564252,
-    "sha256": "7fb87ac2a6f0b121a87a5757ce560be13c3cdbb0a47b7c40858e54aae65d38de"
+    "size": 12630260,
+    "sha256": "fe9deb57da831a426446d0ece4d025e8c861dfe66347147e19a32df771ea8ff3"
    },
    "images": [
     "launchers/store-launcher/shot1.jpg",
