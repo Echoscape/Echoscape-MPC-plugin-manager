@@ -1295,10 +1295,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Drumline",
    "download": {
-    "url": "plugins/drumline/drumline-1.0.0-mpc.zip",
-    "size": 1406649,
-    "sha256": "76b275ee77163570d8437003c2975b5306101537103589095b642bd05f176387",
-    "files": 40
+    "url": "plugins/drumline/drumline-2.0.0-mpc.zip",
+    "size": 6107996,
+    "sha256": "96652afba983cc96250139b523699a10f08a6b672a4b7c30d0c1bc06d009c4f0",
+    "files": 289
    },
    "builds": [
     "mpc-arm32",
@@ -1309,13 +1309,13 @@
    ],
    "name": "Drumline",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "2.0.0",
    "kind": "instrument",
    "category": "Drums",
    "uid": "E7AO",
-   "summary": "Marching snare instrument - three physically modelled snare layers with strike points, flams, drags, buzz and open rolls, marching bass and hats, a 32-step drumline sequencer, near/far, snapback and room.",
+   "summary": "A marching drumline with 24 loops. Let a loop play with the MPC, or play its strokes yourself on the pads. Snare, tenors, basses and cymbals, a 32-step sequencer, rolls and ratchets, gated and other drum reverbs, delay, and a stroke in every corner of MPCe pads.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "2.0.0: rebuilt from scratch with a new screen, 24 loops, pad playing, tenors, rolls, reverbs, delay and pad corners. It sounds different from 1.0.0, and projects made with 1.0.0 open with the new starting sound.",
    "tile": "plugins/drumline/tile.png",
    "images": [
     "plugins/drumline/shot1.jpg",
