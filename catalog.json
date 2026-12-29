@@ -11,7 +11,7 @@
   "issues": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/issues",
   "feedbackEmail": "ThumperMusic86@gmail.com"
  },
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "plugins": [
   {
    "id": "chop-lab",
@@ -742,10 +742,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Wave Lanes",
    "download": {
-    "url": "plugins/wave-lanes/wave-lanes-1.3.0-mpc.zip",
-    "size": 14649621,
-    "sha256": "2ca3c8b0aa4e04909c977ba03140cad0e9dfa903b1974b39bf2a9aa89dc24351",
-    "files": 511
+    "url": "plugins/wave-lanes/wave-lanes-1.4.0-mpc.zip",
+    "size": 17178777,
+    "sha256": "910700f088754eebf8ec4056eb756737237b6a05e3f4529b7e656b982745ab7c",
+    "files": 547
    },
    "builds": [
     "mpc-arm32",
@@ -756,20 +756,21 @@
    ],
    "name": "Wave Lanes",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.3.0",
+   "version": "1.4.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "EYdV",
-   "summary": "Wave-sequencing vector synth: five lanes with a live LANES screen (playheads, wave scopes, mix meters), 4-layer vector mix, a 6-slot mod matrix with 2 synced LFOs and a mod envelope, 48 built-in waves, chiptune and genre presets, and Wavestation program + wave-sequence playback from .syx, .wsram and .fxb banks.",
+   "summary": "Wave-sequencing vector synth: five lanes with a live LANES screen (playheads, wave scopes, mix meters), 4-layer vector mix, pad corners that play each layer on MPCe pads, a 6-cable mod matrix with 2 synced LFOs and a mod envelope, 48 built-in waves, chiptune and genre presets, and Wavestation program + wave-sequence playback from .syx, .wsram and .fxb banks.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.4.0: each corner of an MPCe pad plays one of the four sound layers, with one switch to turn it on or off (MPC Live III and XL, with MPE on for the track). The mod matrix is now drawn as patch cables. Existing presets and projects sound the same.",
    "tile": "plugins/wave-lanes/tile.png",
    "images": [
     "plugins/wave-lanes/shot1.jpg",
     "plugins/wave-lanes/shot2.jpg",
     "plugins/wave-lanes/shot3.jpg",
     "plugins/wave-lanes/shot4.jpg",
-    "plugins/wave-lanes/shot5.jpg"
+    "plugins/wave-lanes/shot5.jpg",
+    "plugins/wave-lanes/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
