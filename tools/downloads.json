@@ -382,13 +382,13 @@
   {
    "id": "store-launcher",
    "name": "Plugin Store launcher",
-   "version": "1.0.1",
-   "zip": "mpc-launcher/dist/ECHOSCAPE-Store-Launcher-1.0.1.zip",
+   "version": "1.0.0",
+   "zip": "mpc-launcher/dist/ECHOSCAPE-Store-Launcher-1.0.0.zip",
    "requires": "MPC OS 3.11 or later, standalone, on Wi-Fi",
    "tested": "MPC Live III. Other models have not been tried yet.",
-   "released": "2026-12-29",
+   "released": "2026-12-28",
    "summary": "The Plugin Store as a tile in the MPC's mode menu. It opens full screen, without using up an insert slot, to install, update and remove ECHOSCAPE plugins over Wi-Fi.",
-   "changelog": "1.0.1: the Flavor Pro and Sprite preset packs and Guitar2Synth show their own pictures. 1.0.0: first release.",
+   "changelog": "1.0.0: first release.",
    "images": [
     "mpc-launcher/screens/store.png",
     "mpc-launcher/screens/downloading.png"
