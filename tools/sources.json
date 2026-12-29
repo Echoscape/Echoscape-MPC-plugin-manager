@@ -330,8 +330,8 @@
       "id": "wave-lanes",
       "repo": "Echoscape/WAVE-LANES-MPC-VST",
       "zip": [
-        "../MPC ZIPS/ECHOSCAPE-Wave-Lanes-v1.3.0-MPC-Gen1.zip",
-        "../MPC ZIPS/ECHOSCAPE-Wave-Lanes-v1.3.0-MPC-Gen2.zip"
+        "../WL-build/Wave-Lanes-1.4.0-MPC-Gen1-arm32.zip",
+        "../WL-build/Wave-Lanes-1.4.0-MPC-Gen2-arm64.zip"
       ],
       "tags": [
         "synth",
@@ -340,12 +340,14 @@
       ],
       "images": [
         "previews/WaveLanes_LANES.png",
-        "previews/WaveLanes_PERFORM.png",
+        "previews/WaveLanes_PADS.png",
         "previews/WaveLanes_MATRIX.png",
+        "previews/WaveLanes_PERFORM.png",
         "previews/WaveLanes_VECTOR.png",
         "previews/WaveLanes_LFO_ENV.png"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.4.0: each corner of an MPCe pad plays one of the four sound layers, with one switch to turn it on or off (MPC Live III and XL, with MPE on for the track). The mod matrix is now drawn as patch cables. Existing presets and projects sound the same."
     },
     {
       "id": "culture",
