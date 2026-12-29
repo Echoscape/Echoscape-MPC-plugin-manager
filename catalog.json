@@ -3804,7 +3804,15 @@
     "sha256": "6805d206c453a8fe5b4c694b2d6afe5c2b0e711be58c62bdc5c4f12374547aed",
     "files": 55
    },
-   "price": "free"
+   "price": "free",
+   "tile": "packs/presets-flavor-pro/tile.png",
+   "images": [
+    "packs/presets-flavor-pro/shot1.jpg",
+    "packs/presets-flavor-pro/shot2.jpg",
+    "packs/presets-flavor-pro/shot3.jpg",
+    "packs/presets-flavor-pro/shot4.jpg",
+    "packs/presets-flavor-pro/shot5.jpg"
+   ]
   },
   {
    "id": "presets-sprite",
@@ -3832,7 +3840,16 @@
     "sha256": "d2d3310395a5cbea9d150bee8ea891ea4d649db4c857b06b213fd259a2256914",
     "files": 82
    },
-   "price": "free"
+   "price": "free",
+   "tile": "packs/presets-sprite/tile.png",
+   "images": [
+    "packs/presets-sprite/shot1.jpg",
+    "packs/presets-sprite/shot2.jpg",
+    "packs/presets-sprite/shot3.jpg",
+    "packs/presets-sprite/shot4.jpg",
+    "packs/presets-sprite/shot5.jpg",
+    "packs/presets-sprite/shot6.jpg"
+   ]
   },
   {
    "id": "presets-hype",
@@ -3860,7 +3877,15 @@
     "sha256": "951051e7666fa4152e0ae5181ce53d378322f7b6cf166d32d8330538ed1d3971",
     "files": 105
    },
-   "price": "free"
+   "price": "free",
+   "tile": "packs/presets-hype/tile.png",
+   "images": [
+    "packs/presets-hype/shot1.jpg",
+    "packs/presets-hype/shot2.jpg",
+    "packs/presets-hype/shot3.jpg",
+    "packs/presets-hype/shot4.jpg",
+    "packs/presets-hype/shot5.jpg"
+   ]
   },
   {
    "id": "presets-iona",
@@ -3888,7 +3913,15 @@
     "sha256": "ca68df29948c4e951f4b4dd4fed7b666a08a41bf0f652e6d275890bd49990743",
     "files": 57
    },
-   "price": "free"
+   "price": "free",
+   "tile": "packs/presets-iona/tile.png",
+   "images": [
+    "packs/presets-iona/shot1.jpg",
+    "packs/presets-iona/shot2.jpg",
+    "packs/presets-iona/shot3.jpg",
+    "packs/presets-iona/shot4.jpg",
+    "packs/presets-iona/shot5.jpg"
+   ]
   },
   {
    "id": "presets-jura",
@@ -3916,7 +3949,16 @@
     "sha256": "7effb1ae0c14edece5c1aad7f20d61f27384d0df3ba500fc59ae411dd9b90102",
     "files": 86
    },
-   "price": "free"
+   "price": "free",
+   "tile": "packs/presets-jura/tile.png",
+   "images": [
+    "packs/presets-jura/shot1.jpg",
+    "packs/presets-jura/shot2.jpg",
+    "packs/presets-jura/shot3.jpg",
+    "packs/presets-jura/shot4.jpg",
+    "packs/presets-jura/shot5.jpg",
+    "packs/presets-jura/shot6.jpg"
+   ]
   },
   {
    "id": "presets-vintage-andromeda",
@@ -3944,7 +3986,16 @@
     "sha256": "5cac190eb0dda1143e0e43db84c0a4096daf8ecdc79c17d094e3fbea8513e424",
     "files": 82
    },
-   "price": "free"
+   "price": "free",
+   "tile": "packs/presets-vintage-andromeda/tile.png",
+   "images": [
+    "packs/presets-vintage-andromeda/shot1.jpg",
+    "packs/presets-vintage-andromeda/shot2.jpg",
+    "packs/presets-vintage-andromeda/shot3.jpg",
+    "packs/presets-vintage-andromeda/shot4.jpg",
+    "packs/presets-vintage-andromeda/shot5.jpg",
+    "packs/presets-vintage-andromeda/shot6.jpg"
+   ]
   },
   {
    "id": "presets-vintage-cs",
@@ -3972,7 +4023,16 @@
     "sha256": "1c9763dbd965c776c1b0d82e368adebf7e555a90b388fb07995c8c06d682fa07",
     "files": 82
    },
-   "price": "free"
+   "price": "free",
+   "tile": "packs/presets-vintage-cs/tile.png",
+   "images": [
+    "packs/presets-vintage-cs/shot1.jpg",
+    "packs/presets-vintage-cs/shot2.jpg",
+    "packs/presets-vintage-cs/shot3.jpg",
+    "packs/presets-vintage-cs/shot4.jpg",
+    "packs/presets-vintage-cs/shot5.jpg",
+    "packs/presets-vintage-cs/shot6.jpg"
+   ]
   },
   {
    "id": "presets-vintage-jup",
@@ -4000,7 +4060,16 @@
     "sha256": "1bf2428219c051f3bca70c640bf199eaa1888f431ee51918e112895cd947979d",
     "files": 82
    },
-   "price": "free"
+   "price": "free",
+   "tile": "packs/presets-vintage-jup/tile.png",
+   "images": [
+    "packs/presets-vintage-jup/shot1.jpg",
+    "packs/presets-vintage-jup/shot2.jpg",
+    "packs/presets-vintage-jup/shot3.jpg",
+    "packs/presets-vintage-jup/shot4.jpg",
+    "packs/presets-vintage-jup/shot5.jpg",
+    "packs/presets-vintage-jup/shot6.jpg"
+   ]
   },
   {
    "id": "presets-vintage-matrix",
@@ -4028,7 +4097,16 @@
     "sha256": "a49b72ba796b29e597b99d0ff60448a52a7e3d4072de5caeb4daf2cce983405d",
     "files": 82
    },
-   "price": "free"
+   "price": "free",
+   "tile": "packs/presets-vintage-matrix/tile.png",
+   "images": [
+    "packs/presets-vintage-matrix/shot1.jpg",
+    "packs/presets-vintage-matrix/shot2.jpg",
+    "packs/presets-vintage-matrix/shot3.jpg",
+    "packs/presets-vintage-matrix/shot4.jpg",
+    "packs/presets-vintage-matrix/shot5.jpg",
+    "packs/presets-vintage-matrix/shot6.jpg"
+   ]
   },
   {
    "id": "presets-vintage-memorymoog",
@@ -4056,7 +4134,16 @@
     "sha256": "d09b0c316c48e063b547f3b841f449f7a31631a2f6b23beab4a0266c90328fe5",
     "files": 82
    },
-   "price": "free"
+   "price": "free",
+   "tile": "packs/presets-vintage-memorymoog/tile.png",
+   "images": [
+    "packs/presets-vintage-memorymoog/shot1.jpg",
+    "packs/presets-vintage-memorymoog/shot2.jpg",
+    "packs/presets-vintage-memorymoog/shot3.jpg",
+    "packs/presets-vintage-memorymoog/shot4.jpg",
+    "packs/presets-vintage-memorymoog/shot5.jpg",
+    "packs/presets-vintage-memorymoog/shot6.jpg"
+   ]
   },
   {
    "id": "presets-vintage-pro",
@@ -4084,7 +4171,16 @@
     "sha256": "c7915a1c502c75c5b73027ee4b61033ec7fbfeca2e4b00b4714b83ed46b92026",
     "files": 82
    },
-   "price": "free"
+   "price": "free",
+   "tile": "packs/presets-vintage-pro/tile.png",
+   "images": [
+    "packs/presets-vintage-pro/shot1.jpg",
+    "packs/presets-vintage-pro/shot2.jpg",
+    "packs/presets-vintage-pro/shot3.jpg",
+    "packs/presets-vintage-pro/shot4.jpg",
+    "packs/presets-vintage-pro/shot5.jpg",
+    "packs/presets-vintage-pro/shot6.jpg"
+   ]
   },
   {
    "id": "presets-sub-factory",
@@ -4112,7 +4208,16 @@
     "sha256": "f9baf5174611ee2ca5566c2925dd37766c0f6754005dbcf1b211ad8379bae69e",
     "files": 68
    },
-   "price": "free"
+   "price": "free",
+   "tile": "packs/presets-sub-factory/tile.png",
+   "images": [
+    "packs/presets-sub-factory/shot1.jpg",
+    "packs/presets-sub-factory/shot2.jpg",
+    "packs/presets-sub-factory/shot3.jpg",
+    "packs/presets-sub-factory/shot4.jpg",
+    "packs/presets-sub-factory/shot5.jpg",
+    "packs/presets-sub-factory/shot6.jpg"
+   ]
   },
   {
    "id": "presets-odyssey",
@@ -4140,7 +4245,15 @@
     "sha256": "a1bc2ed5a5852cca1bcc29b4ebbe4e6771552f332d17f877c4bf2b7912d31ad0",
     "files": 59
    },
-   "price": "free"
+   "price": "free",
+   "tile": "packs/presets-odyssey/tile.png",
+   "images": [
+    "packs/presets-odyssey/shot1.jpg",
+    "packs/presets-odyssey/shot2.jpg",
+    "packs/presets-odyssey/shot3.jpg",
+    "packs/presets-odyssey/shot4.jpg",
+    "packs/presets-odyssey/shot5.jpg"
+   ]
   }
  ],
  "windows": [

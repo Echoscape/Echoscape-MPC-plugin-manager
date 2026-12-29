@@ -232,6 +232,13 @@ def build_packs(store):
             files = [os.path.join(dp, f) for dp, _, fs in os.walk(base) for f in fs if not f.startswith(".")]
             z = os.path.join(dest, f"{p['id']}-{entry['version']}.zip")
             entry["download"] = {"url": f"packs/{p['id']}/{os.path.basename(z)}", **pack_zip(z, files, base, "")}
+        # the pack's artwork is committed in packs/<id>/ (tile.png, shot1.jpg...); packs.json can name others
+        art = f"packs/{p['id']}"
+        if os.path.exists(os.path.join(ROOT, art, "tile.png")):
+            entry.setdefault("tile", f"{art}/tile.png")
+        shots = sorted(glob.glob(os.path.join(ROOT, art, "shot*.jpg")), key=lambda f: int(re.search(r"(\d+)\.jpg$", f).group(1)))
+        if shots:
+            entry.setdefault("images", [f"{art}/{os.path.basename(f)}" for f in shots])
         entry.setdefault("price", "free")
         out.append(entry)
     return out
