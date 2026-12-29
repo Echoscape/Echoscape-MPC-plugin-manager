@@ -11,7 +11,7 @@
   "issues": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/issues",
   "feedbackEmail": "ThumperMusic86@gmail.com"
  },
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "plugins": [
   {
    "id": "chop-lab",
@@ -742,10 +742,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Wave Lanes",
    "download": {
-    "url": "plugins/wave-lanes/wave-lanes-1.3.0-mpc.zip",
-    "size": 14649621,
-    "sha256": "2ca3c8b0aa4e04909c977ba03140cad0e9dfa903b1974b39bf2a9aa89dc24351",
-    "files": 511
+    "url": "plugins/wave-lanes/wave-lanes-1.4.0-mpc.zip",
+    "size": 17178777,
+    "sha256": "910700f088754eebf8ec4056eb756737237b6a05e3f4529b7e656b982745ab7c",
+    "files": 547
    },
    "builds": [
     "mpc-arm32",
@@ -756,20 +756,21 @@
    ],
    "name": "Wave Lanes",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.3.0",
+   "version": "1.4.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "EYdV",
-   "summary": "Wave-sequencing vector synth: five lanes with a live LANES screen (playheads, wave scopes, mix meters), 4-layer vector mix, a 6-slot mod matrix with 2 synced LFOs and a mod envelope, 48 built-in waves, chiptune and genre presets, and Wavestation program + wave-sequence playback from .syx, .wsram and .fxb banks.",
+   "summary": "Wave-sequencing vector synth: five lanes with a live LANES screen (playheads, wave scopes, mix meters), 4-layer vector mix, pad corners that play each layer on MPCe pads, a 6-cable mod matrix with 2 synced LFOs and a mod envelope, 48 built-in waves, chiptune and genre presets, and Wavestation program + wave-sequence playback from .syx, .wsram and .fxb banks.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.4.0: each corner of an MPCe pad plays one of the four sound layers, with one switch to turn it on or off (MPC Live III and XL, with MPE on for the track). The mod matrix is now drawn as patch cables. Existing presets and projects sound the same.",
    "tile": "plugins/wave-lanes/tile.png",
    "images": [
     "plugins/wave-lanes/shot1.jpg",
     "plugins/wave-lanes/shot2.jpg",
     "plugins/wave-lanes/shot3.jpg",
     "plugins/wave-lanes/shot4.jpg",
-    "plugins/wave-lanes/shot5.jpg"
+    "plugins/wave-lanes/shot5.jpg",
+    "plugins/wave-lanes/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -3329,6 +3330,53 @@
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
+  },
+  {
+   "id": "guitar2synth",
+   "repo": "Echoscape/GUITAR2SYNTH-MPC-VST",
+   "tags": [
+    "guitar",
+    "bass",
+    "synth",
+    "multi-fx"
+   ],
+   "status": "available",
+   "folder": "ECHOSCAPE - VST - Guitar2Synth",
+   "download": {
+    "url": "plugins/guitar2synth/guitar2synth-1.2.0-mpc.zip",
+    "size": 17933813,
+    "sha256": "f00779b78a7ee7ea1e5f418dddc0f5a9cab5186ec0dbd1445528c910cee637f0",
+    "files": 31
+   },
+   "builds": [
+    "mpc-arm32",
+    "mpc-arm64"
+   ],
+   "userData": [
+    "Content"
+   ],
+   "name": "Guitar2Synth",
+   "manufacturer": "ECHOSCAPE",
+   "version": "1.2.0",
+   "kind": "effect",
+   "category": "Effect",
+   "uid": "EcG2",
+   "summary": "Turns a guitar or bass into a synth from its audio alone: no special pickup, no MIDI. Tracks chords, solos, or 4-, 5- and 6-string bass, and plays a three-oscillator synth, your own SoundFonts, or both. With distortion, chorus, delay and reverb. Use it as an insert effect on an audio track.",
+   "released": "2026-12-29",
+   "changelog": "1.2.0: first store release.",
+   "tile": "plugins/guitar2synth/tile.png",
+   "images": [
+    "plugins/guitar2synth/shot1.jpg",
+    "plugins/guitar2synth/shot2.jpg",
+    "plugins/guitar2synth/shot3.jpg",
+    "plugins/guitar2synth/shot4.jpg",
+    "plugins/guitar2synth/shot5.jpg",
+    "plugins/guitar2synth/shot6.jpg"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "badge": "NEW",
+   "source": "https://github.com/Echoscape/GUITAR2SYNTH-MPC-VST"
   }
  ],
  "skins": [
@@ -5156,6 +5204,28 @@
     "android/chop-lab-android/shot3.jpg",
     "android/chop-lab-android/shot4.jpg",
     "android/chop-lab-android/shot5.jpg"
+   ]
+  }
+ ],
+ "launchers": [
+  {
+   "id": "store-launcher",
+   "name": "Plugin Store launcher",
+   "version": "1.0.0",
+   "requires": "MPC OS 3.11 or later, standalone, on Wi-Fi",
+   "tested": "MPC Live III. Other models have not been tried yet.",
+   "released": "2026-12-28",
+   "summary": "The Plugin Store as a tile in the MPC's mode menu. It opens full screen, without using up an insert slot, to install, update and remove ECHOSCAPE plugins over Wi-Fi.",
+   "changelog": "1.0.0: first release.",
+   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-launcher",
+   "download": {
+    "url": "launchers/store-launcher/store-launcher-1.0.0.zip",
+    "size": 12630260,
+    "sha256": "fe9deb57da831a426446d0ece4d025e8c861dfe66347147e19a32df771ea8ff3"
+   },
+   "images": [
+    "launchers/store-launcher/shot1.jpg",
+    "launchers/store-launcher/shot2.jpg"
    ]
   }
  ]
