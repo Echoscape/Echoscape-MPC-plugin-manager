@@ -1581,6 +1581,31 @@
       ],
       "released": "2026-12-25",
       "changelog": "1.0.1: new page design."
+    },
+    {
+      "id": "guitar2synth",
+      "repo": "Echoscape/GUITAR2SYNTH-MPC-VST",
+      "zip": [
+        "releases/Guitar2Synth-*-MPC-Gen1.zip",
+        "releases/Guitar2Synth-*-MPC-Gen2.zip"
+      ],
+      "tags": [
+        "guitar",
+        "bass",
+        "synth",
+        "multi-fx"
+      ],
+      "images": [
+        "images/play.png",
+        "images/osc.png",
+        "images/filter.png",
+        "images/mod.png",
+        "images/sounds.png",
+        "images/fx.png"
+      ],
+      "summary": "Turns a guitar or bass into a synth from its audio alone: no special pickup, no MIDI. Tracks chords, solos, or 4-, 5- and 6-string bass, and plays a three-oscillator synth, your own SoundFonts, or both. With distortion, chorus, delay and reverb. Use it as an insert effect on an audio track.",
+      "released": "2026-12-29",
+      "changelog": "1.2.0: first store release."
     }
   ],
   "skins": {

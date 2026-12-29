@@ -11,7 +11,7 @@
   "issues": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/issues",
   "feedbackEmail": "ThumperMusic86@gmail.com"
  },
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "plugins": [
   {
    "id": "chop-lab",
@@ -3329,6 +3329,53 @@
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
+  },
+  {
+   "id": "guitar2synth",
+   "repo": "Echoscape/GUITAR2SYNTH-MPC-VST",
+   "tags": [
+    "guitar",
+    "bass",
+    "synth",
+    "multi-fx"
+   ],
+   "status": "available",
+   "folder": "ECHOSCAPE - VST - Guitar2Synth",
+   "download": {
+    "url": "plugins/guitar2synth/guitar2synth-1.2.0-mpc.zip",
+    "size": 17933813,
+    "sha256": "f00779b78a7ee7ea1e5f418dddc0f5a9cab5186ec0dbd1445528c910cee637f0",
+    "files": 31
+   },
+   "builds": [
+    "mpc-arm32",
+    "mpc-arm64"
+   ],
+   "userData": [
+    "Content"
+   ],
+   "name": "Guitar2Synth",
+   "manufacturer": "ECHOSCAPE",
+   "version": "1.2.0",
+   "kind": "effect",
+   "category": "Effect",
+   "uid": "EcG2",
+   "summary": "Turns a guitar or bass into a synth from its audio alone: no special pickup, no MIDI. Tracks chords, solos, or 4-, 5- and 6-string bass, and plays a three-oscillator synth, your own SoundFonts, or both. With distortion, chorus, delay and reverb. Use it as an insert effect on an audio track.",
+   "released": "2026-12-29",
+   "changelog": "1.2.0: first store release.",
+   "tile": "plugins/guitar2synth/tile.png",
+   "images": [
+    "plugins/guitar2synth/shot1.jpg",
+    "plugins/guitar2synth/shot2.jpg",
+    "plugins/guitar2synth/shot3.jpg",
+    "plugins/guitar2synth/shot4.jpg",
+    "plugins/guitar2synth/shot5.jpg",
+    "plugins/guitar2synth/shot6.jpg"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "badge": "NEW",
+   "source": "https://github.com/Echoscape/GUITAR2SYNTH-MPC-VST"
   }
  ],
  "skins": [

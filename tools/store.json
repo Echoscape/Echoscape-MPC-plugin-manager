@@ -40,6 +40,10 @@
       "badge": "NEW",
       "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-plugin"
     },
+    "guitar2synth": {
+      "badge": "NEW",
+      "source": "https://github.com/Echoscape/GUITAR2SYNTH-MPC-VST"
+    },
     "constellation": {
       "badge": "UPDATED",
       "source": "https://github.com/Echoscape/CONSTELLATION-MPC-VST"
