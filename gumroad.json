@@ -1,6 +1,86 @@
 {
  "plugins": [
   {
+   "name": "Neon Foundry",
+   "summary": "Neon Foundry is a poly synth built to move. Two step sequencers, two LFOs and a looping envelope can all push the sound around, and one Morph knob can tie it together.",
+   "url": "https://thumpertrax.gumroad.com/l/bmsheb",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/neon-foundry/tile.png",
+   "shot": "plugins/neon-foundry/shot1.jpg"
+  },
+  {
+   "name": "Chrome Horizon",
+   "summary": "Chrome Horizon is a synth for neon leads, basses and pads. Draw the arpeggiator and the gate as bars on the touch screen and hold a chord.",
+   "url": "https://thumpertrax.gumroad.com/l/ennlsl",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/chrome-horizon/tile.png",
+   "shot": "plugins/chrome-horizon/shot1.jpg"
+  },
+  {
+   "name": "Starline",
+   "summary": "Every pad plays a lead line that starts on its own note of the scale. Pick a genre, hit pads and you have a melody that stays in key.",
+   "url": "https://thumpertrax.gumroad.com/l/huoerd",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/starline/tile.png",
+   "shot": "plugins/starline/shot1.jpg"
+  },
+  {
+   "name": "Scrawl",
+   "summary": "One key, one chord. Scrawl plays a chord layer with a root-note layer under it, and keeps everything in the key you pick.",
+   "url": "https://thumpertrax.gumroad.com/l/qdstsr",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/scrawl/tile.png",
+   "shot": "plugins/scrawl/shot1.jpg"
+  },
+  {
+   "name": "Culture",
+   "summary": "Culture spreads your one-shots out as a map. Drag through it and the pads fill with the 16 nearest sounds, then breed two of them to make something new.",
+   "url": "https://thumpertrax.gumroad.com/l/phmxmm",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/culture/tile.png",
+   "shot": "plugins/culture/shot1.jpg"
+  },
+  {
+   "name": "Synthetic Muse",
+   "summary": "Synthetic Muse sings. Play a note and you hear the next syllable, hold notes together and the voice slides between them. It writes its own English lyrics, so you can start with a hook in seconds.",
+   "url": "https://thumpertrax.gumroad.com/l/jawxu",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/synthetic-muse/tile.png",
+   "shot": "plugins/synthetic-muse/shot1.jpg"
+  },
+  {
+   "name": "Alloy",
+   "summary": "Alloy puts a real instrument or your own sample on one side and a synth on the other. Sweep Morph and the two become one sound.",
+   "url": "https://thumpertrax.gumroad.com/l/dptuhi",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/alloy/tile.png",
+   "shot": "plugins/alloy/shot1.jpg"
+  },
+  {
+   "name": "Glitch Grid",
+   "summary": "Tap blocks of steps on the grid and each lane fires its effect in time with your MPC. Fourteen lanes run one after another, from loopers and tape stops to filters, delay and reverb.",
+   "url": "https://thumpertrax.gumroad.com/l/ejfdwk",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/glitch-grid/tile.png",
+   "shot": "plugins/glitch-grid/shot1.jpg"
+  },
+  {
+   "name": "Guitar2Synth",
+   "summary": "Plug in a guitar or bass and play a synth. Guitar2Synth listens to the audio and finds the notes itself, so you need no special pickup and no MIDI.",
+   "url": "https://thumpertrax.gumroad.com/l/datphx",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/guitar2synth/tile.png",
+   "shot": "plugins/guitar2synth/shot1.jpg"
+  },
+  {
+   "name": "Wave Lanes",
+   "summary": "Hold a note and Wave Lanes plays a moving sequence of waves, pitches and shapes in time with your MPC. Five lanes with their own lengths keep the pattern changing, and four sound layers blend as you go.",
+   "url": "https://thumpertrax.gumroad.com/l/eshrh",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/wave-lanes/tile.png",
+   "shot": "plugins/wave-lanes/shot1.jpg"
+  },
+  {
    "name": "Loop Shifter",
    "summary": "Load four loops and play the remixes from your pads. Every loop shows as a row of coloured slices, so you can see what a remix did to it, all locked to the tempo of your MPC. The C pad is always the untouched loop.",
    "url": "https://thumpertrax.gumroad.com/l/mscvue",
