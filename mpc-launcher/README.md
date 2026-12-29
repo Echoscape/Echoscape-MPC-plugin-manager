@@ -5,7 +5,7 @@ It runs full screen, with the MPC software closed, and starts MPC again when you
 MPC OS 3.10 and for use in the middle of a session. How to install and use it: [INSTALL.txt](INSTALL.txt).
 
 **Version 0.1.0 worked on an MPC Live III (2026-12-28).** 1.0.0 is the same program with new version text and up-to-date
-pictures, and 1.0.1 only adds missing thumbnails. No other model has been tried. The automated tests run the real ARM programs in an emulator with a stand-in screen and touch panel.
+pictures, and 1.0.1 and 1.0.2 only add missing thumbnails. No other model has been tried. The automated tests run the real ARM programs in an emulator with a stand-in screen and touch panel.
 
 ![The store](screens/store.png)
 

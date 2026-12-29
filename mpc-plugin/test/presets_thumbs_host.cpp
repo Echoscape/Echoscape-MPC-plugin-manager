@@ -25,7 +25,8 @@ int main(int, char** argv)
         {"Odyssey Banks", "skin-odyssey"}, {"Sub Factory Banks", "skin-sub-factory"}, {"Vintage Andromeda Banks", "skin-vintage-andromeda"},
         {"Vintage CS Banks", "skin-vintage-cs"}, {"Vintage Jup Banks", "skin-vintage-jup"}, {"Vintage Matrix Banks", "skin-vintage-matrix"},
         {"Vintage Memorymoog Banks", "skin-vintage-memorymoog"}, {"Vintage Pro Banks", "skin-vintage-pro"},
-        {"Sprite Banks", "presets-sprite"}, {"Flavor Pro Banks", "presets-flavor-pro"}};
+        {"Sprite Banks", "presets-sprite"}, {"Flavor Pro Banks", "presets-flavor-pro"},
+        {"Ether Banks", "presets-ether"}, {"Flex Beat Banks", "presets-flex-beat"}};
     // wait for the catalog: DISCOVER rows filled
     for (int t = 0; t < 20000 && disp(pRowName0).size() < 2; t += 100) std::this_thread::sleep_for(std::chrono::milliseconds(100));
     fx->setParameter(fx, pView, 4.f / 4.f);   // PRESETS
@@ -43,7 +44,7 @@ int main(int, char** argv)
         std::this_thread::sleep_for(std::chrono::milliseconds(250));
     }
     const int seen = (int)names.size();
-    std::printf("\n%d packs seen, %d failures -> %s\n", seen, fails, (seen == 13 && !fails) ? "PASS" : "FAIL");
+    std::printf("\n%d packs seen, %d failures -> %s\n", seen, fails, (seen == 15 && !fails) ? "PASS" : "FAIL");
     D(effMainsChanged, 0, 0); D(effClose);
-    return (seen == 13 && !fails) ? 0 : 1;
+    return (seen == 15 && !fails) ? 0 : 1;
 }
