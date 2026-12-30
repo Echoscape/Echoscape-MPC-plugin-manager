@@ -71,6 +71,10 @@ img{display:block;max-width:100%}
 .tabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--panel);border:1px solid var(--line);flex-wrap:wrap}
 .tabs button{padding:8px 14px;border-radius:10px;font-family:var(--disp);font-size:14px;color:var(--dim)}
 .tabs button.on{background:rgba(79,107,255,.22);color:#fff;box-shadow:inset 0 0 0 1px rgba(63,242,255,.35)}
+.knobline{font-size:12px;line-height:1.5;color:var(--dim)}
+.knobline b{color:var(--txt,#fff);font-weight:600;margin-right:4px}
+.guide details{margin:10px 0}
+.guide summary{cursor:pointer;font-weight:600}
 .tabs .n{font-size:11px;margin-left:6px;padding:1px 6px;border-radius:8px;background:rgba(255,255,255,.08)}
 .search{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);height:44px}
 .search input{flex:1;background:none;border:0;outline:0;color:var(--ink);font:inherit}
@@ -798,6 +802,47 @@ function windowsBox(p) {
     <div class="muted">For DAWs on Windows 10 or 11 (64-bit${w.arch.includes('arm64') ? ', Intel/AMD or ARM' : ''}). ${esc(WINDOW_TEXT[w.window] || '')}.</div>
     <div class="actions" style="margin-top:10px">${winButtons(w, 'btn sm')}</div></div>`;
 }
+/* ---------- MPC Sample ----------
+   Akai's MPC Sample (firmware 1.4) loads effects only, as Knob FX: six parameters, no plugin screen.
+   plugin.mpcSample comes from tools/build_mpc_sample.py. ready: its knobs are named; otherwise they read Param 1 to 6. */
+const sampleFx = () => plugins().filter(p => p.mpcSample && p.status === 'available');
+const sampleKnobs = s => [...(s.knobs || []), ...(s.shiftKnobs || [])].filter(Boolean);
+const sampleFiltered = () => sampleFx().filter(p => matches([p.name, p.summary, p.kind, ...(p.tags || []), 'mpc sample knob fx', ...sampleKnobs(p.mpcSample)].join(' ')));
+const sampleApps = () => androidApps().filter(a => a.id === 'chop-lab-android' && matches([a.name, a.summary, 'mpc sample android app wav'].join(' ')));
+function sampleLine(s) {
+  if (s.ready) { const k = s.knobs.filter(Boolean), sh = s.shiftKnobs.filter(Boolean); return `<b>Knobs</b> ${esc(k.join(' · '))}${sh.length ? `<br><b>Shift</b> ${esc(sh.join(' · '))}` : ''}`; }
+  return s.params ? `<b>Knobs reach</b> ${esc(s.params.join(' · '))}` : '';
+}
+function sampleCard(p) {
+  const line = sampleLine(p.mpcSample);
+  return card(p).replace('<div class="foot">', () => `${line ? `<div class="knobline">${line}</div>` : ''}<div class="foot">`);
+}
+const SAMPLE_STEPS = `<ol>
+        <li>Update the MPC Sample to <b>firmware 1.4</b> or later and put a microSD card in it.</li>
+        <li>Hold <b>SHIFT</b> and press <b>PAD 8 (MIDI Config)</b>. Turn on <b>Dev Enhancements (Beta)</b>, then <b>Custom Plug-In Support</b>.</li>
+        <li>Connect it to this computer by USB. Hold <b>SHIFT</b>, press <b>PAD 16 (Project)</b> and choose <b>SD Card Access</b>. The card shows up as a drive.</li>
+        <li>Press <b>Connect MPC drive</b> here, pick the card's top folder, then press <b>Install</b> on the effects you want.</li>
+        <li>Eject the card on the computer first, then leave SD Card Access. The effects are at the bottom of the <b>FX Select</b> list.</li></ol>`;
+const SAMPLE_NOTE = 'Akai calls plugin support on the MPC Sample a beta: save your work often, and check Usage Monitor in MIDI Config if the sound breaks up. We have not tried these effects on an MPC Sample yet, so please tell us how they run.';
+function renderSample() {
+  const list = sampleFiltered(), ready = list.filter(p => p.mpcSample.ready), bare = list.filter(p => !p.mpcSample.ready), apps = sampleApps();
+  let html = '';
+  if (list.length) html += `<div class="box guide" style="margin-bottom:16px"><h4>Effects on Akai's MPC Sample</h4>
+    <div class="muted">The MPC Sample runs effects as Knob FX. It doesn't load instruments and it has no plugin screen, so you play each effect with the three knobs, plus three more controls while you hold SHIFT.</div>
+    <details ${S.q ? '' : 'open'}><summary>How to install</summary>${SAMPLE_STEPS}</details><div class="muted">${SAMPLE_NOTE}</div></div>`;
+  if (ready.length) html += `<div class="section-h">KNOBS READY · ${ready.length}</div><div class="grid">${ready.map(sampleCard).join('')}</div>`;
+  if (bare.length) html += `<div class="section-h">KNOBS NOT NAMED YET · ${bare.length}</div>
+    <div class="box muted" style="margin-bottom:16px">Built for the same processor, but not laid out for the MPC Sample yet. The knobs reach only the first few controls, and their names on the screen are missing or wrong.</div>
+    <div class="grid">${bare.map(sampleCard).join('')}</div>`;
+  if (apps.length) html += `<div class="section-h">MAKE SAMPLES FOR IT · ${apps.length}</div>
+    <div class="box muted" style="margin-bottom:16px">Chop a sample on your phone or tablet, export the chops as WAVs, and copy them to the MPC Sample's microSD card.</div>
+    <div class="grid">${apps.map(androidCard).join('')}</div>`;
+  $('#content').innerHTML = html || `<div class="loader"><img src="assets/rabbit-glitch.jpg" alt=""><div>Nothing here.</div></div>`;
+}
+function sampleBox(p) {
+  const s = p.mpcSample; if (!s) return '';
+  return `<div class="box"><h4>On the MPC Sample</h4><div class="muted">${sampleLine(s)}${s.ready ? '' : `${s.params ? '<br>' : ''}The knobs reach only the first few controls, and their names on the screen are missing or wrong.`}<br>Needs firmware 1.4. Not tried on an MPC Sample yet. Install steps are in the <a href="#mpc-sample">MPC Sample tab</a>.</div></div>`;
+}
 /* catalog.launchers: tiles for the MPC's mode menu (MPC OS 3.11), plain downloads too. Shown next to the Plugin Store. */
 const launchers = () => S.cat.launchers || [];
 const launcherById = id => launchers().find(l => l.id === id);
@@ -889,7 +934,7 @@ function card(p) {
       <div class="foot"><span class="price ${(!p.price || p.price === 'free') ? 'free' : ''}">${st.s === 'soon' ? '' : esc(priceLabel(p))}</span>${actionBtn(p)}</div>
     </div></article>`;
 }
-const TABS = [['all', 'All'], ['instrument', 'Instruments'], ['effect', 'Effects'], ['skins', 'Skins'], ['presets', 'Preset packs'], ['apps', 'Windows & Android'], ['installed', 'On my drive'], ['updates', 'Updates'], ['soon', 'Coming soon']];
+const TABS = [['all', 'All'], ['instrument', 'Instruments'], ['effect', 'Effects'], ['sample', 'MPC Sample'], ['skins', 'Skins'], ['presets', 'Preset packs'], ['apps', 'Windows & Android'], ['installed', 'On my drive'], ['updates', 'Updates'], ['soon', 'Coming soon']];
 const packs = kind => (kind === 'skins' ? S.cat.skins : S.cat.presetPacks) || [];
 const packById = id => [...packs('skins'), ...packs('presets')].find(p => p.id === id);
 function packsFiltered(kind) {
@@ -911,9 +956,10 @@ function filtered(tab) {
 function render() {
   if (!S.cat) return;
   if (location.hash === '#contact') { updateDriveBtn(); return; }
-  $('#tabs').innerHTML = TABS.map(([k, l]) => { const n = k === 'apps' ? androidFiltered().length + windowsFiltered().length : (k === 'skins' || k === 'presets') ? packsFiltered(k).length : filtered(k).length; return (k === 'updates' && !n) ? '' : `<button data-tab="${k}" class="${S.tab === k ? 'on' : ''}">${esc(l)}<span class="n">${n}</span></button>`; }).join('');
+  $('#tabs').innerHTML = TABS.map(([k, l]) => { const n = k === 'sample' ? sampleFiltered().length + sampleApps().length : k === 'apps' ? androidFiltered().length + windowsFiltered().length : (k === 'skins' || k === 'presets') ? packsFiltered(k).length : filtered(k).length; return (k === 'updates' && !n) ? '' : `<button data-tab="${k}" class="${S.tab === k ? 'on' : ''}">${esc(l)}<span class="n">${n}</span></button>`; }).join('');
   if (S.tab === 'skins' || S.tab === 'presets') { renderPacks(S.tab); updateDriveBtn(); return; }
   if (S.tab === 'apps') { renderApps(); updateDriveBtn(); return; }
+  if (S.tab === 'sample') { renderSample(); updateDriveBtn(); return; }
   const list = filtered(S.tab);
   let html = '';
   if (S.tab === 'all' && !S.q) {
@@ -952,7 +998,7 @@ const BUILD_NAMES = { 'mpc-arm32': 'MPC Gen 1 (32-bit)', 'mpc-arm64': 'MPC Gen 2
 function openProduct(id) {
   const p = byId(id); if (!p) return;
   const st = stateOf(p), imgs = p.images && p.images.length ? p.images : (p.tile ? [p.tile] : []);
-  const builds = Object.entries(BUILD_NAMES).filter(([k]) => (p.builds || []).includes(k)).map(([k, v]) => `<span class="bd">${v}</span>`).join('') + ((p.builds || []).some(b => !b.startsWith('mpc')) ? '' : `${windowsOf(p.id) ? '' : '<span class="muted" style="font-size:12px;align-self:center">MPC standalone only</span>'}`) + (windowsOf(p.id) ? '<span class="bd">Windows DAWs</span>' : '');
+  const builds = Object.entries(BUILD_NAMES).filter(([k]) => (p.builds || []).includes(k)).map(([k, v]) => `<span class="bd">${v}</span>`).join('') + ((p.builds || []).some(b => !b.startsWith('mpc')) ? '' : `${windowsOf(p.id) ? '' : '<span class="muted" style="font-size:12px;align-self:center">MPC standalone only</span>'}`) + (p.mpcSample ? '<span class="bd">MPC Sample</span>' : '') + (windowsOf(p.id) ? '<span class="bd">Windows DAWs</span>' : '');
   $('#product').innerHTML = `<button class="iconbtn x" data-close>✕</button>
    <div class="pp">
     <div class="gal"><div class="main"><img id="gmain" src="${esc(url(imgs[0] || ''))}" alt=""></div>
@@ -965,6 +1011,7 @@ function openProduct(id) {
         <dt>Size</dt><dd>${fmtMB(p.download.size)}</dd><dt>Price</dt><dd>${esc(priceLabel(p))}</dd>
         ${p.released ? `<dt>Released</dt><dd>${esc(p.released)}</dd>` : ''}<dt>Folder</dt><dd class="pathline">VST2 Plugins/${esc(p.folder)}</dd></dl>
         <div><div class="muted" style="margin-bottom:6px">Runs on</div><div class="builds">${builds}</div></div>` : `<div class="box muted">In the lab: this one is built for the MPC but not packaged for the store yet. Check back soon.</div>`}
+      ${sampleBox(p)}
       ${windowsBox(p)}
       ${p.changelog ? `<div class="box"><h4>What's new</h4><div class="muted">${esc(p.changelog)}</div></div>` : ''}
       ${p.tags && p.tags.length ? `<div class="chips">${p.tags.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}
@@ -1024,7 +1071,8 @@ function openGuide(which) {
         <li>Put the MPC's USB stick or SD card in this computer, press <b>Connect MPC drive</b> and pick the drive's top folder.</li>
         <li>Press <b>Install</b> on the plugins you want. They go in <code>VST2 Plugins</code>.</li>
         <li>Eject the drive, plug it into the MPC, add a track and pick the plugin from <b>External Plugins</b>.</li></ol>
-        <div class="muted">Instruments don't load on the MPC Sample (it takes effects only).</div></div>
+        </div>
+      <div class="box"><h4>MPC Sample (effects only)</h4>${SAMPLE_STEPS}</div>
       <div class="box"><h4>MPC desktop software (3.10.2+)</h4><ol>
         <li>Connect the folder <code>Documents/MPC 3</code> (the store makes <code>VST2 Plugins</code> in it).</li>
         <li>Install plugins that show <b>MPC desktop</b> under “Runs on”.</li>
@@ -1069,6 +1117,7 @@ function showContact() {
 function route() {
   if (!S.cat) return;
   if (location.hash === '#contact') return showContact();
+  if (location.hash === '#mpc-sample') { S.tab = 'sample'; closeLayers(); }
   $('#hero').style.display = ''; document.querySelector('.bar').style.display = ''; render();
 }
 window.addEventListener('hashchange', route);
@@ -1152,7 +1201,7 @@ document.addEventListener('click', async e => {
   if (t.hasAttribute('data-stop')) { e.stopPropagation(); return; }
   if (t.dataset.close !== undefined && t.hasAttribute('data-close')) return closeLayers();
   if (t.dataset.fb) { e.preventDefault(); e.stopPropagation(); closeLayers(); return openFeedback(t.dataset.fb, t.dataset.id); }
-  if (t.dataset.tab) { S.tab = t.dataset.tab; return render(); }
+  if (t.dataset.tab) { S.tab = t.dataset.tab; if (location.hash === '#mpc-sample') history.replaceState(null, '', location.pathname + location.search); return render(); }
   if (t.dataset.g) { $('#gmain').src = t.src; document.querySelectorAll('.thumbs img').forEach(x => x.classList.toggle('on', x === t)); return; }
   if (t.dataset.native) { await useNativePath(t.dataset.native); return; }
   const a = t.dataset.act;

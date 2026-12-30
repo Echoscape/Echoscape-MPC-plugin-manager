@@ -154,7 +154,20 @@
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic",
-   "badge": "UPDATED"
+   "badge": "UPDATED",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Hype",
+     "Candy",
+     "FX Mix"
+    ],
+    "shiftKnobs": [
+     "Build",
+     "Phrase",
+     "Volume"
+    ]
+   }
   },
   {
    "id": "fatal-error",
@@ -192,7 +205,10 @@
     "plugins/fatal-error/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": false
+   }
   },
   {
    "id": "ghost-echoes",
@@ -230,7 +246,10 @@
     "plugins/ghost-echoes/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": false
+   }
   },
   {
    "id": "seedbank",
@@ -314,7 +333,16 @@
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic",
-   "source": "https://github.com/Echoscape/PIXEL-POP-MPC-VST"
+   "source": "https://github.com/Echoscape/PIXEL-POP-MPC-VST",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Mix",
+     "Swing",
+     "Volume"
+    ],
+    "shiftKnobs": []
+   }
   },
   {
    "id": "glaze",
@@ -354,7 +382,20 @@
     "plugins/glaze/shot5.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Effect",
+     "Macro 1",
+     "Macro 2"
+    ],
+    "shiftKnobs": [
+     "Mode",
+     "Engine",
+     "Macro 3"
+    ]
+   }
   },
   {
    "id": "capsule",
@@ -394,7 +435,20 @@
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic",
-   "source": "https://github.com/Echoscape/CAPSULE-MPC-VST"
+   "source": "https://github.com/Echoscape/CAPSULE-MPC-VST",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Mix",
+     "X Morph",
+     "Y Morph"
+    ],
+    "shiftKnobs": [
+     "Master",
+     "Width",
+     "A Decay"
+    ]
+   }
   },
   {
    "id": "series-9",
@@ -435,7 +489,20 @@
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic",
    "badge": "NEW",
-   "source": "https://github.com/Echoscape/SERIES-9-MPC-VST"
+   "source": "https://github.com/Echoscape/SERIES-9-MPC-VST",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Effect",
+     "Mod",
+     "Ctrl"
+    ],
+    "shiftKnobs": [
+     "Voice",
+     "Engine",
+     "Dry"
+    ]
+   }
   },
   {
    "id": "akiba",
@@ -476,7 +543,18 @@
     "plugins/akiba/shot6.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": false,
+    "params": [
+     "Preset",
+     "Animate",
+     "Randomize",
+     "Dice Seq",
+     "New Rack",
+     "Clear Mod"
+    ]
+   }
   },
   {
    "id": "constellation",
@@ -564,7 +642,10 @@
     "plugins/contour/shot2.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": false
+   }
   },
   {
    "id": "loop-shifter",
@@ -645,7 +726,20 @@
     "plugins/glitch-grid/shot1.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Mix",
+     "Pattern",
+     "Chaos"
+    ],
+    "shiftKnobs": [
+     "Swing",
+     "Loop Len",
+     "Gain"
+    ]
+   }
   },
   {
    "id": "alloy",
@@ -1632,7 +1726,20 @@
     "plugins/glee-club/shot4.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Blend",
+     "Interval",
+     "Mix"
+    ],
+    "shiftKnobs": [
+     "Key",
+     "Style",
+     "Space"
+    ]
+   }
   },
   {
    "id": "subspace",
@@ -1672,7 +1779,20 @@
     "plugins/subspace/shot4.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Bass",
+     "Style",
+     "Vary"
+    ],
+    "shiftKnobs": [
+     "Engine",
+     "Low Cut",
+     "Dry"
+    ]
+   }
   },
   {
    "id": "altiverse",
@@ -1711,7 +1831,20 @@
     "plugins/altiverse/shot2.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Patch",
+     "Knob 1",
+     "Output"
+    ],
+    "shiftKnobs": [
+     "Pedal",
+     "Effect",
+     "Knob 2"
+    ]
+   }
   },
   {
    "id": "multiverse",
@@ -1750,7 +1883,18 @@
     "plugins/multiverse/shot4.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": false,
+    "params": [
+     "Input",
+     "Output",
+     "Slot 1 Effect",
+     "Slot 1 On",
+     "S1 K1",
+     "S1 K2"
+    ]
+   }
   },
   {
    "id": "eras-1960s",
@@ -1790,7 +1934,16 @@
     "plugins/eras-1960s/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Drive",
+     "Mix",
+     "Volume"
+    ],
+    "shiftKnobs": []
+   }
   },
   {
    "id": "eras-1970s",
@@ -1830,7 +1983,16 @@
     "plugins/eras-1970s/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Drive",
+     "Mix",
+     "Volume"
+    ],
+    "shiftKnobs": []
+   }
   },
   {
    "id": "eras-1980s",
@@ -1870,7 +2032,16 @@
     "plugins/eras-1980s/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Drive",
+     "Mix",
+     "Volume"
+    ],
+    "shiftKnobs": []
+   }
   },
   {
    "id": "eras-1990s",
@@ -1910,7 +2081,16 @@
     "plugins/eras-1990s/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Drive",
+     "Mix",
+     "Volume"
+    ],
+    "shiftKnobs": []
+   }
   },
   {
    "id": "eras-2000s",
@@ -1950,7 +2130,16 @@
     "plugins/eras-2000s/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Drive",
+     "Mix",
+     "Volume"
+    ],
+    "shiftKnobs": []
+   }
   },
   {
    "id": "eras-2010s",
@@ -1990,7 +2179,16 @@
     "plugins/eras-2010s/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Drive",
+     "Mix",
+     "Volume"
+    ],
+    "shiftKnobs": []
+   }
   },
   {
    "id": "eras-2020s",
@@ -2030,7 +2228,16 @@
     "plugins/eras-2020s/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Drive",
+     "Mix",
+     "Volume"
+    ],
+    "shiftKnobs": []
+   }
   },
   {
    "id": "model-6",
@@ -2069,7 +2276,20 @@
     "plugins/model-6/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Drive",
+     "Reverb",
+     "Echo"
+    ],
+    "shiftKnobs": [
+     "Amp",
+     "Repeats",
+     "Volume"
+    ]
+   }
   },
   {
    "id": "shoegaze-board",
@@ -2108,7 +2328,20 @@
     "plugins/shoegaze-board/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Bloom",
+     "Oil Mix",
+     "Star Mix"
+    ],
+    "shiftKnobs": [
+     "Decay",
+     "Feedback",
+     "Volume"
+    ]
+   }
   },
   {
    "id": "meltdown",
@@ -2151,7 +2384,20 @@
     "plugins/meltdown/shot6.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Macro 1",
+     "Macro 2",
+     "S1 Heat"
+    ],
+    "shiftKnobs": [
+     "XY Strip",
+     "Dry/Wet",
+     "Preset"
+    ]
+   }
   },
   {
    "id": "meltdown-classic",
@@ -2190,7 +2436,18 @@
     "plugins/meltdown-classic/shot4.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": false,
+    "params": [
+     "Output",
+     "Mix",
+     "Auto Mix",
+     "Drive",
+     "Shape A",
+     "Shape B"
+    ]
+   }
   },
   {
    "id": "rift",
@@ -2233,7 +2490,20 @@
     "plugins/rift/shot6.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Macro 1",
+     "Macro 2",
+     "Grains"
+    ],
+    "shiftKnobs": [
+     "XY Strip",
+     "Dry/Wet",
+     "Preset"
+    ]
+   }
   },
   {
    "id": "cosmos-grain",
@@ -2276,7 +2546,15 @@
     "plugins/cosmos-grain/shot6.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": false,
+    "params": [
+     "Mix",
+     "Gain",
+     "Buffer"
+    ]
+   }
   },
   {
    "id": "grain-ghost",
@@ -2317,7 +2595,15 @@
     "plugins/grain-ghost/shot6.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": false,
+    "params": [
+     "Mode",
+     "Record",
+     "Rec Length"
+    ]
+   }
   },
   {
    "id": "stutter-pop",
@@ -2356,7 +2642,20 @@
     "plugins/stutter-pop/shot2.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Gesture",
+     "Morph X",
+     "Morph Y"
+    ],
+    "shiftKnobs": [
+     "Bank",
+     "Intens",
+     "Mix"
+    ]
+   }
   },
   {
    "id": "glitter-bomb",
@@ -2399,7 +2698,18 @@
     "plugins/glitter-bomb/shot6.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": false,
+    "params": [
+     "Output",
+     "Bank",
+     "Program",
+     "Scene",
+     "Master Mix",
+     "Master Pan"
+    ]
+   }
   },
   {
    "id": "loop-kaiten",
@@ -2442,7 +2752,20 @@
     "plugins/loop-kaiten/shot6.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Mix",
+     "Chaos",
+     "Loop Amt"
+    ],
+    "shiftKnobs": [
+     "Swing",
+     "Length",
+     "Gain"
+    ]
+   }
   },
   {
    "id": "overdrive-kizuna",
@@ -2485,7 +2808,20 @@
     "plugins/overdrive-kizuna/shot6.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Dictator",
+     "Knob 1",
+     "Dry/Wet"
+    ],
+    "shiftKnobs": [
+     "Knob 2",
+     "Knob 3",
+     "Gain"
+    ]
+   }
   },
   {
    "id": "prism-shift",
@@ -2528,7 +2864,15 @@
     "plugins/prism-shift/shot5.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": false,
+    "params": [
+     "Mix",
+     "Input",
+     "Output"
+    ]
+   }
   },
   {
    "id": "spectra-phase",
@@ -2565,7 +2909,10 @@
     "plugins/spectra-phase/shot2.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": false
+   }
   },
   {
    "id": "spectra-resynth",
@@ -2602,7 +2949,10 @@
     "plugins/spectra-resynth/shot2.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": false
+   }
   },
   {
    "id": "spectra-shape",
@@ -2639,7 +2989,10 @@
     "plugins/spectra-shape/shot2.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": false
+   }
   },
   {
    "id": "spectra-verb",
@@ -2676,7 +3029,10 @@
     "plugins/spectra-verb/shot2.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": false
+   }
   },
   {
    "id": "warp-zone",
@@ -2719,7 +3075,20 @@
     "plugins/warp-zone/shot6.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Amount",
+     "Dry/Wet",
+     "Mode"
+    ],
+    "shiftKnobs": [
+     "XY Strip",
+     "Range Hi",
+     "Preset"
+    ]
+   }
   },
   {
    "id": "infinite-warp",
@@ -2755,7 +3124,18 @@
     "plugins/infinite-warp/shot1.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": false,
+    "params": [
+     "Output",
+     "Warp",
+     "Recipe",
+     "Length",
+     "Shape",
+     "Mix"
+    ]
+   }
   },
   {
    "id": "lift-off",
@@ -2792,7 +3172,20 @@
     "plugins/lift-off/shot2.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Lift",
+     "Filter",
+     "Mix"
+    ],
+    "shiftKnobs": [
+     "Gate",
+     "Reverb",
+     "Noise"
+    ]
+   }
   },
   {
    "id": "sugar-rush",
@@ -2829,7 +3222,20 @@
     "plugins/sugar-rush/shot2.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Effect",
+     "Speed",
+     "Mix"
+    ],
+    "shiftKnobs": [
+     "Mode",
+     "Quant",
+     "Output"
+    ]
+   }
   },
   {
    "id": "aesthetica",
@@ -2866,7 +3272,10 @@
     "plugins/aesthetica/shot2.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": false
+   }
   },
   {
    "id": "mall-verb",
@@ -2903,7 +3312,18 @@
     "plugins/mall-verb/shot2.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": false,
+    "params": [
+     "Output",
+     "Effect",
+     "Mode",
+     "Mix",
+     "Room",
+     "Hall"
+    ]
+   }
   },
   {
    "id": "mixtape-95",
@@ -2940,7 +3360,18 @@
     "plugins/mixtape-95/shot2.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": false,
+    "params": [
+     "Output",
+     "Effect",
+     "Mode",
+     "Mix",
+     "Widen",
+     "Narrow"
+    ]
+   }
   },
   {
    "id": "vox-2000",
@@ -2976,7 +3407,18 @@
     "plugins/vox-2000/shot1.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": false,
+    "params": [
+     "Output",
+     "Comp",
+     "Enhance",
+     "Brighten",
+     "De-Ess",
+     "Push"
+    ]
+   }
   },
   {
    "id": "aurora-vox",
@@ -3020,7 +3462,20 @@
     "plugins/aurora-vox/shot6.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Preset",
+     "Blend",
+     "Formant"
+    ],
+    "shiftKnobs": [
+     "Key",
+     "Scale",
+     "Mix"
+    ]
+   }
   },
   {
    "id": "colorwheel",
@@ -3060,7 +3515,20 @@
     "plugins/colorwheel/shot5.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Color",
+     "Octave",
+     "Output"
+    ],
+    "shiftKnobs": [
+     "Preset",
+     "Key",
+     "Scale"
+    ]
+   }
   },
   {
    "id": "static-shock",
@@ -3098,7 +3566,18 @@
     "plugins/static-shock/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": false,
+    "params": [
+     "Output",
+     "Mix",
+     "Wet Only",
+     "Root",
+     "Octave",
+     "Scale"
+    ]
+   }
   },
   {
    "id": "brain-freeze",
@@ -3136,7 +3615,18 @@
     "plugins/brain-freeze/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": false,
+    "params": [
+     "Output",
+     "Freeze",
+     "Trigger",
+     "Hold",
+     "Buffers",
+     "Gap"
+    ]
+   }
   },
   {
    "id": "recoil",
@@ -3179,7 +3669,18 @@
     "plugins/recoil/shot5.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": false,
+    "params": [
+     "Output",
+     "Bypass",
+     "Lookahead",
+     "Trigger",
+     "Algorithm",
+     "Threshold"
+    ]
+   }
   },
   {
    "id": "abyss",
@@ -3217,7 +3718,18 @@
     "plugins/abyss/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": false,
+    "params": [
+     "Output",
+     "Out Mode",
+     "Mono Below",
+     "Dry",
+     "Sub Mix",
+     "Sub 1 Oct"
+    ]
+   }
   },
   {
    "id": "squeaky-clean",
@@ -3255,7 +3767,18 @@
     "plugins/squeaky-clean/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": false,
+    "params": [
+     "Output",
+     "Mode",
+     "Threshold",
+     "Range",
+     "Release",
+     "Hold"
+    ]
+   }
   },
   {
    "id": "bloom",
@@ -3293,7 +3816,20 @@
     "plugins/bloom/shot1.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Bloom X",
+     "Bloom Y",
+     "Mix"
+    ],
+    "shiftKnobs": [
+     "Input",
+     "Output",
+     "Layer A"
+    ]
+   }
   },
   {
    "id": "guitar2synth",
@@ -3340,7 +3876,20 @@
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic",
    "badge": "NEW",
-   "source": "https://github.com/Echoscape/GUITAR2SYNTH-MPC-VST"
+   "source": "https://github.com/Echoscape/GUITAR2SYNTH-MPC-VST",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Cutoff",
+     "Synth",
+     "Guitar"
+    ],
+    "shiftKnobs": [
+     "Env Amt",
+     "Delay",
+     "Reverb"
+    ]
+   }
   }
  ],
  "skins": [
