@@ -6,12 +6,12 @@
 
 ## Downloads
 
-### Plugin Store 1.1.2: one zip per platform
+### Plugin Store 1.1.3: one zip per platform
 
 | File | For |
 |---|---|
-| [Plugin-Store-1.1.2-MPC-Gen1.zip](mpc-plugin/release/Plugin-Store-1.1.2-MPC-Gen1.zip) | MPC standalone, 32-bit models (Live, Live II, One, X, Key 61, Force) |
-| [Plugin-Store-1.1.2-MPC-Gen2.zip](mpc-plugin/release/Plugin-Store-1.1.2-MPC-Gen2.zip) | MPC standalone, 64-bit models (Live 3, One gen2 and newer) |
+| [Plugin-Store-1.1.3-MPC-Gen1.zip](mpc-plugin/release/Plugin-Store-1.1.3-MPC-Gen1.zip) | MPC standalone, 32-bit models (Live, Live II, One, X, Key 61, Force) |
+| [Plugin-Store-1.1.3-MPC-Gen2.zip](mpc-plugin/release/Plugin-Store-1.1.3-MPC-Gen2.zip) | MPC standalone, 64-bit models (Live 3, One gen2 and newer) |
 
 Each zip has an INSTALL.txt. Not sure which MPC zip you need? Install from the ECHOSCAPE Plugin Store, which works on every model.
 
@@ -81,12 +81,13 @@ The store has two more tabs: **Skins** (ECHOSCAPE reskins of the MPC's own instr
   *NOT FOUND*; a folder the MPC won't let plugins write to shows *READ-ONLY* (install that skin from a computer).
   *INSTALL* needs a second tap after the backup warning.
 - Either way, the first install also copies every factory file the skin replaces into
-  `Plugin Skins - factory backup` inside the instrument folder (later installs never overwrite that copy).
+  `Plugin Skins - factory backup` inside the instrument folder (later installs only add files that copy doesn't have yet).
   **Restore factory skin** / **RESTORE** copies them back and deletes the files the skin added.
 
 **Style skins** (Cartoon, Sakura, Neon, Glitch, Street Stencil) are catalog entries with a `style`. The site shows one card
 per instrument or effect with its styles as buttons; changing style there puts the factory files back first and adds
-any newly replaced file to the backup. On the MPC, tap **RESTORE** before installing another style. The zips and
+any newly replaced file to the backup. The MPC's store does the same since 1.1.3; with
+older versions tap **RESTORE** before installing another style. The zips and
 pictures live in [MPC---Skin-Collection](https://github.com/Echoscape/MPC---Skin-Collection) under `styles/`, so this site
 stays small. Publish that repo first, then run `python3 tools/build_styles.py <its folder>`.
 
@@ -139,7 +140,7 @@ plugins can be installed straight over the MPC's Wi-Fi, with no computer.
 
 ![Plugin Store on the MPC touch screen](mpc-plugin/screens/discover.png)
 
-- Download [`plugin-store-1.1.2-mpc.zip`](mpc-plugin/release/plugin-store-1.1.2-mpc.zip)
+- Download [`plugin-store-1.1.3-mpc.zip`](mpc-plugin/release/plugin-store-1.1.3-mpc.zip)
   and copy its `ECHOSCAPE - VST - Plugin Store` folder into `VST2 Plugins` on the MPC drive.
 - Turn on third-party plugins (Preferences > Enhancements), restart, and load
   **Plugin Store** as an insert effect on any track (audio passes through untouched).

@@ -7,7 +7,7 @@
 set -e
 cd "$(dirname "$0")"
 ZIG=${ZIG:-zig}
-VERSION=1.1.2
+VERSION=1.1.3
 OUT="dist/ECHOSCAPE - VST - Plugin Store"
 CATALOG=${CATALOG:-../catalog.json}; TILES=${TILES:-../plugins}
 [ -d third_party/mbedtls/library ] || {
@@ -27,7 +27,7 @@ build() {   # $1 target  $2 cpu  $3 output name
     [ "$o" -nt "$f" ] || $ZIG cc -target "$1" -mcpu="$2" -O2 -fPIC -ffunction-sections -fdata-sections -Ithird_party/mbedtls/include -c "$f" -o "$o"
   done
   $ZIG cc -target "$1" -mcpu="$2" -O2 -fPIC -c third_party/puff/puff.c -o "$obj/puff.o"
-  $ZIG c++ -target "$1" -mcpu="$2" -std=c++17 -O2 -fPIC -shared -fvisibility=hidden -fvisibility-inlines-hidden \
+  $ZIG c++ -target "$1" -mcpu="$2" -std=c++17 -O2 -D_FILE_OFFSET_BITS=64 -fPIC -shared -fvisibility=hidden -fvisibility-inlines-hidden \
     -ffunction-sections -fdata-sections -Iframework -Isrc -Ithird_party/puff -Ithird_party/mbedtls/include \
     src/PluginStore.cpp "$obj"/*.o -o "$OUT/VST/$3" \
     -Wl,--gc-sections -Wl,-s -Wl,--version-script=exports.map -pthread
