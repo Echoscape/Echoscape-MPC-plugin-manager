@@ -953,25 +953,27 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Chrome Horizon",
    "download": {
-    "url": "plugins/chrome-horizon/chrome-horizon-1.0.0-mpc.zip",
-    "size": 1183502,
-    "sha256": "26b136b0b643de859da84456cf998578dab7fc180fdf547459185d26fb7dd78f",
-    "files": 35
+    "url": "plugins/chrome-horizon/chrome-horizon-1.1.0-mpc.zip",
+    "size": 16406602,
+    "sha256": "2365e6ff2d8cef1f5a4a8555db8b634a38c4acc1a6017d0cacb008b5b9ccf2f7",
+    "files": 168
    },
    "builds": [
     "mpc-arm32",
     "mpc-arm64"
    ],
-   "userData": [],
+   "userData": [
+    "Content"
+   ],
    "name": "Chrome Horizon",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.1.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "EztM",
-   "summary": "A 4-voice synth with filter, envelopes, LFOs, arpeggiator, step gate and effects, on a synthwave skin.",
+   "summary": "A 4-voice synth with 18 built-in sounds, drawn as chrome sculptures over a sunset sea. Drag the sun to move the filter, shape the arpeggio as a skyline and the gate as bars, then add effects.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.1.0: a completely new interface with 13 pages and an arrow to step through the sounds. It replaces the screen parts that probably kept the old interface from showing on the MPC. New: MPCe pad corners (Grit, Octave up, Darker, Wobble), off until you turn them on (MPC Live III and XL, with MPE on for the track), and six mod cables. The built-in sounds and existing projects sound the same.",
    "tile": "plugins/chrome-horizon/tile.png",
    "images": [
     "plugins/chrome-horizon/shot1.jpg",

@@ -431,14 +431,17 @@
         "synth",
         "synthwave"
       ],
-      "screens": [
-        "HORIZON",
-        "VOICE",
-        "FILTER",
-        "LFO"
+      "images": [
+        "docs/images/horizon.png",
+        "docs/images/sound.png",
+        "docs/images/sun.png",
+        "docs/images/pads.png",
+        "docs/images/cables.png",
+        "docs/images/arp.png"
       ],
-      "summary": "A 4-voice synth with filter, envelopes, LFOs, arpeggiator, step gate and effects, on a synthwave skin.",
-      "released": "2026-12-25"
+      "summary": "A 4-voice synth with 18 built-in sounds, drawn as chrome sculptures over a sunset sea. Drag the sun to move the filter, shape the arpeggio as a skyline and the gate as bars, then add effects.",
+      "released": "2026-12-25",
+      "changelog": "1.1.0: a completely new interface with 13 pages and an arrow to step through the sounds. It replaces the screen parts that probably kept the old interface from showing on the MPC. New: MPCe pad corners (Grit, Octave up, Darker, Wobble), off until you turn them on (MPC Live III and XL, with MPE on for the track), and six mod cables. The built-in sounds and existing projects sound the same."
     },
     {
       "id": "neon-foundry",
