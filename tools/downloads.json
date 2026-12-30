@@ -392,14 +392,15 @@
   {
    "id": "chop-lab-android",
    "name": "Chop Lab",
-   "version": "2.8.0",
-   "apk": "chop-lab-release/ChopLab-2.8.0.apk",
+   "version": "2.9.0",
+   "apk": "chop-lab-release/ChopLab-2.9.0.apk",
    "requires": "Android 6.0 or later",
    "repo": "Echoscape/MPC-Chop-Lab",
    "released": "2026-12-30",
    "summary": "The sample chopper as a phone and tablet app: import or record audio, detect tempo and key, chop it to pads, build drums with your own sounds, and export WAVs, MPC programs and MIDI.",
-   "changelog": "2.8: the Breaks page, a third channel for drum breaks. Load a break or start from 8 built-in ones, cut it, flip it with 18 presets and play it with the chops and the drum machine. The export now writes MIDI for every chop and drum pattern and for the song. 2.7.1: recipes that cut on transients now use their own sensitivity; in 2.7 they always cut at maximum. 2.7: type or nudge each chop's start time (±1 s and a fine step), and Recipes: 2,100 ways to cut and flip a sample in 21 packs, with Surprise me. 2.6: Freesound search on the Find page, and every loop keeps its credit (CREDITS.txt in the export). 2.5: touch and controller mode for Windows handhelds. 2.4: every effect is on the FX tab, and can go on a pad, a bank, a selection or the whole sample. Import your own drum sounds, one at a time or as a whole kit. Drum program export includes all 9 drums. 2.3: handheld mode for the ANBERNIC RG Rotate.",
+   "changelog": "2.9: a separate audio editor before chopping. Crop, cut, fade, trim or normalize the sample, print it to WAV, and undo any step; recipes and presets can't undo your edits any more. The loop and the chops no longer play at the same time, and songs now play each pattern's rolls and step pitches. 2.8: the Breaks page, a third channel for drum breaks. Load a break or start from 8 built-in ones, cut it, flip it with 18 presets and play it with the chops and the drum machine. The export now writes MIDI for every chop and drum pattern and for the song. 2.7.1: recipes that cut on transients now use their own sensitivity; in 2.7 they always cut at maximum. 2.7: type or nudge each chop's start time (±1 s and a fine step), and Recipes: 2,100 ways to cut and flip a sample in 21 packs, with Surprise me. 2.6: Freesound search on the Find page, and every loop keeps its credit (CREDITS.txt in the export). 2.5: touch and controller mode for Windows handhelds. 2.4: every effect is on the FX tab, and can go on a pad, a bank, a selection or the whole sample. Import your own drum sounds, one at a time or as a whole kit. Drum program export includes all 9 drums. 2.3: handheld mode for the ANBERNIC RG Rotate.",
    "images": [
+    "MPC-Chop-Lab/docs/images/audio.png",
     "MPC-Chop-Lab/docs/images/chop.png",
     "MPC-Chop-Lab/docs/images/fx.png",
     "MPC-Chop-Lab/docs/images/drums.png",

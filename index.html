@@ -1144,7 +1144,7 @@ window.addEventListener('dragover', e => e.preventDefault());
 window.addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer && e.dataTransfer.files[0]; if (f && /\.zip$/i.test(f.name)) installZipFile(f); });
 
 (async function boot() {
-  startMarquee('ECHOSCAPE · MPC PLUGIN STORE · CHOP LAB 2.8 IS OUT · INSTALL STRAIGHT TO YOUR DRIVE · ');
+  startMarquee('ECHOSCAPE · MPC PLUGIN STORE · CHOP LAB 2.9 IS OUT · INSTALL STRAIGHT TO YOUR DRIVE · ');
   try { await loadCatalog(); } catch (e) { $('#content').innerHTML = `<div class="loader"><img src="assets/rabbit-glitch.jpg" alt=""><div>${esc(e.message)}</div></div>`; return; }
   const s = S.cat.store || {};
   $('#links').innerHTML = `<a href="#contact">Contact (QR)</a><a href="#" data-fb="bug">Report a bug</a><a href="#" data-fb="feedback">Feedback</a>` + [['Website', s.website], ['Bandcamp', s.bandcamp], ['Ko-fi', s.kofi], ['GitHub', s.github]].filter(x => x[1]).map(([l, h]) => `<a href="${esc(h)}" target="_blank" rel="noopener">${l}</a>`).join('');
