@@ -4,11 +4,11 @@
     {
       "id": "presets-flavor-pro",
       "name": "Flavor Pro Banks",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "for": "Flavor Pro",
       "instrument": "Flavor Pro",
       "vendor": "AIR Music Technology",
-      "summary": "50 ECHOSCAPE presets for Flavor Pro in 5 banks with cover art: 80s Cassette, Chiptune Crush, Hyperpop Glitch, Slushwave Haze, Vaporwave Tape. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+      "summary": "80 ECHOSCAPE presets for Flavor Pro in 8 banks with cover art: 80s Cassette, Boom Bap Dust, Chiptune Crush, Dream Pop, Hyperpop Glitch, Pixel Rave, Slushwave Haze, Vaporwave Tape. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
       "source": "ECHOSCAPE-MPC-PRESETS/AIR Music Technology - MPC - AIR Flavor Pro/Preset Banks",
       "target": {
         "mode": "folder",
@@ -24,11 +24,11 @@
     {
       "id": "presets-sprite",
       "name": "Sprite Banks",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "for": "Sprite",
       "instrument": "Sprite",
       "vendor": "AIR Music Technology",
-      "summary": "76 ECHOSCAPE presets for Sprite in 6 banks with cover art: Arcade Arps, Future R&B, Hyperpop, K-Pop, PlugnB, Slushwave. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+      "summary": "124 ECHOSCAPE presets for Sprite in 10 banks with cover art: Arcade Arps, Digital Sky, Dream Pop, Drum Smash, Future R&B, Hyperpop, K-Pop, Pixel Rave, PlugnB, Slushwave. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
       "source": "ECHOSCAPE-MPC-PRESETS/AIR Music Technology - MPC - AIR Sprite/Preset Banks",
       "target": {
         "mode": "folder",
@@ -38,6 +38,46 @@
       "tags": [
         "presets",
         "sprite"
+      ],
+      "repo": "Echoscape/ECHOSCAPE-MPC-PRESETS"
+    },
+    {
+      "id": "presets-ether",
+      "name": "Ether Banks",
+      "version": "1.0.0",
+      "for": "Ether",
+      "instrument": "Ether",
+      "vendor": "AIR Music Technology",
+      "summary": "48 ECHOSCAPE presets for Ether in 4 banks with cover art: Digital Sky, Dream Pop, Drum Smash, Pixel Rave. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+      "source": "ECHOSCAPE-MPC-PRESETS/AIR Music Technology - MPC - AIR Ether/Preset Banks",
+      "target": {
+        "mode": "folder",
+        "folder": "AIR Music Technology - MPC - AIR Ether",
+        "path": "Preset Banks"
+      },
+      "tags": [
+        "presets",
+        "ether"
+      ],
+      "repo": "Echoscape/ECHOSCAPE-MPC-PRESETS"
+    },
+    {
+      "id": "presets-flex-beat",
+      "name": "Flex Beat Banks",
+      "version": "1.0.0",
+      "for": "Flex Beat Player",
+      "instrument": "Flex Beat Player",
+      "vendor": "Akai Professional",
+      "summary": "90 beat patterns for Flex Beat Player. Use Load Preset and open the folder ECHOSCAPE Flex Beat Banks on your drive. 6 banks of 15 patterns: Boom Bap Dust, Chop Machine, Digital Sky, Dream Pop, Drum Smash, Pixel Rave. Loading a bank replaces the 16 pads in that Flex Beat Player.",
+      "source": "ECHOSCAPE-MPC-PRESETS/Akai Professional - MPC - Flex Beat Player/Copy to drive",
+      "target": {
+        "mode": "drive",
+        "path": ""
+      },
+      "tags": [
+        "presets",
+        "flex beat",
+        "patterns"
       ],
       "repo": "Echoscape/ECHOSCAPE-MPC-PRESETS"
     },

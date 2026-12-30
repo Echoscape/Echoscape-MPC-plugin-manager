@@ -11,7 +11,7 @@
   "issues": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/issues",
   "feedbackEmail": "ThumperMusic86@gmail.com"
  },
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "plugins": [
   {
    "id": "chop-lab",
@@ -24,10 +24,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Chop Lab",
    "download": {
-    "url": "plugins/chop-lab/chop-lab-2.0.0-mpc.zip",
-    "size": 318806,
-    "sha256": "9d0d6c07730e58396588c8cc760bb32d76f39b886cc300e5323ee7a2d8ddc9f6",
-    "files": 6
+    "url": "plugins/chop-lab/chop-lab-2.7.0-mpc.zip",
+    "size": 545214,
+    "sha256": "ce4e1bc3afe236937c9d9beda167116675dbe610e485f2f616124b365f03052d",
+    "files": 18
    },
    "builds": [
     "mpc-arm32",
@@ -40,24 +40,25 @@
     "Content"
    ],
    "downloadFull": {
-    "url": "plugins/chop-lab/chop-lab-2.0.0-all.zip",
-    "size": 932363,
-    "sha256": "47f9d66fcc26fef599aa9f728bd9dc8a7f6d3dd1b1381e7529421a291369c11c",
-    "files": 13
+    "url": "plugins/chop-lab/chop-lab-2.7.0-all.zip",
+    "size": 1255831,
+    "sha256": "fcd25526947f1cf16ff5c9f3f7af2e4fb992f6c957049e907c6ebc8c29766f24",
+    "files": 25
    },
    "name": "Chop Lab",
    "manufacturer": "ECHOSCAPE",
-   "version": "2.0.0",
+   "version": "2.7.0",
    "kind": "instrument",
    "category": "Sampler",
    "uid": "EcCL",
    "summary": "Sample chopper: finds tempo, key and transients, chops a WAV across 8 banks of 16 pads, and flips the chops in time with the sequencer.",
-   "released": "2026-12-16",
-   "changelog": "2.0: new native plugin. Tempo, key and transient detection, 7 chop modes, 8 banks of 16 pads, Flip rearranger, lo-fi FX.",
+   "released": "2026-12-30",
+   "changelog": "2.7: edit where each chop starts, 2,100 Recipes in 21 packs (hold the Flip note to play one), and touch pages on the MPC screen: CHOP, RECIPES and SOUND. 2.0: new native plugin. Tempo, key and transient detection, 7 chop modes, 8 banks of 16 pads, Flip rearranger, lo-fi FX.",
    "tile": "plugins/chop-lab/tile.png",
    "images": [
     "plugins/chop-lab/shot1.jpg",
-    "plugins/chop-lab/shot2.jpg"
+    "plugins/chop-lab/shot2.jpg",
+    "plugins/chop-lab/shot3.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic",
@@ -952,25 +953,27 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Chrome Horizon",
    "download": {
-    "url": "plugins/chrome-horizon/chrome-horizon-1.0.0-mpc.zip",
-    "size": 1183502,
-    "sha256": "26b136b0b643de859da84456cf998578dab7fc180fdf547459185d26fb7dd78f",
-    "files": 35
+    "url": "plugins/chrome-horizon/chrome-horizon-1.1.0-mpc.zip",
+    "size": 16406602,
+    "sha256": "2365e6ff2d8cef1f5a4a8555db8b634a38c4acc1a6017d0cacb008b5b9ccf2f7",
+    "files": 168
    },
    "builds": [
     "mpc-arm32",
     "mpc-arm64"
    ],
-   "userData": [],
+   "userData": [
+    "Content"
+   ],
    "name": "Chrome Horizon",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.1.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "EztM",
-   "summary": "A 4-voice synth with filter, envelopes, LFOs, arpeggiator, step gate and effects, on a synthwave skin.",
+   "summary": "A 4-voice synth with 18 built-in sounds, drawn as chrome sculptures over a sunset sea. Drag the sun to move the filter, shape the arpeggio as a skyline and the gate as bars, then add effects.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.1.0: a completely new interface with 13 pages and an arrow to step through the sounds. It replaces the screen parts that probably kept the old interface from showing on the MPC. New: MPCe pad corners (Grit, Octave up, Darker, Wobble), off until you turn them on (MPC Live III and XL, with MPE on for the track), and six mod cables. The built-in sounds and existing projects sound the same.",
    "tile": "plugins/chrome-horizon/tile.png",
    "images": [
     "plugins/chrome-horizon/shot1.jpg",
@@ -1425,10 +1428,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Daydream",
    "download": {
-    "url": "plugins/daydream/daydream-1.1.0-mpc.zip",
-    "size": 11416960,
-    "sha256": "6f0a663aa8b0fba59db4657a23b26aa5b5985ec9b775438b0fee2435f94a6328",
-    "files": 156
+    "url": "plugins/daydream/daydream-1.2.0-mpc.zip",
+    "size": 14100236,
+    "sha256": "8537f9e2b4a4f92a1699987a769f8e98865917b9686d81982a0533dfe87f7d33",
+    "files": 198
    },
    "builds": [
     "mpc-arm32",
@@ -1439,20 +1442,21 @@
    ],
    "name": "Daydream",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.1.0",
+   "version": "1.2.0",
    "kind": "instrument",
    "category": "Instrument",
    "uid": "EdDr",
    "summary": "Eight takes on a musical idea, from close to wild. Start from one of ten styles, your own keys or drums, or a MIDI file, and Daydream writes chords, bass, melody, arp and drums, plays them with built-in sounds and saves them as .mid files.",
    "released": "2026-12-25",
-   "changelog": "1.1.0: a new night-sky interface with five simple pages. Tap a moon to pick a dream. You now hear yourself while it listens. 1.0.1: new page design.",
+   "changelog": "1.2.0: hit MPCe pads 1 to 8 to pick a dream, and the corner you hit plays it closer, wilder, sparser or busier, with one switch to turn it on or off (MPC Live III and XL, with MPE on for the track). New mod matrix with six patch cables. SETUP is now a second press of the PADS key. Existing projects sound the same. 1.1.0: a new night-sky interface with five simple pages. Tap a moon to pick a dream. You now hear yourself while it listens. 1.0.1: new page design.",
    "tile": "plugins/daydream/tile.png",
    "images": [
     "plugins/daydream/shot1.jpg",
     "plugins/daydream/shot2.jpg",
     "plugins/daydream/shot3.jpg",
     "plugins/daydream/shot4.jpg",
-    "plugins/daydream/shot5.jpg"
+    "plugins/daydream/shot5.jpg",
+    "plugins/daydream/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -1511,10 +1515,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Splinter",
    "download": {
-    "url": "plugins/splinter/splinter-1.0.1-mpc.zip",
-    "size": 1276836,
-    "sha256": "442f64464d688ead12d8648a03a7f9743d21e391e2d454552296fae901ac23be",
-    "files": 110
+    "url": "plugins/splinter/splinter-1.1.0-mpc.zip",
+    "size": 2461748,
+    "sha256": "1903bb8427832dfb8ea9b41f8f4fd222dbff3317b2b72c6413fc8837ed05436d",
+    "files": 133
    },
    "builds": [
     "mpc-arm32",
@@ -1523,13 +1527,13 @@
    "userData": [],
    "name": "Splinter",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
+   "version": "1.1.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "ESpl",
-   "summary": "Slice sequencer. Up to four loops (built-in or WAVs from the drive) are sliced, then ROLL builds new patterns that stay in time and in key. Per-step editing, two FX buses, plays .splinter presets from the desktop version.",
+   "summary": "Slice sequencer. Up to four loops (built-in or WAVs from the drive) are sliced, then ROLL builds new patterns that stay in time and in key. Per-step editing, two FX buses, plays .splinter presets from the desktop version. MPCe pad corners roll, reverse or pitch the slice you hold, and six patch cables form a mod matrix.",
    "released": "2026-12-25",
-   "changelog": "1.0.1: new page design.",
+   "changelog": "1.1.0: the corner of the MPCe pad you hit plays the slice straight, rolled, reversed or an octave up, and on the pads that run the sequence it changes every step. One switch turns it on or off (MPC Live III and XL, with MPE on for the track). New mod matrix with six patch cables. Existing projects sound the same. 1.0.1: new page design.",
    "tile": "plugins/splinter/tile.png",
    "images": [
     "plugins/splinter/shot1.jpg",
@@ -3781,11 +3785,11 @@
   {
    "id": "presets-flavor-pro",
    "name": "Flavor Pro Banks",
-   "version": "1.0.0",
+   "version": "1.1.0",
    "for": "Flavor Pro",
    "instrument": "Flavor Pro",
    "vendor": "AIR Music Technology",
-   "summary": "50 ECHOSCAPE presets for Flavor Pro in 5 banks with cover art: 80s Cassette, Chiptune Crush, Hyperpop Glitch, Slushwave Haze, Vaporwave Tape. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+   "summary": "80 ECHOSCAPE presets for Flavor Pro in 8 banks with cover art: 80s Cassette, Boom Bap Dust, Chiptune Crush, Dream Pop, Hyperpop Glitch, Pixel Rave, Slushwave Haze, Vaporwave Tape. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Flavor Pro",
@@ -3799,21 +3803,32 @@
    "type": "preset",
    "status": "available",
    "download": {
-    "url": "packs/presets-flavor-pro/presets-flavor-pro-1.0.0.zip",
-    "size": 7354105,
-    "sha256": "6805d206c453a8fe5b4c694b2d6afe5c2b0e711be58c62bdc5c4f12374547aed",
-    "files": 55
+    "url": "packs/presets-flavor-pro/presets-flavor-pro-1.1.0.zip",
+    "size": 10550351,
+    "sha256": "3ac469e498de66071745e5d921d2ac3d991423bbd2af528f5ed351de9972aad1",
+    "files": 88
    },
+   "tile": "packs/presets-flavor-pro/tile.png",
+   "images": [
+    "packs/presets-flavor-pro/shot1.jpg",
+    "packs/presets-flavor-pro/shot2.jpg",
+    "packs/presets-flavor-pro/shot3.jpg",
+    "packs/presets-flavor-pro/shot4.jpg",
+    "packs/presets-flavor-pro/shot5.jpg",
+    "packs/presets-flavor-pro/shot6.jpg",
+    "packs/presets-flavor-pro/shot7.jpg",
+    "packs/presets-flavor-pro/shot8.jpg"
+   ],
    "price": "free"
   },
   {
    "id": "presets-sprite",
    "name": "Sprite Banks",
-   "version": "1.0.0",
+   "version": "1.1.0",
    "for": "Sprite",
    "instrument": "Sprite",
    "vendor": "AIR Music Technology",
-   "summary": "76 ECHOSCAPE presets for Sprite in 6 banks with cover art: Arcade Arps, Future R&B, Hyperpop, K-Pop, PlugnB, Slushwave. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+   "summary": "124 ECHOSCAPE presets for Sprite in 10 banks with cover art: Arcade Arps, Digital Sky, Dream Pop, Drum Smash, Future R&B, Hyperpop, K-Pop, Pixel Rave, PlugnB, Slushwave. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Sprite",
@@ -3827,11 +3842,96 @@
    "type": "preset",
    "status": "available",
    "download": {
-    "url": "packs/presets-sprite/presets-sprite-1.0.0.zip",
-    "size": 2709118,
-    "sha256": "d2d3310395a5cbea9d150bee8ea891ea4d649db4c857b06b213fd259a2256914",
-    "files": 82
+    "url": "packs/presets-sprite/presets-sprite-1.1.0.zip",
+    "size": 6913803,
+    "sha256": "554e51583e09f46e970cd9d0f8c0ddf09655170e880836c8ac230fa8dc2f13c0",
+    "files": 134
    },
+   "tile": "packs/presets-sprite/tile.png",
+   "images": [
+    "packs/presets-sprite/shot1.jpg",
+    "packs/presets-sprite/shot2.jpg",
+    "packs/presets-sprite/shot3.jpg",
+    "packs/presets-sprite/shot4.jpg",
+    "packs/presets-sprite/shot5.jpg",
+    "packs/presets-sprite/shot6.jpg",
+    "packs/presets-sprite/shot7.jpg",
+    "packs/presets-sprite/shot8.jpg",
+    "packs/presets-sprite/shot9.jpg",
+    "packs/presets-sprite/shot10.jpg"
+   ],
+   "price": "free"
+  },
+  {
+   "id": "presets-ether",
+   "name": "Ether Banks",
+   "version": "1.0.0",
+   "for": "Ether",
+   "instrument": "Ether",
+   "vendor": "AIR Music Technology",
+   "summary": "48 ECHOSCAPE presets for Ether in 4 banks with cover art: Digital Sky, Dream Pop, Drum Smash, Pixel Rave. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+   "target": {
+    "mode": "folder",
+    "folder": "AIR Music Technology - MPC - AIR Ether",
+    "path": "Preset Banks"
+   },
+   "tags": [
+    "presets",
+    "ether"
+   ],
+   "repo": "Echoscape/ECHOSCAPE-MPC-PRESETS",
+   "type": "preset",
+   "status": "available",
+   "download": {
+    "url": "packs/presets-ether/presets-ether-1.0.0.zip",
+    "size": 4234999,
+    "sha256": "8944cffaf15975b9e4db3738ff07c298aec1f5d90c8480b278f89d04de892f2a",
+    "files": 52
+   },
+   "tile": "packs/presets-ether/tile.png",
+   "images": [
+    "packs/presets-ether/shot1.jpg",
+    "packs/presets-ether/shot2.jpg",
+    "packs/presets-ether/shot3.jpg",
+    "packs/presets-ether/shot4.jpg"
+   ],
+   "price": "free"
+  },
+  {
+   "id": "presets-flex-beat",
+   "name": "Flex Beat Banks",
+   "version": "1.0.0",
+   "for": "Flex Beat Player",
+   "instrument": "Flex Beat Player",
+   "vendor": "Akai Professional",
+   "summary": "90 beat patterns for Flex Beat Player. Use Load Preset and open the folder ECHOSCAPE Flex Beat Banks on your drive. 6 banks of 15 patterns: Boom Bap Dust, Chop Machine, Digital Sky, Dream Pop, Drum Smash, Pixel Rave. Loading a bank replaces the 16 pads in that Flex Beat Player.",
+   "target": {
+    "mode": "drive",
+    "path": ""
+   },
+   "tags": [
+    "presets",
+    "flex beat",
+    "patterns"
+   ],
+   "repo": "Echoscape/ECHOSCAPE-MPC-PRESETS",
+   "type": "preset",
+   "status": "available",
+   "download": {
+    "url": "packs/presets-flex-beat/presets-flex-beat-1.0.0.zip",
+    "size": 15855,
+    "sha256": "a2af2485f25c4ead33f0abc74361ae4b10cadfde610ff8ed53a5324a28f35149",
+    "files": 7
+   },
+   "tile": "packs/presets-flex-beat/tile.png",
+   "images": [
+    "packs/presets-flex-beat/shot1.jpg",
+    "packs/presets-flex-beat/shot2.jpg",
+    "packs/presets-flex-beat/shot3.jpg",
+    "packs/presets-flex-beat/shot4.jpg",
+    "packs/presets-flex-beat/shot5.jpg",
+    "packs/presets-flex-beat/shot6.jpg"
+   ],
    "price": "free"
   },
   {
@@ -3860,7 +3960,15 @@
     "sha256": "951051e7666fa4152e0ae5181ce53d378322f7b6cf166d32d8330538ed1d3971",
     "files": 105
    },
-   "price": "free"
+   "price": "free",
+   "tile": "packs/presets-hype/tile.png",
+   "images": [
+    "packs/presets-hype/shot1.jpg",
+    "packs/presets-hype/shot2.jpg",
+    "packs/presets-hype/shot3.jpg",
+    "packs/presets-hype/shot4.jpg",
+    "packs/presets-hype/shot5.jpg"
+   ]
   },
   {
    "id": "presets-iona",
@@ -3888,7 +3996,15 @@
     "sha256": "ca68df29948c4e951f4b4dd4fed7b666a08a41bf0f652e6d275890bd49990743",
     "files": 57
    },
-   "price": "free"
+   "price": "free",
+   "tile": "packs/presets-iona/tile.png",
+   "images": [
+    "packs/presets-iona/shot1.jpg",
+    "packs/presets-iona/shot2.jpg",
+    "packs/presets-iona/shot3.jpg",
+    "packs/presets-iona/shot4.jpg",
+    "packs/presets-iona/shot5.jpg"
+   ]
   },
   {
    "id": "presets-jura",
@@ -3916,7 +4032,16 @@
     "sha256": "7effb1ae0c14edece5c1aad7f20d61f27384d0df3ba500fc59ae411dd9b90102",
     "files": 86
    },
-   "price": "free"
+   "price": "free",
+   "tile": "packs/presets-jura/tile.png",
+   "images": [
+    "packs/presets-jura/shot1.jpg",
+    "packs/presets-jura/shot2.jpg",
+    "packs/presets-jura/shot3.jpg",
+    "packs/presets-jura/shot4.jpg",
+    "packs/presets-jura/shot5.jpg",
+    "packs/presets-jura/shot6.jpg"
+   ]
   },
   {
    "id": "presets-vintage-andromeda",
@@ -3944,7 +4069,16 @@
     "sha256": "5cac190eb0dda1143e0e43db84c0a4096daf8ecdc79c17d094e3fbea8513e424",
     "files": 82
    },
-   "price": "free"
+   "price": "free",
+   "tile": "packs/presets-vintage-andromeda/tile.png",
+   "images": [
+    "packs/presets-vintage-andromeda/shot1.jpg",
+    "packs/presets-vintage-andromeda/shot2.jpg",
+    "packs/presets-vintage-andromeda/shot3.jpg",
+    "packs/presets-vintage-andromeda/shot4.jpg",
+    "packs/presets-vintage-andromeda/shot5.jpg",
+    "packs/presets-vintage-andromeda/shot6.jpg"
+   ]
   },
   {
    "id": "presets-vintage-cs",
@@ -3972,7 +4106,16 @@
     "sha256": "1c9763dbd965c776c1b0d82e368adebf7e555a90b388fb07995c8c06d682fa07",
     "files": 82
    },
-   "price": "free"
+   "price": "free",
+   "tile": "packs/presets-vintage-cs/tile.png",
+   "images": [
+    "packs/presets-vintage-cs/shot1.jpg",
+    "packs/presets-vintage-cs/shot2.jpg",
+    "packs/presets-vintage-cs/shot3.jpg",
+    "packs/presets-vintage-cs/shot4.jpg",
+    "packs/presets-vintage-cs/shot5.jpg",
+    "packs/presets-vintage-cs/shot6.jpg"
+   ]
   },
   {
    "id": "presets-vintage-jup",
@@ -4000,7 +4143,16 @@
     "sha256": "1bf2428219c051f3bca70c640bf199eaa1888f431ee51918e112895cd947979d",
     "files": 82
    },
-   "price": "free"
+   "price": "free",
+   "tile": "packs/presets-vintage-jup/tile.png",
+   "images": [
+    "packs/presets-vintage-jup/shot1.jpg",
+    "packs/presets-vintage-jup/shot2.jpg",
+    "packs/presets-vintage-jup/shot3.jpg",
+    "packs/presets-vintage-jup/shot4.jpg",
+    "packs/presets-vintage-jup/shot5.jpg",
+    "packs/presets-vintage-jup/shot6.jpg"
+   ]
   },
   {
    "id": "presets-vintage-matrix",
@@ -4028,7 +4180,16 @@
     "sha256": "a49b72ba796b29e597b99d0ff60448a52a7e3d4072de5caeb4daf2cce983405d",
     "files": 82
    },
-   "price": "free"
+   "price": "free",
+   "tile": "packs/presets-vintage-matrix/tile.png",
+   "images": [
+    "packs/presets-vintage-matrix/shot1.jpg",
+    "packs/presets-vintage-matrix/shot2.jpg",
+    "packs/presets-vintage-matrix/shot3.jpg",
+    "packs/presets-vintage-matrix/shot4.jpg",
+    "packs/presets-vintage-matrix/shot5.jpg",
+    "packs/presets-vintage-matrix/shot6.jpg"
+   ]
   },
   {
    "id": "presets-vintage-memorymoog",
@@ -4056,7 +4217,16 @@
     "sha256": "d09b0c316c48e063b547f3b841f449f7a31631a2f6b23beab4a0266c90328fe5",
     "files": 82
    },
-   "price": "free"
+   "price": "free",
+   "tile": "packs/presets-vintage-memorymoog/tile.png",
+   "images": [
+    "packs/presets-vintage-memorymoog/shot1.jpg",
+    "packs/presets-vintage-memorymoog/shot2.jpg",
+    "packs/presets-vintage-memorymoog/shot3.jpg",
+    "packs/presets-vintage-memorymoog/shot4.jpg",
+    "packs/presets-vintage-memorymoog/shot5.jpg",
+    "packs/presets-vintage-memorymoog/shot6.jpg"
+   ]
   },
   {
    "id": "presets-vintage-pro",
@@ -4084,7 +4254,16 @@
     "sha256": "c7915a1c502c75c5b73027ee4b61033ec7fbfeca2e4b00b4714b83ed46b92026",
     "files": 82
    },
-   "price": "free"
+   "price": "free",
+   "tile": "packs/presets-vintage-pro/tile.png",
+   "images": [
+    "packs/presets-vintage-pro/shot1.jpg",
+    "packs/presets-vintage-pro/shot2.jpg",
+    "packs/presets-vintage-pro/shot3.jpg",
+    "packs/presets-vintage-pro/shot4.jpg",
+    "packs/presets-vintage-pro/shot5.jpg",
+    "packs/presets-vintage-pro/shot6.jpg"
+   ]
   },
   {
    "id": "presets-sub-factory",
@@ -4112,7 +4291,16 @@
     "sha256": "f9baf5174611ee2ca5566c2925dd37766c0f6754005dbcf1b211ad8379bae69e",
     "files": 68
    },
-   "price": "free"
+   "price": "free",
+   "tile": "packs/presets-sub-factory/tile.png",
+   "images": [
+    "packs/presets-sub-factory/shot1.jpg",
+    "packs/presets-sub-factory/shot2.jpg",
+    "packs/presets-sub-factory/shot3.jpg",
+    "packs/presets-sub-factory/shot4.jpg",
+    "packs/presets-sub-factory/shot5.jpg",
+    "packs/presets-sub-factory/shot6.jpg"
+   ]
   },
   {
    "id": "presets-odyssey",
@@ -4140,13 +4328,21 @@
     "sha256": "a1bc2ed5a5852cca1bcc29b4ebbe4e6771552f332d17f877c4bf2b7912d31ad0",
     "files": 59
    },
-   "price": "free"
+   "price": "free",
+   "tile": "packs/presets-odyssey/tile.png",
+   "images": [
+    "packs/presets-odyssey/shot1.jpg",
+    "packs/presets-odyssey/shot2.jpg",
+    "packs/presets-odyssey/shot3.jpg",
+    "packs/presets-odyssey/shot4.jpg",
+    "packs/presets-odyssey/shot5.jpg"
+   ]
   }
  ],
  "windows": [
   {
    "id": "chop-lab",
-   "version": "2.0.0",
+   "version": "2.7.0",
    "arch": [
     "x64"
    ],
@@ -4154,15 +4350,15 @@
    "files": [
     {
      "format": "VST3",
-     "url": "windows/chop-lab/chop-lab-2.0.0-windows-vst3.zip",
-     "size": 1453885,
-     "sha256": "5421bd5d62bc49b2bbc3d3e6066423525aa3ad7d057ae77b042383a778122022"
+     "url": "windows/chop-lab/chop-lab-2.7.0-windows-vst3.zip",
+     "size": 1448012,
+     "sha256": "e46d587909f3cc69db7515ef140c896fa3aa464f5b7b9755b3b21b5a7403f741"
     },
     {
      "format": "CLAP",
-     "url": "windows/chop-lab/chop-lab-2.0.0-windows-clap.zip",
-     "size": 537739,
-     "sha256": "d8c84c72500667fe8a785b2cd57c8650d2a1aff5bfc73f8ccb94eb530647ba4e"
+     "url": "windows/chop-lab/chop-lab-2.7.0-windows-clap.zip",
+     "size": 569075,
+     "sha256": "0de8dee8859cf15dbb0509f7d8fa4145ac942ac55025b1537d02e08576b2910d"
     }
    ]
   },
@@ -5186,17 +5382,17 @@
   {
    "id": "chop-lab-android",
    "name": "Chop Lab",
-   "version": "2.7",
+   "version": "2.7.1",
    "requires": "Android 6.0 or later",
    "repo": "Echoscape/MPC-Chop-Lab",
-   "released": "2026-12-27",
+   "released": "2026-12-30",
    "summary": "The sample chopper as a phone and tablet app: import or record audio, detect tempo and key, chop it to pads, build drums with your own sounds, and export WAVs, MPC programs and MIDI.",
-   "changelog": "2.7: type or nudge each chop's start time (±1 s and a fine step), and Recipes: 2,100 ways to cut and flip a sample in 21 packs, with Surprise me. 2.6: Freesound search on the Find page, and every loop keeps its credit (CREDITS.txt in the export). 2.5: touch and controller mode for Windows handhelds. 2.4: every effect is on the FX tab, and can go on a pad, a bank, a selection or the whole sample. Import your own drum sounds, one at a time or as a whole kit. Drum program export includes all 9 drums. 2.3: handheld mode for the ANBERNIC RG Rotate.",
+   "changelog": "2.7.1: recipes that cut on transients now use their own sensitivity; in 2.7 they always cut at maximum. 2.7: type or nudge each chop's start time (±1 s and a fine step), and Recipes: 2,100 ways to cut and flip a sample in 21 packs, with Surprise me. 2.6: Freesound search on the Find page, and every loop keeps its credit (CREDITS.txt in the export). 2.5: touch and controller mode for Windows handhelds. 2.4: every effect is on the FX tab, and can go on a pad, a bank, a selection or the whole sample. Import your own drum sounds, one at a time or as a whole kit. Drum program export includes all 9 drums. 2.3: handheld mode for the ANBERNIC RG Rotate.",
    "permissions": "Asks for the microphone (only to record samples) and internet access.",
    "download": {
-    "url": "android/chop-lab-android/chop-lab-android-2.7.apk",
+    "url": "android/chop-lab-android/chop-lab-android-2.7.1.apk",
     "size": 95078,
-    "sha256": "a6318885eff5358fc5701665e2b613e744665c9c1acd0e89df976fd83788a7b9"
+    "sha256": "bc65957b8649a972eb58a0e557fcd21244e3e8f07b8e0e87849d9f63b860e00c"
    },
    "images": [
     "android/chop-lab-android/shot1.jpg",
@@ -5211,17 +5407,17 @@
   {
    "id": "store-launcher",
    "name": "Plugin Store launcher",
-   "version": "1.0.0",
+   "version": "1.0.2",
    "requires": "MPC OS 3.11 or later, standalone, on Wi-Fi",
    "tested": "MPC Live III. Other models have not been tried yet.",
-   "released": "2026-12-28",
+   "released": "2026-12-29",
    "summary": "The Plugin Store as a tile in the MPC's mode menu. It opens full screen, without using up an insert slot, to install, update and remove ECHOSCAPE plugins over Wi-Fi.",
-   "changelog": "1.0.0: first release.",
+   "changelog": "1.0.2: the Ether and Flex Beat preset packs show their own pictures. 1.0.1: the Flavor Pro and Sprite preset packs and Guitar2Synth show their own pictures. 1.0.0: first release.",
    "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-launcher",
    "download": {
-    "url": "launchers/store-launcher/store-launcher-1.0.0.zip",
-    "size": 12630260,
-    "sha256": "fe9deb57da831a426446d0ece4d025e8c861dfe66347147e19a32df771ea8ff3"
+    "url": "launchers/store-launcher/store-launcher-1.0.2.zip",
+    "size": 13019648,
+    "sha256": "288d4e8b2af818296c85e313a05177fbc6d0616f1850ed046d319dbae3eed91b"
    },
    "images": [
     "launchers/store-launcher/shot1.jpg",

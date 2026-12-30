@@ -4,18 +4,14 @@
     {
       "id": "chop-lab",
       "repo": "Echoscape/MPC-Chop-Lab",
-      "zip": "../ChopLab-MPC-Plugin-2.0.zip",
-      "images": [
-        "../choplab2/edit.png",
-        "../choplab2/seq.png"
-      ],
+      "zip": "releases/Chop-Lab-*-MPC.zip",
       "tags": [
         "sampler",
         "chopper",
         "flip"
       ],
-      "released": "2026-12-16",
-      "changelog": "2.0: new native plugin. Tempo, key and transient detection, 7 chop modes, 8 banks of 16 pads, Flip rearranger, lo-fi FX."
+      "released": "2026-12-30",
+      "changelog": "2.7: edit where each chop starts, 2,100 Recipes in 21 packs (hold the Flip note to play one), and touch pages on the MPC screen: CHOP, RECIPES and SOUND. 2.0: new native plugin. Tempo, key and transient detection, 7 chop modes, 8 banks of 16 pads, Flip rearranger, lo-fi FX."
     },
     {
       "id": "plugin-store",
@@ -435,14 +431,17 @@
         "synth",
         "synthwave"
       ],
-      "screens": [
-        "HORIZON",
-        "VOICE",
-        "FILTER",
-        "LFO"
+      "images": [
+        "docs/images/horizon.png",
+        "docs/images/sound.png",
+        "docs/images/sun.png",
+        "docs/images/pads.png",
+        "docs/images/cables.png",
+        "docs/images/arp.png"
       ],
-      "summary": "A 4-voice synth with filter, envelopes, LFOs, arpeggiator, step gate and effects, on a synthwave skin.",
-      "released": "2026-12-25"
+      "summary": "A 4-voice synth with 18 built-in sounds, drawn as chrome sculptures over a sunset sea. Drag the sun to move the filter, shape the arpeggio as a skyline and the gate as bars, then add effects.",
+      "released": "2026-12-25",
+      "changelog": "1.1.0: a completely new interface with 13 pages and an arrow to step through the sounds. It replaces the screen parts that probably kept the old interface from showing on the MPC. New: MPCe pad corners (Grit, Octave up, Darker, Wobble), off until you turn them on (MPC Live III and XL, with MPE on for the track), and six mod cables. The built-in sounds and existing projects sound the same."
     },
     {
       "id": "neon-foundry",
@@ -668,6 +667,8 @@
       ],
       "images": [
         "previews/Daydream_DREAM.png",
+        "previews/Daydream_PADS.png",
+        "previews/Daydream_CABLES.png",
         "previews/Daydream_STYLE.png",
         "previews/Daydream_START.png",
         "previews/Daydream_MIX.png",
@@ -675,7 +676,7 @@
       ],
       "summary": "Eight takes on a musical idea, from close to wild. Start from one of ten styles, your own keys or drums, or a MIDI file, and Daydream writes chords, bass, melody, arp and drums, plays them with built-in sounds and saves them as .mid files.",
       "released": "2026-12-25",
-      "changelog": "1.1.0: a new night-sky interface with five simple pages. Tap a moon to pick a dream. You now hear yourself while it listens. 1.0.1: new page design."
+      "changelog": "1.2.0: hit MPCe pads 1 to 8 to pick a dream, and the corner you hit plays it closer, wilder, sparser or busier, with one switch to turn it on or off (MPC Live III and XL, with MPE on for the track). New mod matrix with six patch cables. SETUP is now a second press of the PADS key. Existing projects sound the same. 1.1.0: a new night-sky interface with five simple pages. Tap a moon to pick a dream. You now hear yourself while it listens. 1.0.1: new page design."
     },
     {
       "id": "holovox",
@@ -713,6 +714,8 @@
       ],
       "images": [
         "previews/Splinter_PERFORM.png",
+        "previews/Splinter_PADS.png",
+        "previews/Splinter_CABLES.png",
         "previews/Splinter_SEQ.png",
         "previews/Splinter_SLICE.png",
         "previews/Splinter_LOOPS.png",
@@ -720,7 +723,7 @@
         "previews/Splinter_BUS_A.png"
       ],
       "released": "2026-12-25",
-      "changelog": "1.0.1: new page design."
+      "changelog": "1.1.0: the corner of the MPCe pad you hit plays the slice straight, rolled, reversed or an octave up, and on the pads that run the sequence it changes every step. One switch turns it on or off (MPC Live III and XL, with MPE on for the track). New mod matrix with six patch cables. Existing projects sound the same. 1.0.1: new page design."
     },
     {
       "id": "loop-shifter-2",
