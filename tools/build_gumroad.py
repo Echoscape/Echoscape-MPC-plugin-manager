@@ -15,7 +15,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STORE = 'https://thumpertrax.gumroad.com'
-# Chop Lab's screenshots show the web app, not the MPC, so its tile stands in.
+# Chop Lab's screenshots are plain knob pages, so its tile stands in.
 USE_TILE = {'chop-lab'}
 
 

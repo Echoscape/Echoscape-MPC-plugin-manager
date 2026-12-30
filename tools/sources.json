@@ -4,18 +4,14 @@
     {
       "id": "chop-lab",
       "repo": "Echoscape/MPC-Chop-Lab",
-      "zip": "../ChopLab-MPC-Plugin-2.0.zip",
-      "images": [
-        "../choplab2/edit.png",
-        "../choplab2/seq.png"
-      ],
+      "zip": "releases/Chop-Lab-*-MPC.zip",
       "tags": [
         "sampler",
         "chopper",
         "flip"
       ],
-      "released": "2026-12-16",
-      "changelog": "2.0: new native plugin. Tempo, key and transient detection, 7 chop modes, 8 banks of 16 pads, Flip rearranger, lo-fi FX."
+      "released": "2026-12-30",
+      "changelog": "2.7: edit where each chop starts, 2,100 Recipes in 21 packs (hold the Flip note to play one), and touch pages on the MPC screen: CHOP, RECIPES and SOUND. 2.0: new native plugin. Tempo, key and transient detection, 7 chop modes, 8 banks of 16 pads, Flip rearranger, lo-fi FX."
     },
     {
       "id": "plugin-store",
