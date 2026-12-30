@@ -163,6 +163,11 @@ def pack_zip(path, files, base, prefix):
     return {"size": len(d), "sha256": hashlib.sha256(d).hexdigest(), "files": len(files)}
 
 
+def old_catalog_skins():
+    path = os.path.join(ROOT, "catalog.json")
+    return json.load(open(path, encoding="utf-8")).get("skins", []) if os.path.exists(path) else []
+
+
 def build_skins(cfg, store):
     """One catalog entry per instrument folder in the skin collection repo."""
     out = []
@@ -206,6 +211,7 @@ def build_skins(cfg, store):
             entry["images"] = [f"skins/{sid}/shot1.jpg"]
         out.append(entry)
         print(f"{sid:28s} skin  {info['files']:4d} files {info['size'] / 1e6:5.1f} MB  -> {folder}")
+    out += [p for p in old_catalog_skins() if p.get("style")]   # the style skins, see tools/build_styles.py
     return out
 
 

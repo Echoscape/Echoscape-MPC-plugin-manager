@@ -32,7 +32,7 @@
         "utility"
       ],
       "released": "2026-12-19",
-      "changelog": "1.1.2: one tap counts once. An MPC sends a tap as two presses, so NEXT could turn two pages and one tap on REMOVE could confirm itself. 1.1.1: every preset pack shows a thumbnail. A pack uses its instrument's skin thumbnail (one per device); Sprite and Flavor Pro have their own. 1.1: SKINS and PRESETS views. Finds an MPC instrument's folder by name, warns you to back up the factory skin, keeps a copy of every file a skin replaces and can RESTORE them. Plugins install the MPC build only."
+      "changelog": "1.1.3: changing a skin's style puts the factory files back first and adds every newly replaced file to the backup, so RESTORE always brings back the exact factory look. SKINS lists the instruments and effects found on your MPC first. A picture for every plugin. 1.1.2: one tap counts once. An MPC sends a tap as two presses, so NEXT could turn two pages and one tap on REMOVE could confirm itself. 1.1.1: every preset pack shows a thumbnail. A pack uses its instrument's skin thumbnail (one per device); Sprite and Flavor Pro have their own. 1.1: SKINS and PRESETS views. Finds an MPC instrument's folder by name, warns you to back up the factory skin, keeps a copy of every file a skin replaces and can RESTORE them. Plugins install the MPC build only."
     },
     {
       "id": "drop-zone",
