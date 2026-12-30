@@ -122,10 +122,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Drop Zone",
    "download": {
-    "url": "plugins/drop-zone/drop-zone-1.2.1-mpc.zip",
-    "size": 9090839,
-    "sha256": "1f907a0dd75b6b30a943a1a63d0f060d9a34a355b12e052aef2d460f08024115",
-    "files": 90
+    "url": "plugins/drop-zone/drop-zone-1.2.2-mpc.zip",
+    "size": 9788661,
+    "sha256": "84b587258c75ae640983d59cbf81b73b0e4da3e79c627b17509d22b7635059fd",
+    "files": 91
    },
    "builds": [
     "mpc-arm32",
@@ -136,13 +136,13 @@
    ],
    "name": "Drop Zone",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.2.1",
+   "version": "1.2.2",
    "kind": "effect",
    "category": "Effect",
    "uid": "E6KK",
    "summary": "An ear-candy fill and drop machine. Tempo-synced risers, snare rolls, sweeps, stutters, quick switches, drop gaps, echo throws, impacts, sub drops, laser zaps, chip arps, your own WAVs (risers + impacts with thunder reverb), echoed shouts, and drawable ramp Gate / Repeat / Glitch FX.",
    "released": "2026-12-11",
-   "changelog": "",
+   "changelog": "1.2.2: replaces the screen parts that probably kept the interface from showing on the MPC. The pages look the same and the sound is unchanged. Step bars now move by dragging up or down.",
    "tile": "plugins/drop-zone/tile.png",
    "images": [
     "plugins/drop-zone/shot1.jpg",
@@ -243,10 +243,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Seedbank",
    "download": {
-    "url": "plugins/seedbank/seedbank-1.0.0-mpc.zip",
-    "size": 522062,
-    "sha256": "e779d8863dd9149f7aa0916ce378def6ab2852bb80c6f744d9f2a6a7ea678fa6",
-    "files": 53
+    "url": "plugins/seedbank/seedbank-1.0.1-mpc.zip",
+    "size": 891390,
+    "sha256": "3ff3012a7be4b3bf2b550c1066cdcdb23b5127b8b457d2bfbd4307fd053e9d47",
+    "files": 51
    },
    "builds": [
     "mpc-arm32",
@@ -255,13 +255,13 @@
    "userData": [],
    "name": "Seedbank",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "instrument",
    "category": "Synth",
    "uid": "EzfE",
    "summary": "One-button generative synth. ROLL invents a genre-shaped idea (key, chords, lead, chords, bass, texture, drums, FX) that plays in sync with the MPC. Pads transpose. Pixel-screen visuals.",
    "released": "2026-12-08",
-   "changelog": "",
+   "changelog": "1.0.1: replaces the screen parts that probably kept the interface from showing on the MPC. The pages look the same and the sound is unchanged.",
    "tile": "plugins/seedbank/tile.png",
    "images": [
     "plugins/seedbank/shot1.jpg",
@@ -284,10 +284,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Pixel Pop",
    "download": {
-    "url": "plugins/pixel-pop/pixel-pop-1.0.0-mpc.zip",
-    "size": 2032137,
-    "sha256": "a294de7a9cd1531be518786ea6f7f4cbd0aa1ba6747ab61a1444f97b93855402",
-    "files": 84
+    "url": "plugins/pixel-pop/pixel-pop-1.0.1-mpc.zip",
+    "size": 3035344,
+    "sha256": "977ba38d466f9586311d247695dc48080f267db7926289776173d27a64433e2c",
+    "files": 82
    },
    "builds": [
     "mpc-arm32",
@@ -296,13 +296,13 @@
    "userData": [],
    "name": "Pixel Pop",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "EC4p",
    "summary": "An 11-lane step-sequenced glitch multi-effect (retrigger, reverser, tape stop, stretcher, shuffler, lofi, distortion, gater, delay, modulator, randomizer) that loads Glitch 2 preset banks.",
    "released": "2026-12-08",
-   "changelog": "",
+   "changelog": "1.0.1: replaces the screen parts that probably kept the interface from showing on the MPC. The pages look the same and the sound is unchanged. Step bars now move by dragging up or down.",
    "tile": "plugins/pixel-pop/tile.png",
    "images": [
     "plugins/pixel-pop/shot1.jpg",
@@ -326,10 +326,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Glaze",
    "download": {
-    "url": "plugins/glaze/glaze-1.0.0-mpc.zip",
-    "size": 761881,
-    "sha256": "824f407fd269aa5d48cfc302e39c0d75f950d6a52f60f7590123ee8a53f1864e",
-    "files": 42
+    "url": "plugins/glaze/glaze-1.0.1-mpc.zip",
+    "size": 23374195,
+    "sha256": "0f295dfd8c9662cad61e374fcc05f58104fd5f9a5719dbbe599231d50f3d64a3",
+    "files": 54
    },
    "builds": [
     "mpc-arm32",
@@ -338,13 +338,13 @@
    "userData": [],
    "name": "Glaze",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "ErrE",
    "summary": "One-knob finishing effects. 6 engines x 12 modes, one big Effect knob, 4 macros, loads UJAM Finisher .patch presets.",
    "released": "2026-12-08",
-   "changelog": "",
+   "changelog": "1.0.1: replaces the screen parts that probably kept the interface from showing on the MPC. The pages look the same and the sound is unchanged.",
    "tile": "plugins/glaze/tile.png",
    "images": [
     "plugins/glaze/shot1.jpg",
@@ -701,9 +701,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Synthetic Muse",
    "download": {
-    "url": "plugins/synthetic-muse/synthetic-muse-1.2.0-mpc.zip",
-    "size": 3545614,
-    "sha256": "84ca695267e83abb889c32106f2da250b5c268dad08b5af1165c79ac5bac4a89",
+    "url": "plugins/synthetic-muse/synthetic-muse-1.2.1-mpc.zip",
+    "size": 4284819,
+    "sha256": "c89986a746e1a212cfd944e43e0f21bcc748974b1c5a0c5b453e22c77141a1a2",
     "files": 41
    },
    "builds": [
@@ -715,13 +715,13 @@
    ],
    "name": "Synthetic Muse",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.2.0",
+   "version": "1.2.1",
    "kind": "instrument",
    "category": "Synth",
    "uid": "EmLG",
    "summary": "A singing synth with a built-in English lyric generator. Play notes and it sings the next syllable, with the built-in Muse voice or your own UTAU voicebanks (ARPAsing, CVVC, VCCV, Japanese kana or romaji).",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.2.1: replaces the screen parts that probably kept the interface from showing on the MPC. The pages look the same and the sound is unchanged. Step bars now move by dragging up or down.",
    "tile": "plugins/synthetic-muse/tile.png",
    "images": [
     "plugins/synthetic-muse/shot1.jpg",
@@ -873,10 +873,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Scrawl",
    "download": {
-    "url": "plugins/scrawl/scrawl-1.1.0-mpc.zip",
-    "size": 1502038,
-    "sha256": "c2f3678bd8a5c0d4f0ffbf3fbe48684fa3aff267bb0e16fcd1e58dee0764e464",
-    "files": 29
+    "url": "plugins/scrawl/scrawl-1.1.1-mpc.zip",
+    "size": 2215759,
+    "sha256": "a0df1d4b108f776b749fc6f678f7ba1db286022ac9f5a317d8399f4879b9c598",
+    "files": 27
    },
    "builds": [
     "mpc-arm32",
@@ -885,13 +885,13 @@
    "userData": [],
    "name": "Scrawl",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.1.0",
+   "version": "1.1.1",
    "kind": "instrument",
    "category": "Synth",
    "uid": "ERGg",
    "summary": "Chords on every key. A chord sample layer plus a root-note layer, key / scale snapping, pad chords, filters, LFOs and chorus / delay / reverb / boost, with a library browser that reads your own .patch presets and WAV packs from Scrawl_Library.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.1.1: replaces the screen parts that probably kept the interface from showing on the MPC. The pages look the same and the sound is unchanged.",
    "tile": "plugins/scrawl/tile.png",
    "images": [
     "plugins/scrawl/shot1.jpg",
@@ -1687,9 +1687,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - SubSpace",
    "download": {
-    "url": "plugins/subspace/subspace-1.0.0-mpc.zip",
-    "size": 490054,
-    "sha256": "321375c9a50fa92f71022ac057f8db4f9795e2f576381d5e251d428d6fd93887",
+    "url": "plugins/subspace/subspace-1.0.1-mpc.zip",
+    "size": 1164199,
+    "sha256": "de3d9af0776f159ad5f3a533237d93a117b19955920e223d82680bf62c975884",
     "files": 32
    },
    "builds": [
@@ -1699,13 +1699,13 @@
    "userData": [],
    "name": "SubSpace",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "EzXE",
    "summary": "Listens to the track it sits on - key, chords and kicks - and writes bass and sub lines under it. 10 styles x 8 variations, a piano roll for editing, arpeggiator, humanize and swing, and a bass synth with 8 engines (808, sub sine, reese, FM, acid, pluck, chip, growl), glide, 808 pitch drop and click.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: replaces the screen parts that probably kept the interface from showing on the MPC. The pages look the same and the sound is unchanged. Step bars now move by dragging up or down.",
    "tile": "plugins/subspace/tile.png",
    "images": [
     "plugins/subspace/shot1.jpg",
@@ -2846,10 +2846,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Sugar Rush",
    "download": {
-    "url": "plugins/sugar-rush/sugar-rush-1.0.0-mpc.zip",
-    "size": 1138267,
-    "sha256": "4ef0e9b80ec1a0bd7ae65c96aa76b4667a75fef3c36dbd20a2bdc950d7e93285",
-    "files": 57
+    "url": "plugins/sugar-rush/sugar-rush-1.0.1-mpc.zip",
+    "size": 10609210,
+    "sha256": "c7b283d518a9bdeef70180e004dd814e55b771843e64d2eac98711c6887d8ebe",
+    "files": 58
    },
    "builds": [
     "mpc-arm32",
@@ -2858,13 +2858,13 @@
    "userData": [],
    "name": "Sugar Rush",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "EqWb",
    "summary": "One-click ear candy: 16 pre-automated, tempo-synced transition effects (tape stop, rise, fall, stutters, sweeps, crush, delay rise, rewind, whoosh) with a spinning candy speed wheel.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: replaces a screen part that may keep the interface from showing on the MPC. The pages look the same and the sound is unchanged.",
    "tile": "plugins/sugar-rush/tile.png",
    "images": [
     "plugins/sugar-rush/shot1.jpg",
