@@ -24,10 +24,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Chop Lab",
    "download": {
-    "url": "plugins/chop-lab/chop-lab-2.7.0-mpc.zip",
-    "size": 545214,
-    "sha256": "ce4e1bc3afe236937c9d9beda167116675dbe610e485f2f616124b365f03052d",
-    "files": 18
+    "url": "plugins/chop-lab/chop-lab-2.8.0-mpc.zip",
+    "size": 3105727,
+    "sha256": "ba32e3aa5f7bf6a94b464aa43cb58abf4de7a8bef01d19510c632e3d15415866",
+    "files": 282
    },
    "builds": [
     "mpc-arm32",
@@ -40,25 +40,27 @@
     "Content"
    ],
    "downloadFull": {
-    "url": "plugins/chop-lab/chop-lab-2.7.0-all.zip",
-    "size": 1255831,
-    "sha256": "fcd25526947f1cf16ff5c9f3f7af2e4fb992f6c957049e907c6ebc8c29766f24",
-    "files": 25
+    "url": "plugins/chop-lab/chop-lab-2.8.0-all.zip",
+    "size": 3832393,
+    "sha256": "794a53a2e3b55b4ffc277e273108fdb3b2b79b9b240c522ea12480da8f870df1",
+    "files": 289
    },
    "name": "Chop Lab",
    "manufacturer": "ECHOSCAPE",
-   "version": "2.7.0",
+   "version": "2.8.0",
    "kind": "instrument",
    "category": "Sampler",
    "uid": "EcCL",
    "summary": "Sample chopper: finds tempo, key and transients, chops a WAV across 8 banks of 16 pads, and flips the chops in time with the sequencer.",
    "released": "2026-12-30",
-   "changelog": "2.7: edit where each chop starts, 2,100 Recipes in 21 packs (hold the Flip note to play one), and touch pages on the MPC screen: CHOP, RECIPES and SOUND. 2.0: new native plugin. Tempo, key and transient detection, 7 chop modes, 8 banks of 16 pads, Flip rearranger, lo-fi FX.",
+   "changelog": "2.8: new touch pages that show your loop as coloured chops and the 16 steps they are rearranged into. Tap a chop, then a step, to place it; repeat, pitch or reverse steps; see what each recipe does before you pick it. The flip can play without holding a note. 2.7: edit where each chop starts, 2,100 Recipes in 21 packs (hold the Flip note to play one), and touch pages on the MPC screen: CHOP, RECIPES and SOUND. 2.0: new native plugin. Tempo, key and transient detection, 7 chop modes, 8 banks of 16 pads, Flip rearranger, lo-fi FX.",
    "tile": "plugins/chop-lab/tile.png",
    "images": [
     "plugins/chop-lab/shot1.jpg",
     "plugins/chop-lab/shot2.jpg",
-    "plugins/chop-lab/shot3.jpg"
+    "plugins/chop-lab/shot3.jpg",
+    "plugins/chop-lab/shot4.jpg",
+    "plugins/chop-lab/shot5.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic",
@@ -787,10 +789,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Culture",
    "download": {
-    "url": "plugins/culture/culture-1.0.1-mpc.zip",
-    "size": 5588314,
-    "sha256": "6b3485e238b8925db38be099b84c254b14025253d8896244a082c3c4226f57d2",
-    "files": 84
+    "url": "plugins/culture/culture-1.1.0-mpc.zip",
+    "size": 6202887,
+    "sha256": "a4a3c6b6639216f364cc66c79ab51f1f023576fb25d94a75bf48e7b91461c370",
+    "files": 86
    },
    "builds": [
     "mpc-arm32",
@@ -801,13 +803,13 @@
    ],
    "name": "Culture",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
+   "version": "1.1.0",
    "kind": "instrument",
    "category": "Sampler",
    "uid": "EDWt",
    "summary": "A sample-library lab. Your one-shots become a map; the pads fill with the nearest sounds. Find by example or by words, breed new sounds (Spawn, Grow, Mill, Stack), design them with an 8-block chain, and play them as kits, keys and a step sequencer.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.1.0: basses and tonal sounds move to the nearest note of your key, so sounds from different packs fit together. Tune Pads on the Play page turns this on or off. Low 808s are read at the right pitch. New knobs and step bars, in case the old ones left the screen blank on some units. Existing projects sound the same.",
    "tile": "plugins/culture/tile.png",
    "images": [
     "plugins/culture/shot1.jpg",
@@ -912,10 +914,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Starline",
    "download": {
-    "url": "plugins/starline/starline-1.0.0-mpc.zip",
-    "size": 1603879,
-    "sha256": "8b8fd75ddfad20b1b53481ac5f13afd048c162e4ea1f13853239533c2235ce09",
-    "files": 25
+    "url": "plugins/starline/starline-1.1.0-mpc.zip",
+    "size": 2636453,
+    "sha256": "c01df1d98c58117de44661c698c4e9a602ab6a30b836a819546abdb0549f1e5d",
+    "files": 31
    },
    "builds": [
     "mpc-arm32",
@@ -924,13 +926,13 @@
    "userData": [],
    "name": "Starline",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.1.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "EmJg",
    "summary": "Lead-melody pads. Each pad plays a sequenced lead line or arp from its own scale degree, MPCe quadrants pick 4 variations, 12 genres x 8 pattern presets with editable step lanes, an analog-style synth that reads Diva .h2p presets.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.1.0: the lines now follow each pad's chord, so notes on the beat and long notes fit. Harmony on the Play page turns this on or off. Four presets are steadier in pitch. Fixed: using several Starlines in one project could crash. New knobs and step bars, in case the old ones left the screen blank on some units. Existing projects sound the same.",
    "tile": "plugins/starline/tile.png",
    "images": [
     "plugins/starline/shot1.jpg",
@@ -5382,24 +5384,25 @@
   {
    "id": "chop-lab-android",
    "name": "Chop Lab",
-   "version": "2.7.1",
+   "version": "2.8.0",
    "requires": "Android 6.0 or later",
    "repo": "Echoscape/MPC-Chop-Lab",
    "released": "2026-12-30",
    "summary": "The sample chopper as a phone and tablet app: import or record audio, detect tempo and key, chop it to pads, build drums with your own sounds, and export WAVs, MPC programs and MIDI.",
-   "changelog": "2.7.1: recipes that cut on transients now use their own sensitivity; in 2.7 they always cut at maximum. 2.7: type or nudge each chop's start time (±1 s and a fine step), and Recipes: 2,100 ways to cut and flip a sample in 21 packs, with Surprise me. 2.6: Freesound search on the Find page, and every loop keeps its credit (CREDITS.txt in the export). 2.5: touch and controller mode for Windows handhelds. 2.4: every effect is on the FX tab, and can go on a pad, a bank, a selection or the whole sample. Import your own drum sounds, one at a time or as a whole kit. Drum program export includes all 9 drums. 2.3: handheld mode for the ANBERNIC RG Rotate.",
+   "changelog": "2.8: the Breaks page, a third channel for drum breaks. Load a break or start from 8 built-in ones, cut it, flip it with 18 presets and play it with the chops and the drum machine. The export now writes MIDI for every chop and drum pattern and for the song. 2.7.1: recipes that cut on transients now use their own sensitivity; in 2.7 they always cut at maximum. 2.7: type or nudge each chop's start time (±1 s and a fine step), and Recipes: 2,100 ways to cut and flip a sample in 21 packs, with Surprise me. 2.6: Freesound search on the Find page, and every loop keeps its credit (CREDITS.txt in the export). 2.5: touch and controller mode for Windows handhelds. 2.4: every effect is on the FX tab, and can go on a pad, a bank, a selection or the whole sample. Import your own drum sounds, one at a time or as a whole kit. Drum program export includes all 9 drums. 2.3: handheld mode for the ANBERNIC RG Rotate.",
    "permissions": "Asks for the microphone (only to record samples) and internet access.",
    "download": {
-    "url": "android/chop-lab-android/chop-lab-android-2.7.1.apk",
-    "size": 95078,
-    "sha256": "bc65957b8649a972eb58a0e557fcd21244e3e8f07b8e0e87849d9f63b860e00c"
+    "url": "android/chop-lab-android/chop-lab-android-2.8.0.apk",
+    "size": 111462,
+    "sha256": "56b247fac224ef651edd31723fb54695572b7dd3be216b47761c9051f6e95d54"
    },
    "images": [
     "android/chop-lab-android/shot1.jpg",
     "android/chop-lab-android/shot2.jpg",
     "android/chop-lab-android/shot3.jpg",
     "android/chop-lab-android/shot4.jpg",
-    "android/chop-lab-android/shot5.jpg"
+    "android/chop-lab-android/shot5.jpg",
+    "android/chop-lab-android/shot6.jpg"
    ]
   }
  ],
