@@ -1,0 +1,29 @@
+{
+ "_comment": "Knob layouts for the MPC Sample, for effects whose release zip has none (or the SDK template's leftover labels). A knob is [parameter number from 0, label of up to 8 characters]. A layout is only right for the version it was checked against, so it goes into the plugin.json of version 'from', which is then published as version 'to'. For a later release, check the parameter numbers again and update 'from' and 'to', or put the layout in the plugin's own plugin.json and delete the entry here.",
+ "plugins": {
+  "fatal-error": {"from": "1.2.0", "to": "1.2.1", "shortName": "Fatal Error", "knobs": [[1, "Effect"], [3, "Mix"], [0, "Output"]], "shiftKnobs": []},
+  "ghost-echoes": {"from": "1.1.0", "to": "1.1.1", "shortName": "Ghost Echoes", "knobs": [[1, "Effect"], [3, "Mix"], [20, "Speed"]], "shiftKnobs": [[21, "Feedback"], [0, "Output"]]},
+  "akiba": {"from": "1.0.1", "to": "1.0.2", "shortName": "Akiba", "knobs": [[0, "Preset"], [7, "Mix"], [9, "Tone"]], "shiftKnobs": [[8, "Glue"], [1, "Animate"], [11, "Output"]]},
+  "contour": {"from": "1.0.0", "to": "1.0.1", "shortName": "Contour", "knobs": [[0, "Preset"], [2, "Mix"], [34, "Length"]], "shiftKnobs": [[35, "Speed"], [39, "Smooth"], [3, "Output"]]},
+  "multiverse": {"from": "1.0.1", "to": "1.0.2", "shortName": "Multiverse", "knobs": [[32, "Pitch"], [48, "Delay"], [62, "Shimmer"]], "shiftKnobs": [[34, "PitchMix"], [4, "Drive"], [1, "Output"]]},
+  "meltdown-classic": {"from": "1.2.1", "to": "1.2.2", "shortName": "Melt Classic", "knobs": [[3, "Drive"], [6, "Morph"], [1, "Mix"]], "shiftKnobs": [[4, "Shape A"], [5, "Shape B"], [0, "Output"]]},
+  "cosmos-grain": {"from": "1.0.1", "to": "1.0.2", "shortName": "Cosmos Grain", "knobs": [[0, "Mix"], [3, "Freeze"], [11, "Pitch 1"]], "shiftKnobs": [[8, "Rate 1"], [9, "Length 1"], [1, "Gain"]]},
+  "grain-ghost": {"from": "1.0.1", "to": "1.0.2", "shortName": "Grain Ghost", "knobs": [[0, "Mode"], [3, "Mix"], [8, "Loop"]], "shiftKnobs": [[11, "Pitch"], [14, "Density"], [5, "Output"]]},
+  "glitter-bomb": {"from": "1.1.1", "to": "1.1.2", "shortName": "Glitter Bomb", "knobs": [[2, "Program"], [4, "Mix"], [10, "Hold"]], "shiftKnobs": [[8, "Beats"], [5, "Pan"], [0, "Output"]]},
+  "prism-shift": {"from": "1.0.1", "to": "1.0.2", "shortName": "Prism Shift", "knobs": [[6, "X"], [7, "Y"], [0, "Mix"]], "shiftKnobs": [[8, "Algo"], [5, "Freeze"], [2, "Output"]]},
+  "spectra-phase": {"from": "1.2.0", "to": "1.2.1", "shortName": "SpectraPhase", "knobs": [[1, "Rate"], [4, "Depth"], [11, "Mix"]], "shiftKnobs": [[2, "Motion"], [3, "Notches"], [6, "Reso"]]},
+  "spectra-resynth": {"from": "1.2.0", "to": "1.2.1", "shortName": "Spec Resynth", "knobs": [[1, "Morph X"], [2, "Morph Y"], [8, "Mix"]], "shiftKnobs": [[3, "Pitch"], [4, "Formant"], [7, "Freeze"]]},
+  "spectra-shape": {"from": "1.2.0", "to": "1.2.1", "shortName": "SpectraShape", "knobs": [[1, "Tilt"], [2, "Contrast"], [10, "Mix"]], "shiftKnobs": [[3, "Blur"], [6, "Warp"], [7, "Shift"]]},
+  "spectra-verb": {"from": "1.2.0", "to": "1.2.1", "shortName": "Spectra Verb", "knobs": [[1, "Decay"], [11, "Mix"], [4, "Shimmer"]], "shiftKnobs": [[7, "Tone"], [9, "Duck"], [6, "Freeze"]]},
+  "infinite-warp": {"from": "1.0.0", "to": "1.0.1", "shortName": "InfiniteWarp", "knobs": [[1, "Warp"], [2, "Recipe"], [7, "Intense"]], "shiftKnobs": [[3, "Length"], [4, "Shape"], [5, "Mix"]]},
+  "aesthetica": {"from": "1.0.0", "to": "1.0.1", "shortName": "Aesthetica", "knobs": [[1, "Effect"], [3, "Mix"], [0, "Output"]], "shiftKnobs": []},
+  "mall-verb": {"from": "1.0.0", "to": "1.0.1", "shortName": "Mall Verb", "knobs": [[1, "Effect"], [3, "Mix"], [0, "Output"]], "shiftKnobs": []},
+  "mixtape-95": {"from": "1.0.0", "to": "1.0.1", "shortName": "Mixtape 95", "knobs": [[1, "Effect"], [3, "Mix"], [0, "Output"]], "shiftKnobs": []},
+  "vox-2000": {"from": "1.0.0", "to": "1.0.1", "shortName": "Vox 2000", "knobs": [[1, "Comp"], [3, "Bright"], [6, "Reverb"]], "shiftKnobs": [[4, "De-Ess"], [5, "Push"], [8, "Delay"]]},
+  "static-shock": {"from": "1.2.1", "to": "1.2.2", "shortName": "Static Shock", "knobs": [[1, "Mix"], [12, "Drive"], [11, "Morph"]], "shiftKnobs": [[3, "Root"], [6, "Chord"], [22, "Cutoff"]]},
+  "brain-freeze": {"from": "1.2.1", "to": "1.2.2", "shortName": "Brain Freeze", "knobs": [[1, "Freeze"], [20, "Space"], [18, "Chop"]], "shiftKnobs": [[2, "Trigger"], [3, "Hold"], [9, "Crystal"]]},
+  "recoil": {"from": "1.0.1", "to": "1.0.2", "shortName": "Recoil", "knobs": [[12, "Layers"], [11, "Dry"], [5, "Thresh"]], "shiftKnobs": [[19, "T Pitch"], [35, "S Pitch"], [0, "Output"]]},
+  "abyss": {"from": "1.0.1", "to": "1.0.2", "shortName": "Abyss", "knobs": [[4, "Sub Mix"], [5, "1 Oct"], [6, "2 Oct"]], "shiftKnobs": [[11, "Harmonic"], [3, "Dry"], [0, "Output"]]},
+  "squeaky-clean": {"from": "1.2.1", "to": "1.2.2", "shortName": "SqueakyClean", "knobs": [[1, "Mode"], [2, "Thresh"], [3, "Range"]], "shiftKnobs": [[4, "Release"], [5, "Hold"], [0, "Output"]]}
+ }
+}
