@@ -84,6 +84,12 @@ The store has two more tabs: **Skins** (ECHOSCAPE reskins of the MPC's own instr
   `Plugin Skins - factory backup` inside the instrument folder (later installs never overwrite that copy).
   **Restore factory skin** / **RESTORE** copies them back and deletes the files the skin added.
 
+**Style skins** (Cartoon, Sakura, Neon, Glitch, Street Stencil) are catalog entries with a `style`. The site shows one card
+per instrument or effect with its styles as buttons; changing style there puts the factory files back first and adds
+any newly replaced file to the backup. On the MPC, tap **RESTORE** before installing another style. The zips and
+pictures live in [MPC---Skin-Collection](https://github.com/Echoscape/MPC---Skin-Collection) under `styles/`, so this site
+stays small. Publish that repo first, then run `python3 tools/build_styles.py <its folder>`.
+
 **Preset packs** are listed in `tools/packs.json` and built by `tools/build_catalog.py`:
 
 ```json
