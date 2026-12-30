@@ -85,7 +85,7 @@ int main(int, char** argv)
         std::this_thread::sleep_for(std::chrono::milliseconds(20));
     }
     std::printf("install: %s (progress shown: %s)\n", disp(pMessage).c_str(), sawProgress ? "yes" : "no");
-    CHECK(disp(pMessage).find("Chop Lab 2.0.0 installed") != std::string::npos, "Chop Lab installed");
+    CHECK(disp(pMessage).find("Chop Lab 2.7.0 installed") != std::string::npos, "Chop Lab installed");
     std::this_thread::sleep_for(std::chrono::milliseconds(300)); snapshot("/tmp/storetest/snap_installed.json");
     // CONTACT tab is static; remove needs two taps
     press(pDetRemove); std::this_thread::sleep_for(std::chrono::milliseconds(300)); std::printf("remove 1: %s [%s]\n", disp(pMessage).c_str(), disp(pDetRemove).c_str());
