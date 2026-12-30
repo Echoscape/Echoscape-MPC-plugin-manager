@@ -576,10 +576,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Loop Shifter",
    "download": {
-    "url": "plugins/loop-shifter/loop-shifter-2.2.0-mpc.zip",
-    "size": 6296951,
-    "sha256": "da43c4c054f852f0aeadde7b421907bc12eb1feb3ffa8ee9c48dd6bdcfb08e99",
-    "files": 184
+    "url": "plugins/loop-shifter/loop-shifter-2.3.0-mpc.zip",
+    "size": 8465151,
+    "sha256": "30f5826845c345eebac4a123e0c1a33e6cb238b3d6fbf3c7c2e2cbe186c26113",
+    "files": 221
    },
    "builds": [
     "mpc-arm32",
@@ -590,19 +590,21 @@
    ],
    "name": "Loop Shifter",
    "manufacturer": "ECHOSCAPE",
-   "version": "2.2.0",
+   "version": "2.3.0",
    "kind": "instrument",
    "category": "Sampler",
    "uid": "ENeb",
    "summary": "Load four loops and play the remixes from your pads. Every loop shows as 16 coloured slices, so you can see what a remix did. Shuffle, reverse, repeat, pitch and effects for each loop, and loops from your own drives.",
    "released": "2026-12-25",
-   "changelog": "2.2.0: a new interface. Your four loops show as coloured slices that scramble when you remix. New: Wild, Keep, Go Back, and tap-to-load for your own loops. Projects made with 2.1 sound the same. 2.1.1: new page design.",
+   "changelog": "2.3.0: the corner of the MPCe pad you hold shuffles, repeats, reverses or thins out the remix until you let go. One switch turns it on or off (MPC Live III and XL, with MPE on for the track). New mod matrix with six patch cables. Existing projects sound the same. 2.2.0: a new interface. Your four loops show as coloured slices that scramble when you remix. New: Wild, Keep, Go Back, and tap-to-load for your own loops. Projects made with 2.1 sound the same. 2.1.1: new page design.",
    "tile": "plugins/loop-shifter/tile.png",
    "images": [
     "plugins/loop-shifter/shot1.jpg",
     "plugins/loop-shifter/shot2.jpg",
     "plugins/loop-shifter/shot3.jpg",
-    "plugins/loop-shifter/shot4.jpg"
+    "plugins/loop-shifter/shot4.jpg",
+    "plugins/loop-shifter/shot5.jpg",
+    "plugins/loop-shifter/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -1544,50 +1546,6 @@
     "plugins/splinter/shot4.jpg",
     "plugins/splinter/shot5.jpg",
     "plugins/splinter/shot6.jpg"
-   ],
-   "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
-  },
-  {
-   "id": "loop-shifter-2",
-   "repo": "Echoscape/LOOP-SHIFTER-MPC-VST",
-   "tags": [
-    "looper",
-    "slicer",
-    "glitch"
-   ],
-   "status": "available",
-   "folder": "ECHOSCAPE - VST - Loop Shifter 2",
-   "download": {
-    "url": "plugins/loop-shifter-2/loop-shifter-2-1.0.1-mpc.zip",
-    "size": 2754064,
-    "sha256": "e94c4016cb619daa012e57c30416925af3f5ea25c65770cfe76169fe78c58be8",
-    "files": 26
-   },
-   "builds": [
-    "mpc-arm32",
-    "mpc-arm64"
-   ],
-   "userData": [
-    "Content"
-   ],
-   "name": "Loop Shifter 2",
-   "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
-   "kind": "instrument",
-   "category": "Synth",
-   "uid": "EKVO",
-   "summary": "4-track loop remixer. Each loop is cut into 16 slices with a 16-step sequencer per track, step glitch effects and a live glitch override. Loops from Content/Loops and a 'Loop Shifter Loops' folder on the drive.",
-   "released": "2026-12-25",
-   "changelog": "1.0.1: new page design.",
-   "tile": "plugins/loop-shifter-2/tile.png",
-   "images": [
-    "plugins/loop-shifter-2/shot1.jpg",
-    "plugins/loop-shifter-2/shot2.jpg",
-    "plugins/loop-shifter-2/shot3.jpg",
-    "plugins/loop-shifter-2/shot4.jpg",
-    "plugins/loop-shifter-2/shot5.jpg",
-    "plugins/loop-shifter-2/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
@@ -4713,28 +4671,6 @@
      "url": "windows/splinter/splinter-1.0.0-windows-clap.zip",
      "size": 253576,
      "sha256": "fb8b9087cbbf48a3e94ab11caedaa9ef6bcad750356b0ddb4d196235db2ad125"
-    }
-   ]
-  },
-  {
-   "id": "loop-shifter-2",
-   "version": "1.0.0",
-   "arch": [
-    "x64"
-   ],
-   "window": "daw",
-   "files": [
-    {
-     "format": "VST3",
-     "url": "windows/loop-shifter-2/loop-shifter-2-1.0.0-windows-vst3.zip",
-     "size": 1923040,
-     "sha256": "5b7f4ca47c252078f7bd62bc7da420fb5827932d9242f2489865d17f6949cf53"
-    },
-    {
-     "format": "CLAP",
-     "url": "windows/loop-shifter-2/loop-shifter-2-1.0.0-windows-clap.zip",
-     "size": 1298963,
-     "sha256": "82691f778929985d605817188cd1f6efeaef92f85c68b6b22c091b89e57ea901"
     }
    ]
   },

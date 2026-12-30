@@ -138,14 +138,6 @@
    }
   },
   {
-   "id": "loop-shifter-2",
-   "repo": "Echoscape/LOOP-SHIFTER-MPC-VST",
-   "files": {
-    "VST3": "dist/ECHOSCAPE-Loop-Shifter-2-v*-Windows-VST3.zip",
-    "CLAP": "dist/ECHOSCAPE-Loop-Shifter-2-v*-Windows-CLAP.zip"
-   }
-  },
-  {
    "id": "subspace",
    "repo": "Echoscape/SUBSPACE-MPC-VST",
    "files": {
