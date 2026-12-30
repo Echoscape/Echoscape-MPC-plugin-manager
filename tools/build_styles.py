@@ -34,7 +34,7 @@ def entry(src, e, old):
     vendor, fmt, _ = e["folder"].split(" - ", 2)
     name, style = e["plugin"], e["style"]
     text = (f"{style} skin for {name}'s touch-screen pages: {LOOK[style]}. Unofficial fan skin, not yet tried on a real MPC. "
-            "Restore the factory skin before you change styles.")
+            "On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.")
     return {
         "id": e["id"], "type": "skin", "name": f"{name} · {style}", "instrument": name, "style": style, "kind": e["kind"],
         "vendor": vendor, "format": fmt, "version": re.search(r"-(\d+\.\d+\.\d+)\.zip$", z).group(1), "status": "available",

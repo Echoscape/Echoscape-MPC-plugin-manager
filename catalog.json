@@ -79,9 +79,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Plugin Store",
    "download": {
-    "url": "plugins/plugin-store/plugin-store-1.1.2-mpc.zip",
-    "size": 4471746,
-    "sha256": "7f56146c5e88585292978bbbcb062245f6f1f43d0b558b76ec7d8d95158bfc98",
+    "url": "plugins/plugin-store/plugin-store-1.1.3-mpc.zip",
+    "size": 10906568,
+    "sha256": "994b5a45011539adcd41236e745565031a93ecf02dabdb4b17582f1beab8d16d",
     "files": 35
    },
    "builds": [
@@ -91,13 +91,13 @@
    "userData": [],
    "name": "Plugin Store",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.1.2",
+   "version": "1.1.3",
    "kind": "effect",
    "category": "Utility",
    "uid": "EcPS",
    "summary": "Browse ECHOSCAPE plugins, MPC instrument skins and preset packs, and install, update or remove them over Wi-Fi, right on the MPC. Skins keep a backup of the factory files they replace and can restore them. Its CONTACT page has a QR code for feedback and bug reports.",
-   "released": "2026-12-28",
-   "changelog": "1.1.2: one tap counts once. An MPC sends a tap as two presses, so NEXT could turn two pages and one tap on REMOVE could confirm itself. 1.1.1: every preset pack shows a thumbnail. A pack uses its instrument's skin thumbnail (one per device); Sprite and Flavor Pro have their own. 1.1: SKINS and PRESETS views. Finds an MPC instrument's folder by name, warns you to back up the factory skin, keeps a copy of every file a skin replaces and can RESTORE them. Plugins install the MPC build only.",
+   "released": "2026-12-30",
+   "changelog": "1.1.3: changing a skin's style puts the factory files back first and adds every newly replaced file to the backup, so RESTORE always brings back the exact factory look. SKINS lists the instruments and effects found on your MPC first. A picture for every plugin. 1.1.2: one tap counts once. An MPC sends a tap as two presses, so NEXT could turn two pages and one tap on REMOVE could confirm itself. 1.1.1: every preset pack shows a thumbnail. A pack uses its instrument's skin thumbnail (one per device); Sprite and Flavor Pro have their own. 1.1: SKINS and PRESETS views. Finds an MPC instrument's folder by name, warns you to back up the factory skin, keeps a copy of every file a skin replaces and can RESTORE them. Plugins install the MPC build only.",
    "tile": "plugins/plugin-store/tile.png",
    "images": [
     "plugins/plugin-store/shot1.jpg",
@@ -3751,7 +3751,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Hype's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Hype's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Hype",
@@ -3796,7 +3796,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Hype's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Hype's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Hype",
@@ -3841,7 +3841,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Hype's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Hype's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Hype",
@@ -3886,7 +3886,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Hype's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Hype's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Hype",
@@ -3931,7 +3931,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Hype's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Hype's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Hype",
@@ -3976,7 +3976,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Iona's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Iona's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Iona",
@@ -4021,7 +4021,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Iona's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Iona's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Iona",
@@ -4066,7 +4066,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Iona's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Iona's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Iona",
@@ -4111,7 +4111,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Iona's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Iona's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Iona",
@@ -4156,7 +4156,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Iona's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Iona's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Iona",
@@ -4201,7 +4201,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Jura's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Jura's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Jura",
@@ -4246,7 +4246,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Jura's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Jura's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Jura",
@@ -4291,7 +4291,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Jura's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Jura's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Jura",
@@ -4336,7 +4336,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Jura's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Jura's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Jura",
@@ -4381,7 +4381,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Jura's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Jura's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Jura",
@@ -4426,7 +4426,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Mini D's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Mini D's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Mini D",
@@ -4471,7 +4471,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Mini D's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Mini D's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Mini D",
@@ -4516,7 +4516,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Mini D's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Mini D's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Mini D",
@@ -4561,7 +4561,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Mini D's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Mini D's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Mini D",
@@ -4606,7 +4606,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Mini D's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Mini D's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Mini D",
@@ -4651,7 +4651,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Odyssey's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Odyssey's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "WayOutWare - MPC - Odyssey",
@@ -4696,7 +4696,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Odyssey's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Odyssey's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "WayOutWare - MPC - Odyssey",
@@ -4741,7 +4741,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Odyssey's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Odyssey's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "WayOutWare - MPC - Odyssey",
@@ -4786,7 +4786,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Odyssey's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Odyssey's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "WayOutWare - MPC - Odyssey",
@@ -4831,7 +4831,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Odyssey's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Odyssey's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "WayOutWare - MPC - Odyssey",
@@ -4876,7 +4876,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for OPx-4's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for OPx-4's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - OPx-4",
@@ -4921,7 +4921,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for OPx-4's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for OPx-4's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - OPx-4",
@@ -4966,7 +4966,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for OPx-4's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for OPx-4's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - OPx-4",
@@ -5011,7 +5011,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for OPx-4's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for OPx-4's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - OPx-4",
@@ -5056,7 +5056,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for OPx-4's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for OPx-4's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - OPx-4",
@@ -5101,7 +5101,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Solina's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Solina's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Solina",
@@ -5146,7 +5146,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Solina's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Solina's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Solina",
@@ -5191,7 +5191,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Solina's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Solina's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Solina",
@@ -5236,7 +5236,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Solina's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Solina's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Solina",
@@ -5281,7 +5281,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Solina's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Solina's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Solina",
@@ -5326,7 +5326,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Stage EP's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Stage EP's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Stage EP",
@@ -5371,7 +5371,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Stage EP's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Stage EP's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Stage EP",
@@ -5416,7 +5416,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Stage EP's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Stage EP's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Stage EP",
@@ -5461,7 +5461,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Stage EP's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Stage EP's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Stage EP",
@@ -5506,7 +5506,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Stage EP's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Stage EP's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Stage EP",
@@ -5551,7 +5551,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Studio Strings's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Studio Strings's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Studio Strings",
@@ -5596,7 +5596,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Studio Strings's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Studio Strings's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Studio Strings",
@@ -5641,7 +5641,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Studio Strings's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Studio Strings's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Studio Strings",
@@ -5686,7 +5686,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Studio Strings's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Studio Strings's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Studio Strings",
@@ -5731,7 +5731,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Studio Strings's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Studio Strings's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Studio Strings",
@@ -5776,7 +5776,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Sub Factory's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Sub Factory's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - Qubiq - Sub Factory",
@@ -5821,7 +5821,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Sub Factory's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Sub Factory's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - Qubiq - Sub Factory",
@@ -5866,7 +5866,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Sub Factory's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Sub Factory's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - Qubiq - Sub Factory",
@@ -5911,7 +5911,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Sub Factory's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Sub Factory's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - Qubiq - Sub Factory",
@@ -5956,7 +5956,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Sub Factory's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Sub Factory's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - Qubiq - Sub Factory",
@@ -6001,7 +6001,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Vintage Andromeda's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Vintage Andromeda's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage Andromeda",
@@ -6046,7 +6046,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Vintage Andromeda's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Vintage Andromeda's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage Andromeda",
@@ -6091,7 +6091,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Vintage Andromeda's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Vintage Andromeda's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage Andromeda",
@@ -6136,7 +6136,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Vintage Andromeda's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Vintage Andromeda's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage Andromeda",
@@ -6181,7 +6181,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Vintage Andromeda's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Vintage Andromeda's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage Andromeda",
@@ -6226,7 +6226,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Vintage CS's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Vintage CS's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage CS",
@@ -6271,7 +6271,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Vintage CS's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Vintage CS's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage CS",
@@ -6316,7 +6316,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Vintage CS's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Vintage CS's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage CS",
@@ -6361,7 +6361,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Vintage CS's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Vintage CS's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage CS",
@@ -6406,7 +6406,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Vintage CS's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Vintage CS's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage CS",
@@ -6451,7 +6451,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Vintage Jup's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Vintage Jup's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage Jup",
@@ -6496,7 +6496,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Vintage Jup's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Vintage Jup's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage Jup",
@@ -6541,7 +6541,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Vintage Jup's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Vintage Jup's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage Jup",
@@ -6586,7 +6586,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Vintage Jup's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Vintage Jup's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage Jup",
@@ -6631,7 +6631,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Vintage Jup's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Vintage Jup's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage Jup",
@@ -6676,7 +6676,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Vintage Matrix's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Vintage Matrix's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage Matrix",
@@ -6721,7 +6721,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Vintage Matrix's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Vintage Matrix's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage Matrix",
@@ -6766,7 +6766,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Vintage Matrix's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Vintage Matrix's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage Matrix",
@@ -6811,7 +6811,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Vintage Matrix's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Vintage Matrix's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage Matrix",
@@ -6856,7 +6856,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Vintage Matrix's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Vintage Matrix's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage Matrix",
@@ -6901,7 +6901,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Vintage Memorymoog's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Vintage Memorymoog's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage Memorymoog",
@@ -6946,7 +6946,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Vintage Memorymoog's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Vintage Memorymoog's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage Memorymoog",
@@ -6991,7 +6991,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Vintage Memorymoog's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Vintage Memorymoog's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage Memorymoog",
@@ -7036,7 +7036,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Vintage Memorymoog's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Vintage Memorymoog's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage Memorymoog",
@@ -7081,7 +7081,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Vintage Memorymoog's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Vintage Memorymoog's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage Memorymoog",
@@ -7126,7 +7126,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Vintage Pro's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Vintage Pro's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage Pro",
@@ -7171,7 +7171,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Vintage Pro's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Vintage Pro's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage Pro",
@@ -7216,7 +7216,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Vintage Pro's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Vintage Pro's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage Pro",
@@ -7261,7 +7261,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Vintage Pro's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Vintage Pro's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage Pro",
@@ -7306,7 +7306,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Vintage Pro's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Vintage Pro's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - Vintage Pro",
@@ -7351,7 +7351,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Delay Pro's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Delay Pro's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Delay Pro",
@@ -7395,7 +7395,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Delay Pro's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Delay Pro's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Delay Pro",
@@ -7439,7 +7439,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Delay Pro's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Delay Pro's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Delay Pro",
@@ -7483,7 +7483,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Delay Pro's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Delay Pro's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Delay Pro",
@@ -7527,7 +7527,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Delay Pro's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Delay Pro's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Delay Pro",
@@ -7571,7 +7571,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Flavor Pro's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Flavor Pro's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Flavor Pro",
@@ -7616,7 +7616,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Flavor Pro's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Flavor Pro's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Flavor Pro",
@@ -7661,7 +7661,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Flavor Pro's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Flavor Pro's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Flavor Pro",
@@ -7706,7 +7706,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Flavor Pro's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Flavor Pro's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Flavor Pro",
@@ -7751,7 +7751,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Flavor Pro's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Flavor Pro's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Flavor Pro",
@@ -7796,7 +7796,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Fly Tape II's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Fly Tape II's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "MSXII Sound Design - Qubiq - Fly Tape II",
@@ -7838,7 +7838,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Fly Tape II's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Fly Tape II's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "MSXII Sound Design - Qubiq - Fly Tape II",
@@ -7880,7 +7880,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Fly Tape II's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Fly Tape II's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "MSXII Sound Design - Qubiq - Fly Tape II",
@@ -7922,7 +7922,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Fly Tape II's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Fly Tape II's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "MSXII Sound Design - Qubiq - Fly Tape II",
@@ -7964,7 +7964,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Fly Tape II's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Fly Tape II's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "MSXII Sound Design - Qubiq - Fly Tape II",
@@ -8006,7 +8006,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Jura Chorus's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Jura Chorus's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Jura Chorus",
@@ -8048,7 +8048,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Jura Chorus's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Jura Chorus's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Jura Chorus",
@@ -8090,7 +8090,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Jura Chorus's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Jura Chorus's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Jura Chorus",
@@ -8132,7 +8132,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Jura Chorus's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Jura Chorus's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Jura Chorus",
@@ -8174,7 +8174,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Jura Chorus's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Jura Chorus's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Jura Chorus",
@@ -8216,7 +8216,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Lo Fly Dirt's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Lo Fly Dirt's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "MSXII Sound Design - Qubiq - Lo Fly Dirt",
@@ -8258,7 +8258,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Lo Fly Dirt's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Lo Fly Dirt's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "MSXII Sound Design - Qubiq - Lo Fly Dirt",
@@ -8300,7 +8300,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Lo Fly Dirt's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Lo Fly Dirt's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "MSXII Sound Design - Qubiq - Lo Fly Dirt",
@@ -8342,7 +8342,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Lo Fly Dirt's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Lo Fly Dirt's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "MSXII Sound Design - Qubiq - Lo Fly Dirt",
@@ -8384,7 +8384,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Lo Fly Dirt's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Lo Fly Dirt's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "MSXII Sound Design - Qubiq - Lo Fly Dirt",
@@ -8426,7 +8426,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Multiband Filterbank's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Multiband Filterbank's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - Qubiq - AIR Multiband Filterbank",
@@ -8470,7 +8470,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Multiband Filterbank's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Multiband Filterbank's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - Qubiq - AIR Multiband Filterbank",
@@ -8514,7 +8514,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Multiband Filterbank's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Multiband Filterbank's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - Qubiq - AIR Multiband Filterbank",
@@ -8558,7 +8558,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Multiband Filterbank's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Multiband Filterbank's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - Qubiq - AIR Multiband Filterbank",
@@ -8602,7 +8602,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Multiband Filterbank's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Multiband Filterbank's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - Qubiq - AIR Multiband Filterbank",
@@ -8646,7 +8646,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Soft Clipper's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Soft Clipper's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Soft Clipper",
@@ -8688,7 +8688,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Soft Clipper's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Soft Clipper's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Soft Clipper",
@@ -8730,7 +8730,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Soft Clipper's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Soft Clipper's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Soft Clipper",
@@ -8772,7 +8772,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Soft Clipper's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Soft Clipper's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Soft Clipper",
@@ -8814,7 +8814,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Soft Clipper's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Soft Clipper's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Soft Clipper",
@@ -8856,7 +8856,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Sprite's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Sprite's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Sprite",
@@ -8901,7 +8901,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Sprite's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Sprite's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Sprite",
@@ -8946,7 +8946,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Sprite's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Sprite's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Sprite",
@@ -8991,7 +8991,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Sprite's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Sprite's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Sprite",
@@ -9036,7 +9036,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Sprite's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Sprite's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Sprite",
@@ -9081,7 +9081,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Stutter's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Stutter's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Stutter",
@@ -9123,7 +9123,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Stutter's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Stutter's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Stutter",
@@ -9165,7 +9165,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Stutter's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Stutter's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Stutter",
@@ -9207,7 +9207,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Stutter's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Stutter's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Stutter",
@@ -9249,7 +9249,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Stutter's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Stutter's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Stutter",
@@ -9291,7 +9291,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Tape Double Track's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Tape Double Track's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - Qubiq - AIR Tape Double Track",
@@ -9335,7 +9335,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Tape Double Track's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Tape Double Track's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - Qubiq - AIR Tape Double Track",
@@ -9379,7 +9379,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Tape Double Track's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Tape Double Track's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - Qubiq - AIR Tape Double Track",
@@ -9423,7 +9423,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Tape Double Track's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Tape Double Track's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - Qubiq - AIR Tape Double Track",
@@ -9467,7 +9467,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Tape Double Track's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Tape Double Track's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - Qubiq - AIR Tape Double Track",
@@ -9511,7 +9511,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Tape Echo's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Tape Echo's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - Qubiq - AIR Tape Echo",
@@ -9554,7 +9554,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Tape Echo's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Tape Echo's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - Qubiq - AIR Tape Echo",
@@ -9597,7 +9597,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Tape Echo's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Tape Echo's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - Qubiq - AIR Tape Echo",
@@ -9640,7 +9640,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Tape Echo's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Tape Echo's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - Qubiq - AIR Tape Echo",
@@ -9683,7 +9683,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Tape Echo's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Tape Echo's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - Qubiq - AIR Tape Echo",
@@ -9726,7 +9726,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Tape Saturator's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Tape Saturator's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - Qubiq - AIR Tape Saturator",
@@ -9769,7 +9769,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Tape Saturator's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Tape Saturator's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - Qubiq - AIR Tape Saturator",
@@ -9812,7 +9812,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Tape Saturator's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Tape Saturator's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - Qubiq - AIR Tape Saturator",
@@ -9855,7 +9855,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Tape Saturator's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Tape Saturator's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - Qubiq - AIR Tape Saturator",
@@ -9898,7 +9898,7 @@
    "format": "Qubiq",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Tape Saturator's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Tape Saturator's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - Qubiq - AIR Tape Saturator",
@@ -9941,7 +9941,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Cartoon skin for Vocal Distortion's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Cartoon skin for Vocal Distortion's touch-screen pages: thick ink outlines and bright comic colours. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Vocal Distortion",
@@ -9983,7 +9983,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Sakura skin for Vocal Distortion's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Sakura skin for Vocal Distortion's touch-screen pages: soft pinks and cherry blossom. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Vocal Distortion",
@@ -10025,7 +10025,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Neon skin for Vocal Distortion's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Neon skin for Vocal Distortion's touch-screen pages: glowing outlines on dark purple. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Vocal Distortion",
@@ -10067,7 +10067,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Glitch skin for Vocal Distortion's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Glitch skin for Vocal Distortion's touch-screen pages: broken-screen colours, scan lines and pixel blocks. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Vocal Distortion",
@@ -10109,7 +10109,7 @@
    "format": "MPC",
    "version": "1.0.0",
    "status": "available",
-   "summary": "Street Stencil skin for Vocal Distortion's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. Restore the factory skin before you change styles.",
+   "summary": "Street Stencil skin for Vocal Distortion's touch-screen pages: spray paint and stencils on concrete. Unofficial fan skin, not yet tried on a real MPC. On an MPC with Plugin Store 1.1.2 or older, tap RESTORE before you change styles.",
    "target": {
     "mode": "folder",
     "folder": "AIR Music Technology - MPC - AIR Vocal Distortion",

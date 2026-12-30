@@ -35,6 +35,7 @@
 
 #include "mbedtls/sha256.h"
 #include "https.h"
+#include <set>
 #include "json.h"
 #ifdef ECHOSCAPE_THUMBS_H
 #include ECHOSCAPE_THUMBS_H   // the launcher (../mpc-launcher) bakes its own, newer set of thumbnails
@@ -378,6 +379,45 @@ private:
         std::string m; J j;
         if (readFile(markerOf(it), m) && parseJson(m, j) && j["id"].str() == it.id) { it.installed = true; it.instVersion = j["version"].str("0"); }
     }
+    // Puts the factory files of a backup (backup.json) back and deletes the files the skin added.
+    std::string putFactoryBack(const Item& it, J& j)
+    {
+        const std::string dest = it.where + "/" + (j["folder"].str().empty() ? std::string("Plugin Skins") : j["folder"].str());
+        for (auto& r : j["saved"].a) if (!copyFile(it.where + "/" + kBackup + "/" + r.str(), dest + "/" + r.str())) return "Could not restore " + r.str();
+        for (auto& r : j["added"].a) std::remove((dest + "/" + r.str()).c_str());
+        std::remove((it.where + "/" + kBackup + "/skin.json").c_str());
+        return "";
+    }
+    // Before a skin is written: if another skin is on now, put the factory files back first, so nothing of it stays
+    // behind. Then save every factory file the new skin replaces. A file already listed in the backup is never saved
+    // again (it may hold a skin by now); files an earlier skin did not touch are added to the backup.
+    std::string keepFactoryFiles(const Item& it, const std::string& dest, const std::vector<std::string>& rels)
+    {
+        const std::string dir = it.where + "/" + kBackup;
+        std::string bj, m; J j, mj; std::vector<std::string> saved, added; std::set<std::string> known;
+        const bool had = isFile(dir + "/backup.json");
+        if (had) {
+            if (!readFile(dir + "/backup.json", bj) || !parseJson(bj, j) || j["saved"].t != J::Arr) return "The factory backup of " + it.instrument + " can't be read. Install this skin from a computer.";
+            for (auto& r : j["saved"].a) { saved.push_back(r.str()); known.insert(r.str()); }
+            for (auto& r : j["added"].a) { added.push_back(r.str()); known.insert(r.str()); }
+            if (isFile(dir + "/skin.json") && !(readFile(dir + "/skin.json", m) && parseJson(m, mj) && mj["id"].str() == it.id)) {
+                const std::string e = putFactoryBack(it, j); if (!e.empty()) return e;
+            }
+        }
+        bool fresh = !had;
+        for (auto& r : rels) {
+            if (known.count(r)) continue;
+            fresh = true;
+            const std::string f = dest + "/" + r;
+            if (!isFile(f)) { added.push_back(r); continue; }
+            if (!copyFile(f, dir + "/" + r)) return "Could not back up " + r + " (is the drive full or read-only?)";
+            saved.push_back(r);
+        }
+        if (!fresh) return "";
+        auto arr = [](const std::vector<std::string>& v) { std::string o; for (auto& r : v) o += std::string(o.empty() ? "" : ",") + "\"" + jsonEsc(r) + "\""; return "[" + o + "]"; };
+        const std::string out = "{\"by\":\"ECHOSCAPE Plugin Store (MPC)\",\"folder\":\"" + jsonEsc(it.tPath) + "\",\"saved\":" + arr(saved) + ",\"added\":" + arr(added) + "}";
+        return writeFileAtomic(dir + "/backup.json", (const uint8_t*)out.data(), out.size()) ? "" : "Could not write the backup.";
+    }
     std::string writePack(const Item& it, const std::vector<uint8_t>& zip)
     {
         std::vector<ZipEntry> es; std::string err;
@@ -393,17 +433,7 @@ private:
             if (rel.find("..") != std::string::npos || rel.empty() || rel[0] == '/' || rel.find('\\') != std::string::npos) return "Unsafe path in the zip.";
             rels.push_back(rel);
         }
-        // skins: first keep every factory file the skin replaces (only once: a later backup would hold a skin)
-        if (skin && !isFile(it.where + "/" + kBackup + "/backup.json")) {
-            std::string saved, added; int n = 0;
-            for (auto& r : rels) {
-                const std::string f = dest + "/" + r;
-                if (isFile(f)) { if (!copyFile(f, it.where + "/" + kBackup + "/" + r)) return "Could not back up " + r + " (is the drive full or read-only?)"; saved += std::string(n++ ? "," : "") + "\"" + jsonEsc(r) + "\""; }
-                else added += std::string(added.empty() ? "" : ",") + "\"" + jsonEsc(r) + "\"";
-            }
-            const std::string bj = "{\"by\":\"ECHOSCAPE Plugin Store (MPC)\",\"folder\":\"" + jsonEsc(it.tPath) + "\",\"saved\":[" + saved + "],\"added\":[" + added + "]}";
-            if (!writeFileAtomic(it.where + "/" + kBackup + "/backup.json", (const uint8_t*)bj.data(), bj.size())) return "Could not write the backup.";
-        }
+        if (skin) { const std::string e = keepFactoryFiles(it, dest, rels); if (!e.empty()) return e; }
         std::vector<uint8_t> data; size_t k = 0; std::string list;
         for (auto& e : es) {
             if (e.name.back() == '/') continue;
@@ -423,10 +453,7 @@ private:
         if (it.type == "skin") {
             std::string bj; J j;
             if (!readFile(it.where + "/" + kBackup + "/backup.json", bj) || !parseJson(bj, j)) return "No factory backup in " + it.instrument + "'s folder.";
-            const std::string dest = it.where + "/" + (j["folder"].str().empty() ? std::string("Plugin Skins") : j["folder"].str());
-            for (auto& r : j["saved"].a) if (!copyFile(it.where + "/" + kBackup + "/" + r.str(), dest + "/" + r.str())) return "Could not restore " + r.str();
-            for (auto& r : j["added"].a) std::remove((dest + "/" + r.str()).c_str());
-            std::remove((it.where + "/" + kBackup + "/skin.json").c_str());
+            const std::string e = putFactoryBack(it, j); if (!e.empty()) return e;
         } else {
             std::string m; J j; const std::string d = packDest(it);
             if (!readFile(markerOf(it), m) || !parseJson(m, j)) return "This pack is not on the drive.";
@@ -467,6 +494,10 @@ private:
             v.push_back(it);
         }
         std::stable_sort(v.begin(), v.end(), [](const Item& a, const Item& b) { return (a.status == "coming-soon") < (b.status == "coming-soon"); });
+        // skins: instruments and effects found on this MPC first, all styles of one next to each other
+        if (view == vSkins) std::stable_sort(v.begin(), v.end(), [](const Item& a, const Item& b) {
+            const int na = a.where.empty() ? 2 : a.writable ? 0 : 1, nb = b.where.empty() ? 2 : b.writable ? 0 : 1;
+            return na != nb ? na < nb : lower(a.instrument) < lower(b.instrument); });
         return v;
     }
     int stateOf(const Item& it)
