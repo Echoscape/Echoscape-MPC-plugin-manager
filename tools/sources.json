@@ -349,20 +349,25 @@
     {
       "id": "culture",
       "repo": "Echoscape/CULTURE-MPC-VST",
-      "zip": "../MPC ZIPS/culture-1.0.1-mpc.zip",
+      "zip": [
+        "releases/Culture-*-MPC-Gen1-arm32.zip",
+        "releases/Culture-*-MPC-Gen2-arm64.zip"
+      ],
       "tags": [
         "sampler",
         "library",
         "one-shots"
       ],
-      "screens": [
-        "MAP",
-        "FIND",
-        "GROW",
-        "DESIGN",
-        "SEQ"
+      "images": [
+        "previews/Culture_MAP.png",
+        "previews/Culture_PLAY.png",
+        "previews/Culture_SEQ.png",
+        "previews/Culture_FIND.png",
+        "previews/Culture_GROW.png",
+        "previews/Culture_DESIGN.png"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.1.0: basses and tonal sounds move to the nearest note of your key, so sounds from different packs fit together. Tune Pads on the Play page turns this on or off. Low 808s are read at the right pitch. New knobs and step bars, in case the old ones left the screen blank on some units. Existing projects sound the same."
     },
     {
       "id": "crate-lab",
@@ -413,13 +418,16 @@
         "melody",
         "pads"
       ],
-      "screens": [
-        "PLAY",
-        "SEQ A",
-        "SYNTH",
-        "MOD"
+      "images": [
+        "previews/Starline_PLAY.png",
+        "previews/Starline_SEQ_A.png",
+        "previews/Starline_SYNTH.png",
+        "previews/Starline_MOD.png",
+        "previews/Starline_SEQ_B.png",
+        "previews/Starline_SEQ_C.png"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.1.0: the lines now follow each pad's chord, so notes on the beat and long notes fit. Harmony on the Play page turns this on or off. Four presets are steadier in pitch. Fixed: using several Starlines in one project could crash. New knobs and step bars, in case the old ones left the screen blank on some units. Existing projects sound the same."
     },
     {
       "id": "chrome-horizon",
