@@ -218,6 +218,7 @@ def main():
     for p in cat.get('skins', []) + cat.get('presetPacks', []):
         if p['id'].startswith('presets-') and 'skin-' + p['id'][len('presets-'):] in skin_ids:
             continue
+        if p.get('style'): continue   # style skins are many and hosted elsewhere: they use the generic thumbnail
         ids.append(p['id'])
         if p.get('tile'): TILE_PATHS[p['id']] = os.path.join(repo, p['tile'])
     # assets
