@@ -1513,10 +1513,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Splinter",
    "download": {
-    "url": "plugins/splinter/splinter-1.0.1-mpc.zip",
-    "size": 1276836,
-    "sha256": "442f64464d688ead12d8648a03a7f9743d21e391e2d454552296fae901ac23be",
-    "files": 110
+    "url": "plugins/splinter/splinter-1.1.0-mpc.zip",
+    "size": 2461748,
+    "sha256": "1903bb8427832dfb8ea9b41f8f4fd222dbff3317b2b72c6413fc8837ed05436d",
+    "files": 133
    },
    "builds": [
     "mpc-arm32",
@@ -1525,13 +1525,13 @@
    "userData": [],
    "name": "Splinter",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
+   "version": "1.1.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "ESpl",
-   "summary": "Slice sequencer. Up to four loops (built-in or WAVs from the drive) are sliced, then ROLL builds new patterns that stay in time and in key. Per-step editing, two FX buses, plays .splinter presets from the desktop version.",
+   "summary": "Slice sequencer. Up to four loops (built-in or WAVs from the drive) are sliced, then ROLL builds new patterns that stay in time and in key. Per-step editing, two FX buses, plays .splinter presets from the desktop version. MPCe pad corners roll, reverse or pitch the slice you hold, and six patch cables form a mod matrix.",
    "released": "2026-12-25",
-   "changelog": "1.0.1: new page design.",
+   "changelog": "1.1.0: the corner of the MPCe pad you hit plays the slice straight, rolled, reversed or an octave up, and on the pads that run the sequence it changes every step. One switch turns it on or off (MPC Live III and XL, with MPE on for the track). New mod matrix with six patch cables. Existing projects sound the same. 1.0.1: new page design.",
    "tile": "plugins/splinter/tile.png",
    "images": [
     "plugins/splinter/shot1.jpg",

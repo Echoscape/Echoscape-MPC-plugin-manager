@@ -711,6 +711,8 @@
       ],
       "images": [
         "previews/Splinter_PERFORM.png",
+        "previews/Splinter_PADS.png",
+        "previews/Splinter_CABLES.png",
         "previews/Splinter_SEQ.png",
         "previews/Splinter_SLICE.png",
         "previews/Splinter_LOOPS.png",
@@ -718,7 +720,7 @@
         "previews/Splinter_BUS_A.png"
       ],
       "released": "2026-12-25",
-      "changelog": "1.0.1: new page design."
+      "changelog": "1.1.0: the corner of the MPCe pad you hit plays the slice straight, rolled, reversed or an octave up, and on the pads that run the sequence it changes every step. One switch turns it on or off (MPC Live III and XL, with MPE on for the track). New mod matrix with six patch cables. Existing projects sound the same. 1.0.1: new page design."
     },
     {
       "id": "loop-shifter-2",
