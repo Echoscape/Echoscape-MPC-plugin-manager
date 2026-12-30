@@ -664,6 +664,8 @@
       ],
       "images": [
         "previews/Daydream_DREAM.png",
+        "previews/Daydream_PADS.png",
+        "previews/Daydream_CABLES.png",
         "previews/Daydream_STYLE.png",
         "previews/Daydream_START.png",
         "previews/Daydream_MIX.png",
@@ -671,7 +673,7 @@
       ],
       "summary": "Eight takes on a musical idea, from close to wild. Start from one of ten styles, your own keys or drums, or a MIDI file, and Daydream writes chords, bass, melody, arp and drums, plays them with built-in sounds and saves them as .mid files.",
       "released": "2026-12-25",
-      "changelog": "1.1.0: a new night-sky interface with five simple pages. Tap a moon to pick a dream. You now hear yourself while it listens. 1.0.1: new page design."
+      "changelog": "1.2.0: hit MPCe pads 1 to 8 to pick a dream, and the corner you hit plays it closer, wilder, sparser or busier, with one switch to turn it on or off (MPC Live III and XL, with MPE on for the track). New mod matrix with six patch cables. SETUP is now a second press of the PADS key. Existing projects sound the same. 1.1.0: a new night-sky interface with five simple pages. Tap a moon to pick a dream. You now hear yourself while it listens. 1.0.1: new page design."
     },
     {
       "id": "holovox",
