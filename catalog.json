@@ -5382,24 +5382,25 @@
   {
    "id": "chop-lab-android",
    "name": "Chop Lab",
-   "version": "2.7.1",
+   "version": "2.8.0",
    "requires": "Android 6.0 or later",
    "repo": "Echoscape/MPC-Chop-Lab",
    "released": "2026-12-30",
    "summary": "The sample chopper as a phone and tablet app: import or record audio, detect tempo and key, chop it to pads, build drums with your own sounds, and export WAVs, MPC programs and MIDI.",
-   "changelog": "2.7.1: recipes that cut on transients now use their own sensitivity; in 2.7 they always cut at maximum. 2.7: type or nudge each chop's start time (±1 s and a fine step), and Recipes: 2,100 ways to cut and flip a sample in 21 packs, with Surprise me. 2.6: Freesound search on the Find page, and every loop keeps its credit (CREDITS.txt in the export). 2.5: touch and controller mode for Windows handhelds. 2.4: every effect is on the FX tab, and can go on a pad, a bank, a selection or the whole sample. Import your own drum sounds, one at a time or as a whole kit. Drum program export includes all 9 drums. 2.3: handheld mode for the ANBERNIC RG Rotate.",
+   "changelog": "2.8: the Breaks page, a third channel for drum breaks. Load a break or start from 8 built-in ones, cut it, flip it with 18 presets and play it with the chops and the drum machine. The export now writes MIDI for every chop and drum pattern and for the song. 2.7.1: recipes that cut on transients now use their own sensitivity; in 2.7 they always cut at maximum. 2.7: type or nudge each chop's start time (±1 s and a fine step), and Recipes: 2,100 ways to cut and flip a sample in 21 packs, with Surprise me. 2.6: Freesound search on the Find page, and every loop keeps its credit (CREDITS.txt in the export). 2.5: touch and controller mode for Windows handhelds. 2.4: every effect is on the FX tab, and can go on a pad, a bank, a selection or the whole sample. Import your own drum sounds, one at a time or as a whole kit. Drum program export includes all 9 drums. 2.3: handheld mode for the ANBERNIC RG Rotate.",
    "permissions": "Asks for the microphone (only to record samples) and internet access.",
    "download": {
-    "url": "android/chop-lab-android/chop-lab-android-2.7.1.apk",
-    "size": 95078,
-    "sha256": "bc65957b8649a972eb58a0e557fcd21244e3e8f07b8e0e87849d9f63b860e00c"
+    "url": "android/chop-lab-android/chop-lab-android-2.8.0.apk",
+    "size": 111462,
+    "sha256": "56b247fac224ef651edd31723fb54695572b7dd3be216b47761c9051f6e95d54"
    },
    "images": [
     "android/chop-lab-android/shot1.jpg",
     "android/chop-lab-android/shot2.jpg",
     "android/chop-lab-android/shot3.jpg",
     "android/chop-lab-android/shot4.jpg",
-    "android/chop-lab-android/shot5.jpg"
+    "android/chop-lab-android/shot5.jpg",
+    "android/chop-lab-android/shot6.jpg"
    ]
   }
  ],
