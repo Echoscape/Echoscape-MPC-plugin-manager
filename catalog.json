@@ -787,10 +787,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Culture",
    "download": {
-    "url": "plugins/culture/culture-1.0.1-mpc.zip",
-    "size": 5588314,
-    "sha256": "6b3485e238b8925db38be099b84c254b14025253d8896244a082c3c4226f57d2",
-    "files": 84
+    "url": "plugins/culture/culture-1.1.0-mpc.zip",
+    "size": 6202887,
+    "sha256": "a4a3c6b6639216f364cc66c79ab51f1f023576fb25d94a75bf48e7b91461c370",
+    "files": 86
    },
    "builds": [
     "mpc-arm32",
@@ -801,13 +801,13 @@
    ],
    "name": "Culture",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
+   "version": "1.1.0",
    "kind": "instrument",
    "category": "Sampler",
    "uid": "EDWt",
    "summary": "A sample-library lab. Your one-shots become a map; the pads fill with the nearest sounds. Find by example or by words, breed new sounds (Spawn, Grow, Mill, Stack), design them with an 8-block chain, and play them as kits, keys and a step sequencer.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.1.0: basses and tonal sounds move to the nearest note of your key, so sounds from different packs fit together. Tune Pads on the Play page turns this on or off. Low 808s are read at the right pitch. New knobs and step bars, in case the old ones left the screen blank on some units. Existing projects sound the same.",
    "tile": "plugins/culture/tile.png",
    "images": [
     "plugins/culture/shot1.jpg",
@@ -912,10 +912,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Starline",
    "download": {
-    "url": "plugins/starline/starline-1.0.0-mpc.zip",
-    "size": 1603879,
-    "sha256": "8b8fd75ddfad20b1b53481ac5f13afd048c162e4ea1f13853239533c2235ce09",
-    "files": 25
+    "url": "plugins/starline/starline-1.1.0-mpc.zip",
+    "size": 2636453,
+    "sha256": "c01df1d98c58117de44661c698c4e9a602ab6a30b836a819546abdb0549f1e5d",
+    "files": 31
    },
    "builds": [
     "mpc-arm32",
@@ -924,13 +924,13 @@
    "userData": [],
    "name": "Starline",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.1.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "EmJg",
    "summary": "Lead-melody pads. Each pad plays a sequenced lead line or arp from its own scale degree, MPCe quadrants pick 4 variations, 12 genres x 8 pattern presets with editable step lanes, an analog-style synth that reads Diva .h2p presets.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.1.0: the lines now follow each pad's chord, so notes on the beat and long notes fit. Harmony on the Play page turns this on or off. Four presets are steadier in pitch. Fixed: using several Starlines in one project could crash. New knobs and step bars, in case the old ones left the screen blank on some units. Existing projects sound the same.",
    "tile": "plugins/starline/tile.png",
    "images": [
     "plugins/starline/shot1.jpg",
