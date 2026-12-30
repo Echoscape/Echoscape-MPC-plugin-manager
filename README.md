@@ -38,9 +38,9 @@ Every plugin page, the drive panel and the 🐞 **Feedback** button open a short
 
 ## The catalog
 
-81 plugins, plus the Plugin Store itself. All of them have builds for both MPC generations.
+80 plugins, plus the Plugin Store itself. All of them have builds for both MPC generations.
 
-- **Instruments:** Alloy, Chop Lab, Chrome Horizon, Constellation, Crate Lab, Culture, Daydream, Drumline, Hive Mind, HoloVox, HyperDrum, Kage Groove, Kitsune Vox, Lantern Drums, Loop Shifter, Loop Shifter 2, Mono Eye, Neon Foundry, Overgrowth, Scrawl, Seedbank, Splinter, Starline, Step Shrine, Supernova, Synthetic Muse, Wave Lanes.
+- **Instruments:** Alloy, Chop Lab, Chrome Horizon, Constellation, Crate Lab, Culture, Daydream, Drumline, Hive Mind, HoloVox, HyperDrum, Kage Groove, Kitsune Vox, Lantern Drums, Loop Shifter, Mono Eye, Neon Foundry, Overgrowth, Scrawl, Seedbank, Splinter, Starline, Step Shrine, Supernova, Synthetic Muse, Wave Lanes.
 - **Effects:** Abyss, Aesthetica, Akiba, Altiverse, Aurora Vox, Bloom, Brain Freeze, Capsule, Colorwheel, Contour, Cosmos Grain, Drop Zone, ERAs 1960s, ERAs 1970s, ERAs 1980s, ERAs 1990s, ERAs 2000s, ERAs 2010s, ERAs 2020s, Fatal Error, Ghost Echoes, Glaze, Glee Club, Glitch Grid, Glitter Bomb, Grain Ghost, Guitar2Synth, Infinite Warp, Lift Off, Loop Kaiten, Mall Verb, Meltdown, Meltdown Classic, Mixtape 95, Model 6, Multiverse, Overdrive Kizuna, Pixel Pop, Prism Shift, Recoil, Rift, Series 9, Shoegaze Board, Spectra Phase, Spectra Resynth, Spectra Shape, Spectra Verb, Squeaky Clean, Static Shock, Stutter Pop, SubSpace, Sugar Rush, Vox 2000, Warp Zone.
 
 | File | What it is |
