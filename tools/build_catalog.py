@@ -292,6 +292,7 @@ def main():
         plugin_files = {}
         if sources:
             folder_name, manifest, plugin_files = read_plugin(sources, e.get("exclude", ()), e.get("keep", ()))
+            manifest = build_mpc_sample.apply_layout(pid, manifest, plugin_files)
             version = manifest.get("version", "1.0.0")
             rel = sorted(plugin_files)
             desktop = tuple(x for x in (manifest.get("macOS-arm64"), manifest.get("macOS-intel64")) if x)

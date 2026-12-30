@@ -144,6 +144,10 @@ refresh only this, run `python3 tools/build_mpc_sample.py`. An effect with `knob
 ready*. One without them, or with the SDK template's leftover *Gain / Tone / Mix* on other parameters, goes under *Knobs not
 named yet* until its `plugin.json` gets a mapping (see `docs/knob-fx.md` in the MPC Plugin SDK).
 
+`tools/knobs.json` holds the layouts of 24 effects that were released without one. Both scripts write them into the published
+`plugin.json`, under a new version number. The zips in the plugins' own repos don't have them. A layout counts only for the
+version it was checked against, so for a later release check the parameter numbers and update its entry.
+
 ## On the MPC itself: the Plugin Store plugin
 
 The store also runs **as a plugin on standalone MPCs** (MPC OS 3.10.1 or later), so
