@@ -1,6 +1,86 @@
 {
  "plugins": [
   {
+   "name": "Splinter",
+   "summary": "Load up to four loops and press ROLL. Splinter slices them and builds a new pattern from the pieces, as many times as you like, then lets you change any step by hand.",
+   "url": "https://thumpertrax.gumroad.com/l/qpcxt",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/splinter/tile.png",
+   "shot": "plugins/splinter/shot1.jpg"
+  },
+  {
+   "name": "HoloVox",
+   "summary": "HoloVox sings. Pick a phrase and a voice, play a melody and it sings the next syllable on every note. Add your own lyrics from a simple text file.",
+   "url": "https://thumpertrax.gumroad.com/l/pzcta",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/holovox/tile.png",
+   "shot": "plugins/holovox/shot1.jpg"
+  },
+  {
+   "name": "HyperDrum",
+   "summary": "HyperDrum makes every drum from scratch, with no samples. Pick one of 16 kits, hold ROLL for fills, and turn a few big knobs to change the whole kit while you play.",
+   "url": "https://thumpertrax.gumroad.com/l/igjqmt",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/hyperdrum/tile.png",
+   "shot": "plugins/hyperdrum/shot1.jpg"
+  },
+  {
+   "name": "Lantern Drums",
+   "summary": "Lantern Drums builds each drum from three layers: a synth tone and two samples. Shape all eight, then program them on the built-in 16-step sequencer or play them from the pads.",
+   "url": "https://thumpertrax.gumroad.com/l/kyshzh",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/lantern-drums/tile.png",
+   "shot": "plugins/lantern-drums/shot1.jpg"
+  },
+  {
+   "name": "Drumline",
+   "summary": "Drumline puts a marching band's drum section in your MPC. Press Play and a loop runs with your song, or switch to PADS and play its strokes yourself.",
+   "url": "https://thumpertrax.gumroad.com/l/ijkxlr",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/drumline/tile.png",
+   "shot": "plugins/drumline/shot1.jpg"
+  },
+  {
+   "name": "Kage Groove",
+   "summary": "Kage Groove builds a whole groove from one loop. Rearrange its 16 slices, put a bass line and drums under it, and let the effects row chop it up, all in time with the MPC.",
+   "url": "https://thumpertrax.gumroad.com/l/fsofrw",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/kage-groove/tile.png",
+   "shot": "plugins/kage-groove/shot1.jpg"
+  },
+  {
+   "name": "Hive Mind",
+   "summary": "Hive Mind makes up a groove for you. Each of its eight voices decides when to play in its own way, and they all follow one chord progression, so drums, bass and melody fit together.",
+   "url": "https://thumpertrax.gumroad.com/l/wtpbqm",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/hive-mind/tile.png",
+   "shot": "plugins/hive-mind/shot1.jpg"
+  },
+  {
+   "name": "Overgrowth",
+   "summary": "Hold one pad and Overgrowth plays up to six parts at once, from felt piano and kalimba to birdsong and rain. All of them follow the same chords, so the result stays in tune.",
+   "url": "https://thumpertrax.gumroad.com/l/jettuk",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/overgrowth/tile.png",
+   "shot": "plugins/overgrowth/shot1.jpg"
+  },
+  {
+   "name": "Step Shrine",
+   "summary": "Hold a pad and Step Shrine plays a sequence from it. Pitch, velocity, gate, chords and movement each have their own row of steps, and each row can have its own length and direction, so short patterns keep changing.",
+   "url": "https://thumpertrax.gumroad.com/l/dlcutk",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/step-shrine/tile.png",
+   "shot": "plugins/step-shrine/shot1.jpg"
+  },
+  {
+   "name": "Mono Eye",
+   "summary": "Mono Eye makes wobbling, growling basslines. Turn the Wobble knob to speed the movement up or slow it down in time with your track, and the Sound knob to change the tone.",
+   "url": "https://thumpertrax.gumroad.com/l/ukdwoc",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/mono-eye/tile.png",
+   "shot": "plugins/mono-eye/shot1.jpg"
+  },
+  {
    "name": "Neon Foundry",
    "summary": "Neon Foundry is a poly synth built to move. Two step sequencers, two LFOs and a looping envelope can all push the sound around, and one Morph knob can tie it together.",
    "url": "https://thumpertrax.gumroad.com/l/bmsheb",
