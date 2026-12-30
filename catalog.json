@@ -1426,10 +1426,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Daydream",
    "download": {
-    "url": "plugins/daydream/daydream-1.1.0-mpc.zip",
-    "size": 11416960,
-    "sha256": "6f0a663aa8b0fba59db4657a23b26aa5b5985ec9b775438b0fee2435f94a6328",
-    "files": 156
+    "url": "plugins/daydream/daydream-1.2.0-mpc.zip",
+    "size": 14100236,
+    "sha256": "8537f9e2b4a4f92a1699987a769f8e98865917b9686d81982a0533dfe87f7d33",
+    "files": 198
    },
    "builds": [
     "mpc-arm32",
@@ -1440,20 +1440,21 @@
    ],
    "name": "Daydream",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.1.0",
+   "version": "1.2.0",
    "kind": "instrument",
    "category": "Instrument",
    "uid": "EdDr",
    "summary": "Eight takes on a musical idea, from close to wild. Start from one of ten styles, your own keys or drums, or a MIDI file, and Daydream writes chords, bass, melody, arp and drums, plays them with built-in sounds and saves them as .mid files.",
    "released": "2026-12-25",
-   "changelog": "1.1.0: a new night-sky interface with five simple pages. Tap a moon to pick a dream. You now hear yourself while it listens. 1.0.1: new page design.",
+   "changelog": "1.2.0: hit MPCe pads 1 to 8 to pick a dream, and the corner you hit plays it closer, wilder, sparser or busier, with one switch to turn it on or off (MPC Live III and XL, with MPE on for the track). New mod matrix with six patch cables. SETUP is now a second press of the PADS key. Existing projects sound the same. 1.1.0: a new night-sky interface with five simple pages. Tap a moon to pick a dream. You now hear yourself while it listens. 1.0.1: new page design.",
    "tile": "plugins/daydream/tile.png",
    "images": [
     "plugins/daydream/shot1.jpg",
     "plugins/daydream/shot2.jpg",
     "plugins/daydream/shot3.jpg",
     "plugins/daydream/shot4.jpg",
-    "plugins/daydream/shot5.jpg"
+    "plugins/daydream/shot5.jpg",
+    "plugins/daydream/shot6.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic"
