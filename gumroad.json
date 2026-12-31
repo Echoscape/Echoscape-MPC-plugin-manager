@@ -1,6 +1,86 @@
 {
  "plugins": [
   {
+   "name": "ERAs 2020s",
+   "summary": "One plugin for tight modern gain, hyperpop vocals and lo-fi tape. Switch on the sections you want, or start from a preset and change it from there.",
+   "url": "https://thumpertrax.gumroad.com/l/xllpct",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/eras-2020s/tile.png",
+   "shot": "plugins/eras-2020s/shot1.jpg"
+  },
+  {
+   "name": "ERAs 2010s",
+   "summary": "One plugin for dreamy chorus, bedroom vocals, pumping mixes and VHS haze. Switch on the sections you want, or start from a preset and change it from there.",
+   "url": "https://thumpertrax.gumroad.com/l/bdjbtl",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/eras-2010s/tile.png",
+   "shot": "plugins/eras-2010s/shot1.jpg"
+  },
+  {
+   "name": "ERAs 2000s",
+   "summary": "One plugin for garage rock, filter house, robot vocals and loud masters. Switch on the sections you want, or start from a preset and change it from there.",
+   "url": "https://thumpertrax.gumroad.com/l/kvyorm",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/eras-2000s/tile.png",
+   "shot": "plugins/eras-2000s/shot1.jpg"
+  },
+  {
+   "name": "ERAs 1990s",
+   "summary": "One plugin for grunge distortion, crushed breaks and four-track demos. Switch on the sections you want, or start from a preset and change it from there.",
+   "url": "https://thumpertrax.gumroad.com/l/oqygsv",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/eras-1990s/tile.png",
+   "shot": "plugins/eras-1990s/shot1.jpg"
+  },
+  {
+   "name": "ERAs 1980s",
+   "summary": "One plugin for chorus, gated drums, big reverbs and bright digital masters. Switch on the sections you want, or start from a preset and change it from there.",
+   "url": "https://thumpertrax.gumroad.com/l/rjtctn",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/eras-1980s/tile.png",
+   "shot": "plugins/eras-1980s/shot1.jpg"
+  },
+  {
+   "name": "ERAs 1970s",
+   "summary": "One plugin for phasers, envelope funk, dead drum rooms and warm tape. Switch on the sections you want, or start from a preset and change it from there.",
+   "url": "https://thumpertrax.gumroad.com/l/neitdj",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/eras-1970s/tile.png",
+   "shot": "plugins/eras-1970s/shot1.jpg"
+  },
+  {
+   "name": "ERAs 1960s",
+   "summary": "One plugin for jangly guitars, fuzz, spring reverb and mono tape. Switch on the sections you want, or start from a preset and change it from there.",
+   "url": "https://thumpertrax.gumroad.com/l/csrvor",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/eras-1960s/tile.png",
+   "shot": "plugins/eras-1960s/shot1.jpg"
+  },
+  {
+   "name": "SubSpace",
+   "summary": "Put SubSpace on a track and press play. It listens for the key, chords and kicks, then writes a bass line underneath and plays it with its own synth.",
+   "url": "https://thumpertrax.gumroad.com/l/kbuhuh",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/subspace/tile.png",
+   "shot": "plugins/subspace/shot1.jpg"
+  },
+  {
+   "name": "Glee Club",
+   "summary": "Play or sing one line and Glee Club adds a harmony that stays in key. Turn up Blend and up to six singers join in behind it.",
+   "url": "https://thumpertrax.gumroad.com/l/xmgrkq",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/glee-club/tile.png",
+   "shot": "plugins/glee-club/shot1.jpg"
+  },
+  {
+   "name": "Supernova",
+   "summary": "Hold a pad and Supernova builds a riser that lands on the beat. Set how long it takes, shape how every part moves from start to end, and finish with a hit or a fall.",
+   "url": "https://thumpertrax.gumroad.com/l/guawth",
+   "price": "Pay what you want, from $0",
+   "tile": "plugins/supernova/tile.png",
+   "shot": "plugins/supernova/shot1.jpg"
+  },
+  {
    "name": "Splinter",
    "summary": "Load up to four loops and press ROLL. Splinter slices them and builds a new pattern from the pieces, as many times as you like, then lets you change any step by hand.",
    "url": "https://thumpertrax.gumroad.com/l/qpcxt",
