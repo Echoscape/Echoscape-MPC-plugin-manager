@@ -11,7 +11,7 @@
   "issues": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/issues",
   "feedbackEmail": "ThumperMusic86@gmail.com"
  },
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "plugins": [
   {
    "id": "chop-lab",
@@ -364,15 +364,15 @@
    "repo": "Echoscape/GLAZE-MPC-VST",
    "tags": [
     "finisher",
-    "one knob"
+    "multi-effect"
    ],
    "status": "available",
    "folder": "ECHOSCAPE - VST - Glaze",
    "download": {
-    "url": "plugins/glaze/glaze-1.0.1-mpc.zip",
-    "size": 23374195,
-    "sha256": "0f295dfd8c9662cad61e374fcc05f58104fd5f9a5719dbbe599231d50f3d64a3",
-    "files": 54
+    "url": "plugins/glaze/glaze-2.0.0-mpc.zip",
+    "size": 35680122,
+    "sha256": "eff20b48373a5f104f765a490981f472d17329f6f91ae0cfd0e31dde5eb5db7e",
+    "files": 414
    },
    "builds": [
     "mpc-arm32",
@@ -381,34 +381,36 @@
    "userData": [],
    "name": "Glaze",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
+   "version": "2.0.0",
    "kind": "effect",
    "category": "Effect",
    "uid": "ErrE",
-   "summary": "One-knob finishing effects. 6 engines x 12 modes, one big Effect knob, 4 macros, loads UJAM Finisher .patch presets.",
+   "summary": "Six effect engines that can run together: NEO, RETRO, DYNAMO, FLUXX, BOOST and MICRO. Each has its own page, 12 modes, 12 presets, one big Amount dial and four controls.",
    "released": "2026-12-08",
-   "changelog": "1.0.1: replaces the screen parts that probably kept the interface from showing on the MPC. The pages look the same and the sound is unchanged.",
+   "changelog": "2.0.0: a new interface. NEO, RETRO, DYNAMO, FLUXX, BOOST and MICRO are now separate effects with their own pages, settings and on/off switches, and you can run several together. New: 72 built-in presets, 12 for each engine. Every mode shows its name and what it does, and about 20 controls that did little or nothing now change the sound. Projects made with version 1 sound the same.",
    "tile": "plugins/glaze/tile.png",
    "images": [
     "plugins/glaze/shot1.jpg",
     "plugins/glaze/shot2.jpg",
     "plugins/glaze/shot3.jpg",
     "plugins/glaze/shot4.jpg",
-    "plugins/glaze/shot5.jpg"
+    "plugins/glaze/shot5.jpg",
+    "plugins/glaze/shot6.jpg",
+    "plugins/glaze/shot7.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic",
    "mpcSample": {
     "ready": true,
     "knobs": [
-     "Effect",
-     "Macro 1",
-     "Macro 2"
+     "Amount",
+     "Ctrl 1",
+     "Ctrl 2"
     ],
     "shiftKnobs": [
      "Mode",
      "Engine",
-     "Macro 3"
+     "Ctrl 3"
     ]
    }
   },
