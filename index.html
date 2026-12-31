@@ -888,6 +888,55 @@ function openLauncher(id) {
     </div></div>`;
   openLayer('#product');
 }
+/* catalog.controllers: MIDI controller scripts (.ini + .lua) for the MPC's Devices folder, plain downloads.
+   They live on the MPC's internal drive, not in the plugin folders, so the drive installer doesn't handle them. */
+const controllers = () => S.cat.controllers || [];
+const controllerById = id => controllers().find(c => c.id === id);
+const controllersFiltered = () => controllers().filter(c => matches([c.name, c.summary, ...c.models, ...c.controls, 'midi controller script'].join(' ')));
+const CONTROLLER_STEPS = `<ol>
+        <li>Unzip it. Inside <code>Devices</code> is a folder called <code>ECHOSCAPE</code>.</li>
+        <li>Copy that <code>ECHOSCAPE</code> folder into <code>MPC Documents/Devices</code> on the MPC's <b>internal drive</b>. Make the <code>Devices</code> folder if it isn't there. To reach that drive from a computer, put the MPC in <b>Controller Mode</b> and connect it by USB. Or bring the folder over on a USB drive and move it with the MPC's own Browser. MPC doesn't read these scripts from an SD card or USB drive.</li>
+        <li>On the MPC: <b>Preferences → Enhancements</b>. Turn on <b>Enable Enhancements</b>, then <b>Unverified Controller Scripts</b>.</li>
+        <li>Connect the controller. If it was already connected, turn Unverified Controller Scripts off and on again, or restart the MPC.</li>
+        <li>In <b>Preferences → MIDI/Sync</b>, turn on <b>Control</b> for the controller. Leave <b>Track</b> on to play your tracks with its keys and pads.</li></ol>`;
+const CONTROLLER_DESKTOP = `With the MPC 3 desktop software, copy the <code>ECHOSCAPE</code> folder into <code>C:\\ProgramData\\Akai\\MPC 3\\Devices</code> (Windows) or <code>~/Library/Application Support/Akai/MPC 3/Devices</code> (Mac), then choose <b>Tools → Reload Controller Scripts</b>.`;
+const CONTROLLER_NAMES = `MPC only starts a script when the controller's port name matches one in the <code>.ini</code> file exactly. If nothing happens, look up the name in <b>Preferences → MIDI/Sync</b> and send it to us with <b>Report a bug</b>, or add it to the file yourself.`;
+function controllerCard(c) {
+  return `<article class="card" data-open="${esc(c.id)}">
+    <div class="art">${c.images && c.images.length ? `<img src="${esc(url(c.images[0]))}" alt="" loading="lazy">` : ''}<span class="badge NEW">BETA</span></div>
+    <div class="body">
+      <h3>${esc(c.name)} <span class="v">v${esc(c.version)}</span></h3>
+      <div class="chips"><span class="chip k-skin">Controller script</span><span class="chip">MPC OS 3.11</span></div>
+      <div class="sum">${esc(c.summary)}</div>
+      <div class="foot"><span class="price free">FREE</span><a class="btn sm pri" href="${esc(url(c.download.url))}" download data-stop>Download zip</a></div>
+    </div></article>`;
+}
+function renderControllers() {
+  const list = controllersFiltered();
+  $('#content').innerHTML = list.length ? `<div class="box guide" style="margin-bottom:16px"><h4>Use your MIDI controller with MPC</h4>
+    <div class="muted">A controller script tells MPC what each knob, fader, button and pad of your controller should do. These are test versions: we have checked them against a simulated MPC, not on real hardware yet, so please tell us how they work.</div>
+    <details ${S.q ? '' : 'open'}><summary>How to install</summary>${CONTROLLER_STEPS}</details>
+    <div class="muted"><p>${CONTROLLER_DESKTOP}</p><p>${CONTROLLER_NAMES}</p></div></div>
+    <div class="section-h">CONTROLLER SCRIPTS · ${list.length}</div><div class="grid">${list.map(controllerCard).join('')}</div>`
+    : `<div class="loader"><img src="assets/rabbit-glitch.jpg" alt=""><div>Nothing here.</div></div>`;
+}
+function openController(id) {
+  const c = controllerById(id); if (!c) return;
+  $('#product').innerHTML = `<button class="iconbtn x" data-close>✕</button>
+   <div class="pp">
+    <div class="gal"><div class="main"><img id="gmain" src="${esc(url((c.images || [])[0] || ''))}" alt=""></div></div>
+    <div class="pinfo">
+      <div class="chips"><span class="chip k-skin">Controller script</span><span class="chip">Beta</span></div>
+      <h2>${esc(c.name)}</h2>
+      <div class="sum">${esc(c.summary)}</div>
+      <dl class="specs"><dt>Version</dt><dd>${esc(c.version)}</dd><dt>For</dt><dd>${esc(c.models.join(', '))}</dd><dt>Needs</dt><dd>${esc(c.requires)}</dd><dt>Tested</dt><dd>${esc(c.tested)}</dd><dt>Released</dt><dd>${esc(c.released)}</dd></dl>
+      <div class="actions"><a class="btn pri" href="${esc(url(c.download.url))}" download>⤓ Download zip</a>${S.cat.store.kofi ? `<a class="btn sec" href="${esc(S.cat.store.kofi)}" target="_blank" rel="noopener">♥ Tip on Ko-fi</a>` : ''}${c.source ? `<a class="btn sec" href="${esc(c.source)}" target="_blank" rel="noopener">GitHub</a>` : ''}</div>
+      <div class="box"><h4>What it does</h4><div class="muted guide"><ul>${c.controls.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
+      <div class="box"><h4>Install it</h4><div class="muted guide">${CONTROLLER_STEPS}<p>${CONTROLLER_DESKTOP}</p><p>${CONTROLLER_NAMES}</p></div></div>
+      <div class="actions"><button class="btn ghost sm" data-fb="bug" data-id="${esc(c.id)}">🐞 Report a bug</button><button class="btn ghost sm" data-fb="feedback" data-id="${esc(c.id)}">💬 Feedback</button></div>
+    </div></div>`;
+  openLayer('#product');
+}
 function openApp(id) {
   const a = appById(id); if (!a) return;
   const imgs = a.images || [];
@@ -934,7 +983,7 @@ function card(p) {
       <div class="foot"><span class="price ${(!p.price || p.price === 'free') ? 'free' : ''}">${st.s === 'soon' ? '' : esc(priceLabel(p))}</span>${actionBtn(p)}</div>
     </div></article>`;
 }
-const TABS = [['all', 'All'], ['instrument', 'Instruments'], ['effect', 'Effects'], ['sample', 'MPC Sample'], ['skins', 'Skins'], ['presets', 'Preset packs'], ['apps', 'Windows & Android'], ['installed', 'On my drive'], ['updates', 'Updates'], ['soon', 'Coming soon']];
+const TABS = [['all', 'All'], ['instrument', 'Instruments'], ['effect', 'Effects'], ['sample', 'MPC Sample'], ['skins', 'Skins'], ['presets', 'Preset packs'], ['controllers', 'Controllers'], ['apps', 'Windows & Android'], ['installed', 'On my drive'], ['updates', 'Updates'], ['soon', 'Coming soon']];
 const packs = kind => (kind === 'skins' ? S.cat.skins : S.cat.presetPacks) || [];
 const packById = id => [...packs('skins'), ...packs('presets')].find(p => p.id === id);
 function packsFiltered(kind) {
@@ -956,9 +1005,10 @@ function filtered(tab) {
 function render() {
   if (!S.cat) return;
   if (location.hash === '#contact') { updateDriveBtn(); return; }
-  $('#tabs').innerHTML = TABS.map(([k, l]) => { const n = k === 'sample' ? sampleFiltered().length + sampleApps().length : k === 'apps' ? androidFiltered().length + windowsFiltered().length : (k === 'skins' || k === 'presets') ? packsFiltered(k).length : filtered(k).length; return (k === 'updates' && !n) ? '' : `<button data-tab="${k}" class="${S.tab === k ? 'on' : ''}">${esc(l)}<span class="n">${n}</span></button>`; }).join('');
+  $('#tabs').innerHTML = TABS.map(([k, l]) => { const n = k === 'sample' ? sampleFiltered().length + sampleApps().length : k === 'controllers' ? controllersFiltered().length : k === 'apps' ? androidFiltered().length + windowsFiltered().length : (k === 'skins' || k === 'presets') ? packsFiltered(k).length : filtered(k).length; return (k === 'updates' && !n) ? '' : `<button data-tab="${k}" class="${S.tab === k ? 'on' : ''}">${esc(l)}<span class="n">${n}</span></button>`; }).join('');
   if (S.tab === 'skins' || S.tab === 'presets') { renderPacks(S.tab); updateDriveBtn(); return; }
   if (S.tab === 'apps') { renderApps(); updateDriveBtn(); return; }
+  if (S.tab === 'controllers') { renderControllers(); updateDriveBtn(); return; }
   if (S.tab === 'sample') { renderSample(); updateDriveBtn(); return; }
   const list = filtered(S.tab);
   let html = '';
@@ -1130,7 +1180,7 @@ const FB = { bug: ['🐞 Bug', 'Something broke', 'bug_report.yml', '[Bug] '], f
 function openFeedback(type = 'bug', id) {
   const saved = JSON.parse(localStorage.getItem('echoscape-fb') || '{}');
   const names = plugins().map(p => p.name).concat(['The Plugin Store app', 'Something else'].concat(type === 'idea' ? ['A brand-new plugin'] : []));
-  const item = id && (byId(id) || packById(id) || appById(id) || launcherById(id));
+  const item = id && (byId(id) || packById(id) || appById(id) || launcherById(id) || controllerById(id));
   const pre = item ? item.name : (saved.plugin || names[0]);
   if (item && !names.includes(pre)) names.unshift(pre);
   if (appById(id)) saved.device = 'Android phone or tablet';
@@ -1227,7 +1277,7 @@ document.addEventListener('click', async e => {
     case 'packrestore': return packRestore();
     case 'chopfolder': try { await S.drive.mkdirRoot('Chop Lab Samples'); toast('Made "Chop Lab Samples" on the drive. Drop your WAVs in it.', 'okk'); } catch (err) { toast(esc(err.message), 'err'); } return;
   }
-  if (t.dataset.open) { if (packById(t.dataset.open)) openPack(t.dataset.open); else if (appById(t.dataset.open)) openApp(t.dataset.open); else if (launcherById(t.dataset.open)) openLauncher(t.dataset.open); else openProduct(t.dataset.open); }
+  if (t.dataset.open) { if (packById(t.dataset.open)) openPack(t.dataset.open); else if (appById(t.dataset.open)) openApp(t.dataset.open); else if (launcherById(t.dataset.open)) openLauncher(t.dataset.open); else if (controllerById(t.dataset.open)) openController(t.dataset.open); else openProduct(t.dataset.open); }
 });
 document.addEventListener('change', e => { if (e.target.id === 'packOk' || e.target.id === 'packKeep') packSync(); });
 $('#driveBtn').onclick = () => { renderDriveSheet(); openLayer('#driveSheet'); };

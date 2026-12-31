@@ -176,6 +176,12 @@ The store also comes as a launcher: a tile in the MPC's mode menu that opens it 
 Download it from its card in the store. It works on an MPC Live III; other models have not been tried. **It closes MPC
 without saving, so save your project first.** Source, build script and install steps: [`mpc-launcher/`](mpc-launcher/).
 
+## MIDI controller scripts (MPC OS 3.11)
+
+The **Controllers** tab has scripts that map MIDI controllers to MPC: Nektar Impact LX, KORG nanoKEY Studio, Akai APC mini
+and mk2, Behringer LM DRUM and Roland TR-8. They are plain downloads, because MPC reads them only from its internal drive.
+They have not been tried on hardware yet. Source, tests and build script: [`mpc-controllers/`](mpc-controllers/).
+
 ## Desktop app
 
 `desktop/` is an Electron shell around the same page, with a small file bridge that can only write inside the drive the user picked.

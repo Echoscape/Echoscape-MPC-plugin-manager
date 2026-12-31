@@ -410,5 +410,174 @@
    ],
    "permissions": "Asks for the microphone (only to record samples) and internet access."
   }
+ ],
+ "controllers": [
+  {
+   "id": "nektar-impact-lx",
+   "name": "Nektar Impact LX49 / LX61",
+   "version": "0.9.0",
+   "zip": "mpc-controllers/dist/nektar-impact-lx-0.9.0.zip",
+   "script": "nektar-impact-lx/echoNektarLx",
+   "models": [
+    "LX49",
+    "LX61",
+    "LX49+",
+    "LX61+"
+   ],
+   "requires": "MPC OS 3.11 (standalone) or the MPC 3 desktop software",
+   "tested": "Checked against a simulated MPC only. The MPC may show the keyboard under a name we haven't listed.",
+   "released": "2026-12-31",
+   "summary": "Q-Links, transport and a 16-track mixer from the keyboard's own factory presets. Nothing to program on the Nektar.",
+   "controls": [
+    "Preset 4: knobs 1-8 are Q-Links 1-8 and faders 1-8 are Q-Links 9-16",
+    "Preset 4: buttons 1-8 are play/stop, record, overdub, loop, metronome, undo, previous track, next track",
+    "Preset 2: faders, buttons and knobs are volume, mute and pan of tracks 1-8. Preset 3: tracks 9-16. Fader 9 moves the first track too",
+    "Button 9: play/stop in every preset",
+    "Keys and pads play MPC as usual",
+    "Not mapped yet: the six transport buttons, because Nektar doesn't document what they send",
+    "In preset 1, fader 9 and knob 8 move the volume and pan of track 1. Use preset 4 rather than 5"
+   ],
+   "changelog": "0.9.0: first test version.",
+   "images": [
+    "mpc-controllers/art/nektar-impact-lx.png"
+   ],
+   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-controllers/nektar-impact-lx"
+  },
+  {
+   "id": "nanokey-studio",
+   "name": "KORG nanoKEY Studio",
+   "version": "0.9.0",
+   "zip": "mpc-controllers/dist/nanokey-studio-0.9.0.zip",
+   "script": "nanokey-studio/echoNanoKeyStudio",
+   "models": [
+    "nanoKEY Studio"
+   ],
+   "requires": "MPC OS 3.11 (standalone) or the MPC 3 desktop software",
+   "tested": "Checked against a simulated MPC only. The MPC may show the keyboard under a name we haven't listed.",
+   "released": "2026-12-31",
+   "summary": "The eight knobs become Q-Links 1-8, while the keys, pads and X-Y pad keep playing your tracks.",
+   "controls": [
+    "Knobs 1-8: Q-Links 1-8",
+    "Keys, trigger pads and X-Y pad play MPC as usual",
+    "Uses the factory knob setup (CC 20-27, channel 1). If you changed it in KORG KONTROL Editor, edit the numbers at the top of the .lua file"
+   ],
+   "changelog": "0.9.0: first test version.",
+   "images": [
+    "mpc-controllers/art/nanokey-studio.png"
+   ],
+   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-controllers/nanokey-studio"
+  },
+  {
+   "id": "apc-mini",
+   "name": "Akai APC mini",
+   "version": "0.9.0",
+   "zip": "mpc-controllers/dist/apc-mini-0.9.0.zip",
+   "script": "apc-mini/echoApcMini",
+   "models": [
+    "APC mini (first generation)"
+   ],
+   "requires": "MPC OS 3.11 (standalone) or the MPC 3 desktop software",
+   "tested": "Checked against a simulated MPC only.",
+   "released": "2026-12-31",
+   "summary": "Clip launching with lights, plus a nine-fader mixer, for the first APC mini.",
+   "controls": [
+    "8 x 8 pads: launch clips. Green is playing, yellow is ready, red is recording",
+    "Right buttons: launch a whole row",
+    "Bottom buttons: stop clip, solo, mute, arm or select on the eight tracks",
+    "Faders 1-8: volume, pan, send 1 or send 2 of the eight tracks. Fader 9: main volume",
+    "Shift + bottom buttons: arrows move around the clip grid, Volume / Pan / Send / Device choose what the faders do (Device is send 2)",
+    "Shift + right buttons: choose what the bottom row does, play, record, stop all clips",
+    "The top row at the very start of the grid is the arrangement. Shift + Down moves past it"
+   ],
+   "changelog": "0.9.0: first test version.",
+   "images": [
+    "mpc-controllers/art/apc-mini.png"
+   ],
+   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-controllers/apc-mini"
+  },
+  {
+   "id": "apc-mini-mk2",
+   "name": "Akai APC mini mk2",
+   "version": "0.9.0",
+   "zip": "mpc-controllers/dist/apc-mini-mk2-0.9.0.zip",
+   "script": "apc-mini/echoApcMiniMk2",
+   "models": [
+    "APC mini mk2"
+   ],
+   "requires": "MPC OS 3.11 (standalone) or the MPC 3 desktop software",
+   "tested": "Checked against a simulated MPC only.",
+   "released": "2026-12-31",
+   "summary": "Clip launching with coloured lights, plus a nine-fader mixer, for the APC mini mk2.",
+   "controls": [
+    "8 x 8 pads: launch clips. Green is playing, orange is ready, red is recording",
+    "Right buttons: launch a whole row",
+    "Bottom buttons: stop clip, solo, mute, arm or select on the eight tracks",
+    "Faders 1-8: volume, pan, send 1 or send 2 of the eight tracks. Fader 9: main volume",
+    "Shift + bottom buttons: arrows move around the clip grid, Volume / Pan / Send / Device choose what the faders do (Device is send 2)",
+    "Shift + right buttons: choose what the bottom row does, stop all clips",
+    "The mk2's own Drum and Note modes still play MPC",
+    "The top row at the very start of the grid is the arrangement. Shift + Down moves past it"
+   ],
+   "changelog": "0.9.0: first test version.",
+   "images": [
+    "mpc-controllers/art/apc-mini-mk2.png"
+   ],
+   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-controllers/apc-mini"
+  },
+  {
+   "id": "lm-drum",
+   "name": "Behringer LM DRUM",
+   "version": "0.9.0",
+   "zip": "mpc-controllers/dist/lm-drum-0.9.0.zip",
+   "script": "lm-drum/echoLmDrum",
+   "models": [
+    "LM DRUM"
+   ],
+   "requires": "MPC OS 3.11 (standalone) or the MPC 3 desktop software",
+   "tested": "Checked against a simulated MPC only. The MPC may show the drum machine under a name we haven't listed.",
+   "released": "2026-12-31",
+   "summary": "Its 16 drums play MPC pads A01-A16, so you can use it to play and record your own drum kits.",
+   "controls": [
+    "Pads A01-A04: bass drum, snare, closed hi-hat, open hi-hat",
+    "Pads A05-A08: low tom, mid tom, high tom, sidestick",
+    "Pads A09-A12: claps, crash, ride, cowbell",
+    "Pads A13-A16: cabasa, tambourine, low conga, high conga",
+    "Works on MIDI channel 1 or 10. For another one, edit the list at the top of the .lua file",
+    "Its knobs can't control MPC, because the LM DRUM doesn't send them over MIDI"
+   ],
+   "changelog": "0.9.0: first test version.",
+   "images": [
+    "mpc-controllers/art/lm-drum.png"
+   ],
+   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-controllers/lm-drum"
+  },
+  {
+   "id": "tr-8",
+   "name": "Roland TR-8 / TR-8S",
+   "version": "0.9.0",
+   "zip": "mpc-controllers/dist/tr-8-0.9.0.zip",
+   "script": "tr-8/echoTr8",
+   "models": [
+    "TR-8",
+    "TR-8S"
+   ],
+   "requires": "MPC OS 3.11 (standalone) or the MPC 3 desktop software",
+   "tested": "Checked against a simulated MPC only.",
+   "released": "2026-12-31",
+   "summary": "Its 11 instruments play MPC pads, its faders mix 11 tracks and its tune knobs are Q-Links.",
+   "controls": [
+    "Pads A01-A11: bass drum, snare, closed and open hi-hat, low, mid and high tom, rim shot, clap, crash, ride",
+    "Level faders, in that same order: volume of MPC tracks 1-11",
+    "Tune knobs, in that same order: Q-Links 1-11",
+    "Accent, delay level, delay time, delay feedback and reverb level: Q-Links 12-16",
+    "Its other knobs pass through, ready for MIDI Learn",
+    "Each part can be switched off at the top of the .lua file. The TR-8's own sound still moves with its knobs and faders"
+   ],
+   "changelog": "0.9.0: first test version.",
+   "images": [
+    "mpc-controllers/art/tr-8.png"
+   ],
+   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-controllers/tr-8"
+  }
  ]
 }
