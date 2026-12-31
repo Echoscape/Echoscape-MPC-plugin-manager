@@ -37,6 +37,7 @@ import datetime, fnmatch, glob, hashlib, io, json, os, re, shutil, sys, zipfile
 from PIL import Image
 
 import build_downloads
+import build_mpc_sample
 import skin_preview
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -291,6 +292,7 @@ def main():
         plugin_files = {}
         if sources:
             folder_name, manifest, plugin_files = read_plugin(sources, e.get("exclude", ()), e.get("keep", ()))
+            manifest = build_mpc_sample.apply_layout(pid, manifest, plugin_files)
             version = manifest.get("version", "1.0.0")
             rel = sorted(plugin_files)
             desktop = tuple(x for x in (manifest.get("macOS-arm64"), manifest.get("macOS-intel64")) if x)
@@ -330,6 +332,9 @@ def main():
             entry.update({"status": "available", "folder": folder_name, "download": download, "builds": builds, "userData": user_data})
             if full:
                 entry["downloadFull"] = full
+            sample = build_mpc_sample.info(pid, manifest, builds)
+            if sample:
+                entry["mpcSample"] = sample
             tile_bytes = plugin_files.get("Plugin Skins/browser_images/soundsmode.png")
         else:
             mpath = os.path.join(repo_dir, e.get("manifest", "plugin.json"))

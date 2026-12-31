@@ -5,14 +5,16 @@
       "id": "chop-lab",
       "repo": "Echoscape/MPC-Chop-Lab",
       "zip": "releases/Chop-Lab-*-MPC.zip",
-      "images": ["docs/images/mpc/*.png"],
+      "images": [
+        "docs/images/mpc/*.png"
+      ],
       "tags": [
         "sampler",
         "chopper",
         "flip"
       ],
-      "released": "2026-12-30",
-      "changelog": "2.8: new touch pages that show your loop as coloured chops and the 16 steps they are rearranged into. Tap a chop, then a step, to place it; repeat, pitch or reverse steps; see what each recipe does before you pick it. The flip can play without holding a note. 2.7: edit where each chop starts, 2,100 Recipes in 21 packs (hold the Flip note to play one), and touch pages on the MPC screen: CHOP, RECIPES and SOUND. 2.0: new native plugin. Tempo, key and transient detection, 7 chop modes, 8 banks of 16 pads, Flip rearranger, lo-fi FX."
+      "released": "2026-12-31",
+      "changelog": "2.9: MP3 import, and a FIND page that opens any folder on your SSD, SD card, USB drive or internal drive. Longer songs load 32 seconds at a time. Save Chops writes every chop as its own WAV into the folder you have open. 2.8: new touch pages that show your loop as coloured chops and the 16 steps they are rearranged into. Tap a chop, then a step, to place it; repeat, pitch or reverse steps; see what each recipe does before you pick it. The flip can play without holding a note. 2.7: edit where each chop starts, 2,100 Recipes in 21 packs (hold the Flip note to play one), and touch pages on the MPC screen: CHOP, RECIPES and SOUND. 2.0: new native plugin. Tempo, key and transient detection, 7 chop modes, 8 banks of 16 pads, Flip rearranger, lo-fi FX."
     },
     {
       "id": "plugin-store",
@@ -69,7 +71,8 @@
         "distortion",
         "vapor pack"
       ],
-      "released": "2026-12-11"
+      "released": "2026-12-11",
+      "changelog": "1.2.1: named knobs for the MPC Sample. Nothing else changed."
     },
     {
       "id": "ghost-echoes",
@@ -85,7 +88,8 @@
         "delay",
         "vapor pack"
       ],
-      "released": "2026-12-11"
+      "released": "2026-12-11",
+      "changelog": "1.1.1: named knobs for the MPC Sample. Nothing else changed."
     },
     {
       "id": "seedbank",
@@ -128,20 +132,23 @@
     {
       "id": "glaze",
       "repo": "Echoscape/GLAZE-MPC-VST",
-      "zip": "download/*.zip",
+      "zip": "releases/*2.0.0*.zip",
       "images": [
-        "images/main-neo.png",
-        "images/main-retro.png",
-        "images/main-dynamo.png",
-        "images/main-boost.png",
-        "images/browse.png"
+        "images/neo.png",
+        "images/neo-presets.png",
+        "images/retro.png",
+        "images/dynamo.png",
+        "images/fluxx.png",
+        "images/boost.png",
+        "images/micro.png"
       ],
       "tags": [
         "finisher",
-        "one knob"
+        "multi-effect"
       ],
       "released": "2026-12-08",
-      "changelog": "1.0.1: replaces the screen parts that probably kept the interface from showing on the MPC. The pages look the same and the sound is unchanged."
+      "changelog": "2.0.0: a new interface. NEO, RETRO, DYNAMO, FLUXX, BOOST and MICRO are now separate effects with their own pages, settings and on/off switches, and you can run several together. New: 72 built-in presets, 12 for each engine. Every mode shows its name and what it does, and about 20 controls that did little or nothing now change the sound. Projects made with version 1 sound the same.",
+      "summary": "Six effect engines that can run together: NEO, RETRO, DYNAMO, FLUXX, BOOST and MICRO. Each has its own page, 12 modes, 12 presets, one big Amount dial and four controls."
     },
     {
       "id": "capsule",
@@ -193,7 +200,7 @@
         "dist/ECHOSCAPE-Akiba-v*-MPC-Gen2.zip"
       ],
       "released": "2026-12-25",
-      "changelog": "1.0.1: fixed knobs that were drawn cut in half, and new page design."
+      "changelog": "1.0.2: named knobs for the MPC Sample. Nothing else changed. 1.0.1: fixed knobs that were drawn cut in half, and new page design."
     },
     {
       "id": "constellation",
@@ -243,7 +250,8 @@
         "dist/ECHOSCAPE-Contour-v*-MPC-Gen1.zip",
         "dist/ECHOSCAPE-Contour-v*-MPC-Gen2.zip"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: named knobs for the MPC Sample. Nothing else changed."
     },
     {
       "id": "loop-shifter",
@@ -836,7 +844,7 @@
         "BOARD"
       ],
       "released": "2026-12-25",
-      "changelog": "1.0.1: new page design."
+      "changelog": "1.0.2: named knobs for the MPC Sample. Nothing else changed. 1.0.1: new page design."
     },
     {
       "id": "eras-1960s",
@@ -1044,7 +1052,7 @@
         "previews/MeltdownClassic_PERFORM.png"
       ],
       "released": "2026-12-25",
-      "changelog": "1.2.1: fixed knobs that were drawn cut in half, and new page design."
+      "changelog": "1.2.2: named knobs for the MPC Sample. Nothing else changed. 1.2.1: fixed knobs that were drawn cut in half, and new page design."
     },
     {
       "id": "rift",
@@ -1091,7 +1099,7 @@
         "*README*"
       ],
       "released": "2026-12-25",
-      "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork."
+      "changelog": "1.0.2: named knobs for the MPC Sample. Nothing else changed. 1.0.1: easier to read: every control sits on its own panel, clear of the artwork."
     },
     {
       "id": "grain-ghost",
@@ -1111,7 +1119,7 @@
         "MOD"
       ],
       "released": "2026-12-25",
-      "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork."
+      "changelog": "1.0.2: named knobs for the MPC Sample. Nothing else changed. 1.0.1: easier to read: every control sits on its own panel, clear of the artwork."
     },
     {
       "id": "stutter-pop",
@@ -1150,7 +1158,7 @@
         "previews/GlitterBomb_Lofi.png"
       ],
       "released": "2026-12-25",
-      "changelog": "1.1.1: new page design."
+      "changelog": "1.1.2: named knobs for the MPC Sample. Nothing else changed. 1.1.1: new page design."
     },
     {
       "id": "loop-kaiten",
@@ -1214,7 +1222,7 @@
         "FX"
       ],
       "released": "2026-12-25",
-      "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork."
+      "changelog": "1.0.2: named knobs for the MPC Sample. Nothing else changed. 1.0.1: easier to read: every control sits on its own panel, clear of the artwork."
     },
     {
       "id": "spectra-phase",
@@ -1232,7 +1240,8 @@
         "plugins/Spectra Phase/art/mpc-screen.png",
         "plugins/Spectra Phase/art/catalog-1280x628.png"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.2.1: named knobs for the MPC Sample. Nothing else changed."
     },
     {
       "id": "spectra-resynth",
@@ -1250,7 +1259,8 @@
         "plugins/Spectra Resynth/art/mpc-screen.png",
         "plugins/Spectra Resynth/art/catalog-1280x628.png"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.2.1: named knobs for the MPC Sample. Nothing else changed."
     },
     {
       "id": "spectra-shape",
@@ -1268,7 +1278,8 @@
         "plugins/Spectra Shape/art/mpc-screen.png",
         "plugins/Spectra Shape/art/catalog-1280x628.png"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.2.1: named knobs for the MPC Sample. Nothing else changed."
     },
     {
       "id": "spectra-verb",
@@ -1286,7 +1297,8 @@
         "plugins/Spectra Verb/art/mpc-screen.png",
         "plugins/Spectra Verb/art/catalog-1280x628.png"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.2.1: named knobs for the MPC Sample. Nothing else changed."
     },
     {
       "id": "warp-zone",
@@ -1325,7 +1337,8 @@
       "screens": [
         "WARP"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: named knobs for the MPC Sample. Nothing else changed."
     },
     {
       "id": "lift-off",
@@ -1379,7 +1392,8 @@
         "gui_preview.png",
         "gui_preview_chain.png"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: named knobs for the MPC Sample. Nothing else changed."
     },
     {
       "id": "mall-verb",
@@ -1396,7 +1410,8 @@
         "PICK",
         "CHAIN"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: named knobs for the MPC Sample. Nothing else changed."
     },
     {
       "id": "mixtape-95",
@@ -1413,7 +1428,8 @@
         "PICK",
         "CHAIN"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: named knobs for the MPC Sample. Nothing else changed."
     },
     {
       "id": "vox-2000",
@@ -1429,7 +1445,8 @@
       "screens": [
         "VOX"
       ],
-      "released": "2026-12-25"
+      "released": "2026-12-25",
+      "changelog": "1.0.1: named knobs for the MPC Sample. Nothing else changed."
     },
     {
       "id": "aurora-vox",
@@ -1490,7 +1507,7 @@
       ],
       "summary": "Scale-locked resonator with a morphing waveshaper: single, fifth, triad, seventh and stack voicings, and an XY pad for morph and chaos.",
       "released": "2026-12-25",
-      "changelog": "1.2.1: fixed knobs that were drawn cut in half, and new page design."
+      "changelog": "1.2.2: named knobs for the MPC Sample. Nothing else changed. 1.2.1: fixed knobs that were drawn cut in half, and new page design."
     },
     {
       "id": "brain-freeze",
@@ -1509,7 +1526,7 @@
         "previews/BrainFreeze_COLOR.png"
       ],
       "released": "2026-12-25",
-      "changelog": "1.2.1: fixed knobs that were drawn cut in half, and new page design."
+      "changelog": "1.2.2: named knobs for the MPC Sample. Nothing else changed. 1.2.1: fixed knobs that were drawn cut in half, and new page design."
     },
     {
       "id": "recoil",
@@ -1531,7 +1548,7 @@
         "previews/Recoil_OUTPUT.png"
       ],
       "released": "2026-12-25",
-      "changelog": "1.0.1: new page design."
+      "changelog": "1.0.2: named knobs for the MPC Sample. Nothing else changed. 1.0.1: new page design."
     },
     {
       "id": "abyss",
@@ -1550,7 +1567,7 @@
         "previews/Abyss_DETECT.png"
       ],
       "released": "2026-12-25",
-      "changelog": "1.0.1: new page design."
+      "changelog": "1.0.2: named knobs for the MPC Sample. Nothing else changed. 1.0.1: new page design."
     },
     {
       "id": "squeaky-clean",
@@ -1569,7 +1586,7 @@
         "previews/SqueakyClean_CLEAN.png"
       ],
       "released": "2026-12-25",
-      "changelog": "1.2.1: fixed knobs that were drawn cut in half, and new page design."
+      "changelog": "1.2.2: named knobs for the MPC Sample. Nothing else changed. 1.2.1: fixed knobs that were drawn cut in half, and new page design."
     },
     {
       "id": "bloom",

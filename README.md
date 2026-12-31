@@ -133,6 +133,21 @@ That updates only this tab (`build_catalog.py` also runs it).
 - **New APK:** put it at the entry's `apk` path, change its `version`, and run the script. It must be signed with the same
   ECHOSCAPE release key as before: Android won't update an app that was signed with another key.
 
+## MPC Sample
+
+The **MPC Sample** tab lists what runs on Akai's MPC Sample (firmware 1.4 or later). It loads **effects only**, as Knob FX, from
+`VST2 Plugins` on its microSD card, and gives the player six controls: three knobs, and three more with SHIFT. Direct link:
+`https://echoscape.github.io/Echoscape-MPC-plugin-manager/#mpc-sample`. None of the effects has been tried on an MPC Sample yet.
+
+The tab reads each plugin's `mpcSample` in `catalog.json`. `build_catalog.py` writes it from the plugin's `plugin.json`; to
+refresh only this, run `python3 tools/build_mpc_sample.py`. An effect with `knobs` / `shiftKnobs` is listed under *Knobs
+ready*. One without them, or with the SDK template's leftover *Gain / Tone / Mix* on other parameters, goes under *Knobs not
+named yet* until its `plugin.json` gets a mapping (see `docs/knob-fx.md` in the MPC Plugin SDK).
+
+`tools/knobs.json` holds the layouts of 24 effects that were released without one. Both scripts write them into the published
+`plugin.json`, under a new version number. The zips in the plugins' own repos don't have them. A layout counts only for the
+version it was checked against, so for a later release check the parameter numbers and update its entry.
+
 ## On the MPC itself: the Plugin Store plugin
 
 The store also runs **as a plugin on standalone MPCs** (MPC OS 3.10.1 or later), so

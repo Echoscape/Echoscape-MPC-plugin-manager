@@ -11,7 +11,7 @@
   "issues": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/issues",
   "feedbackEmail": "ThumperMusic86@gmail.com"
  },
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "plugins": [
   {
    "id": "chop-lab",
@@ -24,10 +24,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Chop Lab",
    "download": {
-    "url": "plugins/chop-lab/chop-lab-2.8.0-mpc.zip",
-    "size": 3105727,
-    "sha256": "ba32e3aa5f7bf6a94b464aa43cb58abf4de7a8bef01d19510c632e3d15415866",
-    "files": 282
+    "url": "plugins/chop-lab/chop-lab-2.9.0-mpc.zip",
+    "size": 3206506,
+    "sha256": "eb0607689d9a60d7c8889dd7e60e9daad8468d0e4ccc32b4e9f9d43109e3287c",
+    "files": 293
    },
    "builds": [
     "mpc-arm32",
@@ -40,20 +40,20 @@
     "Content"
    ],
    "downloadFull": {
-    "url": "plugins/chop-lab/chop-lab-2.8.0-all.zip",
-    "size": 3832393,
-    "sha256": "794a53a2e3b55b4ffc277e273108fdb3b2b79b9b240c522ea12480da8f870df1",
-    "files": 289
+    "url": "plugins/chop-lab/chop-lab-2.9.0-all.zip",
+    "size": 4095522,
+    "sha256": "f9d667b2b75e7880a67ddce8011259356da862241dc3c73bc826a2eeee4a13fe",
+    "files": 300
    },
    "name": "Chop Lab",
    "manufacturer": "ECHOSCAPE",
-   "version": "2.8.0",
+   "version": "2.9.0",
    "kind": "instrument",
    "category": "Sampler",
    "uid": "EcCL",
-   "summary": "Sample chopper: finds tempo, key and transients, chops a WAV across 8 banks of 16 pads, and flips the chops in time with the sequencer.",
-   "released": "2026-12-30",
-   "changelog": "2.8: new touch pages that show your loop as coloured chops and the 16 steps they are rearranged into. Tap a chop, then a step, to place it; repeat, pitch or reverse steps; see what each recipe does before you pick it. The flip can play without holding a note. 2.7: edit where each chop starts, 2,100 Recipes in 21 packs (hold the Flip note to play one), and touch pages on the MPC screen: CHOP, RECIPES and SOUND. 2.0: new native plugin. Tempo, key and transient detection, 7 chop modes, 8 banks of 16 pads, Flip rearranger, lo-fi FX.",
+   "summary": "Sample chopper: finds tempo, key and transients, chops a WAV or MP3 from any drive across 8 banks of 16 pads, and flips the chops in time with the sequencer.",
+   "released": "2026-12-31",
+   "changelog": "2.9: MP3 import, and a FIND page that opens any folder on your SSD, SD card, USB drive or internal drive. Longer songs load 32 seconds at a time. Save Chops writes every chop as its own WAV into the folder you have open. 2.8: new touch pages that show your loop as coloured chops and the 16 steps they are rearranged into. Tap a chop, then a step, to place it; repeat, pitch or reverse steps; see what each recipe does before you pick it. The flip can play without holding a note. 2.7: edit where each chop starts, 2,100 Recipes in 21 packs (hold the Flip note to play one), and touch pages on the MPC screen: CHOP, RECIPES and SOUND. 2.0: new native plugin. Tempo, key and transient detection, 7 chop modes, 8 banks of 16 pads, Flip rearranger, lo-fi FX.",
    "tile": "plugins/chop-lab/tile.png",
    "images": [
     "plugins/chop-lab/shot1.jpg",
@@ -154,7 +154,20 @@
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic",
-   "badge": "UPDATED"
+   "badge": "UPDATED",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Hype",
+     "Candy",
+     "FX Mix"
+    ],
+    "shiftKnobs": [
+     "Build",
+     "Phrase",
+     "Volume"
+    ]
+   }
   },
   {
    "id": "fatal-error",
@@ -166,9 +179,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Fatal Error",
    "download": {
-    "url": "plugins/fatal-error/fatal-error-1.2.0-mpc.zip",
-    "size": 3791320,
-    "sha256": "0a8e29429610022e9cef9145ab177e48248f774b797c71afe66181212fe34ef7",
+    "url": "plugins/fatal-error/fatal-error-1.2.1-mpc.zip",
+    "size": 3784831,
+    "sha256": "b7dffd7d79f914ff30ea4e7164deb86841de14bdfbb2c99e74405073f0bfda04",
     "files": 85
    },
    "builds": [
@@ -178,13 +191,13 @@
    "userData": [],
    "name": "Fatal Error",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.2.0",
+   "version": "1.2.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "E38g",
    "summary": "16 one-knob distortions from soft clip to total destruction, loudness-matched, with a Link mode to chain them.",
    "released": "2026-12-11",
-   "changelog": "",
+   "changelog": "1.2.1: named knobs for the MPC Sample. Nothing else changed.",
    "tile": "plugins/fatal-error/tile.png",
    "images": [
     "plugins/fatal-error/shot1.jpg",
@@ -192,7 +205,16 @@
     "plugins/fatal-error/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Effect",
+     "Mix",
+     "Output"
+    ],
+    "shiftKnobs": []
+   }
   },
   {
    "id": "ghost-echoes",
@@ -204,9 +226,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Ghost Echoes",
    "download": {
-    "url": "plugins/ghost-echoes/ghost-echoes-1.1.0-mpc.zip",
-    "size": 3796061,
-    "sha256": "0b74e780abb116f5c7457fac4d44bb3c5b0b1f142f3d67c8958a97f2ee812b7c",
+    "url": "plugins/ghost-echoes/ghost-echoes-1.1.1-mpc.zip",
+    "size": 3790009,
+    "sha256": "7a25680b516ed969dcf0ce779967ddb94fda962e20842f0b669c3796769e8818",
     "files": 85
    },
    "builds": [
@@ -216,13 +238,13 @@
    "userData": [],
    "name": "Ghost Echoes",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.1.0",
+   "version": "1.1.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "EMNJ",
    "summary": "16 tempo-synced delays from clean to chaotic, with Speed, Feedback and a Link mode to chain them.",
    "released": "2026-12-11",
-   "changelog": "",
+   "changelog": "1.1.1: named knobs for the MPC Sample. Nothing else changed.",
    "tile": "plugins/ghost-echoes/tile.png",
    "images": [
     "plugins/ghost-echoes/shot1.jpg",
@@ -230,7 +252,19 @@
     "plugins/ghost-echoes/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Effect",
+     "Mix",
+     "Speed"
+    ],
+    "shiftKnobs": [
+     "Feedback",
+     "Output"
+    ]
+   }
   },
   {
    "id": "seedbank",
@@ -314,22 +348,31 @@
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic",
-   "source": "https://github.com/Echoscape/PIXEL-POP-MPC-VST"
+   "source": "https://github.com/Echoscape/PIXEL-POP-MPC-VST",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Mix",
+     "Swing",
+     "Volume"
+    ],
+    "shiftKnobs": []
+   }
   },
   {
    "id": "glaze",
    "repo": "Echoscape/GLAZE-MPC-VST",
    "tags": [
     "finisher",
-    "one knob"
+    "multi-effect"
    ],
    "status": "available",
    "folder": "ECHOSCAPE - VST - Glaze",
    "download": {
-    "url": "plugins/glaze/glaze-1.0.1-mpc.zip",
-    "size": 23374195,
-    "sha256": "0f295dfd8c9662cad61e374fcc05f58104fd5f9a5719dbbe599231d50f3d64a3",
-    "files": 54
+    "url": "plugins/glaze/glaze-2.0.0-mpc.zip",
+    "size": 35680122,
+    "sha256": "eff20b48373a5f104f765a490981f472d17329f6f91ae0cfd0e31dde5eb5db7e",
+    "files": 414
    },
    "builds": [
     "mpc-arm32",
@@ -338,23 +381,38 @@
    "userData": [],
    "name": "Glaze",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
+   "version": "2.0.0",
    "kind": "effect",
    "category": "Effect",
    "uid": "ErrE",
-   "summary": "One-knob finishing effects. 6 engines x 12 modes, one big Effect knob, 4 macros, loads UJAM Finisher .patch presets.",
+   "summary": "Six effect engines that can run together: NEO, RETRO, DYNAMO, FLUXX, BOOST and MICRO. Each has its own page, 12 modes, 12 presets, one big Amount dial and four controls.",
    "released": "2026-12-08",
-   "changelog": "1.0.1: replaces the screen parts that probably kept the interface from showing on the MPC. The pages look the same and the sound is unchanged.",
+   "changelog": "2.0.0: a new interface. NEO, RETRO, DYNAMO, FLUXX, BOOST and MICRO are now separate effects with their own pages, settings and on/off switches, and you can run several together. New: 72 built-in presets, 12 for each engine. Every mode shows its name and what it does, and about 20 controls that did little or nothing now change the sound. Projects made with version 1 sound the same.",
    "tile": "plugins/glaze/tile.png",
    "images": [
     "plugins/glaze/shot1.jpg",
     "plugins/glaze/shot2.jpg",
     "plugins/glaze/shot3.jpg",
     "plugins/glaze/shot4.jpg",
-    "plugins/glaze/shot5.jpg"
+    "plugins/glaze/shot5.jpg",
+    "plugins/glaze/shot6.jpg",
+    "plugins/glaze/shot7.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Amount",
+     "Ctrl 1",
+     "Ctrl 2"
+    ],
+    "shiftKnobs": [
+     "Mode",
+     "Engine",
+     "Ctrl 3"
+    ]
+   }
   },
   {
    "id": "capsule",
@@ -394,7 +452,20 @@
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic",
-   "source": "https://github.com/Echoscape/CAPSULE-MPC-VST"
+   "source": "https://github.com/Echoscape/CAPSULE-MPC-VST",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Mix",
+     "X Morph",
+     "Y Morph"
+    ],
+    "shiftKnobs": [
+     "Master",
+     "Width",
+     "A Decay"
+    ]
+   }
   },
   {
    "id": "series-9",
@@ -435,7 +506,20 @@
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic",
    "badge": "NEW",
-   "source": "https://github.com/Echoscape/SERIES-9-MPC-VST"
+   "source": "https://github.com/Echoscape/SERIES-9-MPC-VST",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Effect",
+     "Mod",
+     "Ctrl"
+    ],
+    "shiftKnobs": [
+     "Voice",
+     "Engine",
+     "Dry"
+    ]
+   }
   },
   {
    "id": "akiba",
@@ -447,9 +531,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Akiba",
    "download": {
-    "url": "plugins/akiba/akiba-1.0.1-mpc.zip",
-    "size": 6835357,
-    "sha256": "40bf8bccbbf186ff9fd64807f7409b0cd5fd3076d48d25738a830ed2040c6453",
+    "url": "plugins/akiba/akiba-1.0.2-mpc.zip",
+    "size": 6835462,
+    "sha256": "539ba2a4147340fc0146c9efbfd1543d7ac98ff4fb9d97e538ece89f18580d09",
     "files": 496
    },
    "builds": [
@@ -459,13 +543,13 @@
    "userData": [],
    "name": "Akiba",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
+   "version": "1.0.2",
    "kind": "effect",
    "category": "Effect",
    "uid": "ECak",
    "summary": "Creative multi-FX rack. 8 slots x 26 effects, an 8x16 FX sequencer grid, an 8x8 modulation matrix, ANIMATE / RANDOMIZE / dice, XY pad and macro. Neon Tokyo interface.",
    "released": "2026-12-25",
-   "changelog": "1.0.1: fixed knobs that were drawn cut in half, and new page design.",
+   "changelog": "1.0.2: named knobs for the MPC Sample. Nothing else changed. 1.0.1: fixed knobs that were drawn cut in half, and new page design.",
    "tile": "plugins/akiba/tile.png",
    "images": [
     "plugins/akiba/shot1.jpg",
@@ -476,7 +560,20 @@
     "plugins/akiba/shot6.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Preset",
+     "Mix",
+     "Tone"
+    ],
+    "shiftKnobs": [
+     "Glue",
+     "Animate",
+     "Output"
+    ]
+   }
   },
   {
    "id": "constellation",
@@ -539,9 +636,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Contour",
    "download": {
-    "url": "plugins/contour/contour-1.0.0-mpc.zip",
-    "size": 1566384,
-    "sha256": "b7ca6b275bfb4b6c2f13e0be9fec31aacc24b29de07e71ba65ac8a70cf0dc690",
+    "url": "plugins/contour/contour-1.0.1-mpc.zip",
+    "size": 1566488,
+    "sha256": "28c729fb9172b96eecc1e3a07da6980eab2d35e17593311dfbba70a550c34591",
     "files": 230
    },
    "builds": [
@@ -551,20 +648,33 @@
    "userData": [],
    "name": "Contour",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "ECct",
    "summary": "Multi-band curve shaper. Draw curves that move volume, time, filter, pan, width, drive, crush, liquid, noise, reverb, pitch and dynamics in time with the beat. Loads ShaperBox 3 presets (.fst/.fxp) from the MPC drive.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: named knobs for the MPC Sample. Nothing else changed.",
    "tile": "plugins/contour/tile.png",
    "images": [
     "plugins/contour/shot1.jpg",
     "plugins/contour/shot2.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Preset",
+     "Mix",
+     "Length"
+    ],
+    "shiftKnobs": [
+     "Speed",
+     "Smooth",
+     "Output"
+    ]
+   }
   },
   {
    "id": "loop-shifter",
@@ -645,7 +755,20 @@
     "plugins/glitch-grid/shot1.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Mix",
+     "Pattern",
+     "Chaos"
+    ],
+    "shiftKnobs": [
+     "Swing",
+     "Loop Len",
+     "Gain"
+    ]
+   }
   },
   {
    "id": "alloy",
@@ -1632,7 +1755,20 @@
     "plugins/glee-club/shot4.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Blend",
+     "Interval",
+     "Mix"
+    ],
+    "shiftKnobs": [
+     "Key",
+     "Style",
+     "Space"
+    ]
+   }
   },
   {
    "id": "subspace",
@@ -1672,7 +1808,20 @@
     "plugins/subspace/shot4.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Bass",
+     "Style",
+     "Vary"
+    ],
+    "shiftKnobs": [
+     "Engine",
+     "Low Cut",
+     "Dry"
+    ]
+   }
   },
   {
    "id": "altiverse",
@@ -1711,7 +1860,20 @@
     "plugins/altiverse/shot2.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Patch",
+     "Knob 1",
+     "Output"
+    ],
+    "shiftKnobs": [
+     "Pedal",
+     "Effect",
+     "Knob 2"
+    ]
+   }
   },
   {
    "id": "multiverse",
@@ -1723,9 +1885,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Multiverse",
    "download": {
-    "url": "plugins/multiverse/multiverse-1.0.1-mpc.zip",
-    "size": 1048350,
-    "sha256": "27e622efbe4e4f3cb04d3a4e19be5bf77be05c10ff9247c8272692a1b5f7925b",
+    "url": "plugins/multiverse/multiverse-1.0.2-mpc.zip",
+    "size": 1048457,
+    "sha256": "e0efb6f69845837ae79a977c8f865f6605e7ce7c17d0af2a0c3a8e5de64886ab",
     "files": 12
    },
    "builds": [
@@ -1735,13 +1897,13 @@
    "userData": [],
    "name": "Multiverse",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
+   "version": "1.0.2",
    "kind": "effect",
    "category": "Effect",
    "uid": "EMv1",
    "summary": "Six-slot multistomp effect chain with 834 Zoom-inspired DSP models.",
    "released": "2026-12-25",
-   "changelog": "1.0.1: new page design.",
+   "changelog": "1.0.2: named knobs for the MPC Sample. Nothing else changed. 1.0.1: new page design.",
    "tile": "plugins/multiverse/tile.png",
    "images": [
     "plugins/multiverse/shot1.jpg",
@@ -1750,7 +1912,20 @@
     "plugins/multiverse/shot4.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Pitch",
+     "Delay",
+     "Shimmer"
+    ],
+    "shiftKnobs": [
+     "PitchMix",
+     "Drive",
+     "Output"
+    ]
+   }
   },
   {
    "id": "eras-1960s",
@@ -1790,7 +1965,16 @@
     "plugins/eras-1960s/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Drive",
+     "Mix",
+     "Volume"
+    ],
+    "shiftKnobs": []
+   }
   },
   {
    "id": "eras-1970s",
@@ -1830,7 +2014,16 @@
     "plugins/eras-1970s/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Drive",
+     "Mix",
+     "Volume"
+    ],
+    "shiftKnobs": []
+   }
   },
   {
    "id": "eras-1980s",
@@ -1870,7 +2063,16 @@
     "plugins/eras-1980s/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Drive",
+     "Mix",
+     "Volume"
+    ],
+    "shiftKnobs": []
+   }
   },
   {
    "id": "eras-1990s",
@@ -1910,7 +2112,16 @@
     "plugins/eras-1990s/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Drive",
+     "Mix",
+     "Volume"
+    ],
+    "shiftKnobs": []
+   }
   },
   {
    "id": "eras-2000s",
@@ -1950,7 +2161,16 @@
     "plugins/eras-2000s/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Drive",
+     "Mix",
+     "Volume"
+    ],
+    "shiftKnobs": []
+   }
   },
   {
    "id": "eras-2010s",
@@ -1990,7 +2210,16 @@
     "plugins/eras-2010s/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Drive",
+     "Mix",
+     "Volume"
+    ],
+    "shiftKnobs": []
+   }
   },
   {
    "id": "eras-2020s",
@@ -2030,7 +2259,16 @@
     "plugins/eras-2020s/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Drive",
+     "Mix",
+     "Volume"
+    ],
+    "shiftKnobs": []
+   }
   },
   {
    "id": "model-6",
@@ -2069,7 +2307,20 @@
     "plugins/model-6/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Drive",
+     "Reverb",
+     "Echo"
+    ],
+    "shiftKnobs": [
+     "Amp",
+     "Repeats",
+     "Volume"
+    ]
+   }
   },
   {
    "id": "shoegaze-board",
@@ -2108,7 +2359,20 @@
     "plugins/shoegaze-board/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Bloom",
+     "Oil Mix",
+     "Star Mix"
+    ],
+    "shiftKnobs": [
+     "Decay",
+     "Feedback",
+     "Volume"
+    ]
+   }
   },
   {
    "id": "meltdown",
@@ -2151,7 +2415,20 @@
     "plugins/meltdown/shot6.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Macro 1",
+     "Macro 2",
+     "S1 Heat"
+    ],
+    "shiftKnobs": [
+     "XY Strip",
+     "Dry/Wet",
+     "Preset"
+    ]
+   }
   },
   {
    "id": "meltdown-classic",
@@ -2163,9 +2440,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Meltdown Classic",
    "download": {
-    "url": "plugins/meltdown-classic/meltdown-classic-1.2.1-mpc.zip",
-    "size": 3209257,
-    "sha256": "b171351c81c3ff627567fdbfc1ee88d9dcbc32c056542a58f25cbdf0d6c52578",
+    "url": "plugins/meltdown-classic/meltdown-classic-1.2.2-mpc.zip",
+    "size": 3209361,
+    "sha256": "29be9ce91392434aef9591186ea9b255a13cb2646e5c653b2a6b76234f01de44",
     "files": 41
    },
    "builds": [
@@ -2175,13 +2452,13 @@
    "userData": [],
    "name": "Meltdown Classic",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.2.1",
+   "version": "1.2.2",
    "kind": "effect",
    "category": "Effect",
    "uid": "Es2K",
    "summary": "An elastic morphing waveshaper with a tuned oscillator, perturbator, resonator, squeezer, micro feedback loop and reverb.",
    "released": "2026-12-25",
-   "changelog": "1.2.1: fixed knobs that were drawn cut in half, and new page design.",
+   "changelog": "1.2.2: named knobs for the MPC Sample. Nothing else changed. 1.2.1: fixed knobs that were drawn cut in half, and new page design.",
    "tile": "plugins/meltdown-classic/tile.png",
    "images": [
     "plugins/meltdown-classic/shot1.jpg",
@@ -2190,7 +2467,20 @@
     "plugins/meltdown-classic/shot4.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Drive",
+     "Morph",
+     "Mix"
+    ],
+    "shiftKnobs": [
+     "Shape A",
+     "Shape B",
+     "Output"
+    ]
+   }
   },
   {
    "id": "rift",
@@ -2233,7 +2523,20 @@
     "plugins/rift/shot6.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Macro 1",
+     "Macro 2",
+     "Grains"
+    ],
+    "shiftKnobs": [
+     "XY Strip",
+     "Dry/Wet",
+     "Preset"
+    ]
+   }
   },
   {
    "id": "cosmos-grain",
@@ -2245,9 +2548,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Cosmos Grain",
    "download": {
-    "url": "plugins/cosmos-grain/cosmos-grain-1.0.1-mpc.zip",
-    "size": 2460237,
-    "sha256": "65be1ba10aee44c1d9ae1d41460cbe57982cfcc89452007f1072568b7dc58013",
+    "url": "plugins/cosmos-grain/cosmos-grain-1.0.2-mpc.zip",
+    "size": 2460276,
+    "sha256": "448307ca6c7caf1b261c507b6fa1ba1d7529aaa656504040792aff60685ff3ea",
     "files": 20
    },
    "builds": [
@@ -2259,13 +2562,13 @@
    ],
    "name": "Cosmos Grain",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
+   "version": "1.0.2",
    "kind": "effect",
    "category": "Fx",
    "uid": "E3m0",
    "summary": "Three-stream granular effect in the Autochroma style: rolling buffer with freeze, per-stream rate/duration/offset/pitch+scale/reverse/spread/pan/gain/quantize, live/scan/fixed modes, grain shape, filters, and four modulators (LFO, envelope, macro, pulse, random) with two destinations each. Reads Autochroma .impreset presets from Content. Line-art skin.",
    "released": "2026-12-25",
-   "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork.",
+   "changelog": "1.0.2: named knobs for the MPC Sample. Nothing else changed. 1.0.1: easier to read: every control sits on its own panel, clear of the artwork.",
    "tile": "plugins/cosmos-grain/tile.png",
    "images": [
     "plugins/cosmos-grain/shot1.jpg",
@@ -2276,7 +2579,20 @@
     "plugins/cosmos-grain/shot6.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Mix",
+     "Freeze",
+     "Pitch 1"
+    ],
+    "shiftKnobs": [
+     "Rate 1",
+     "Length 1",
+     "Gain"
+    ]
+   }
   },
   {
    "id": "grain-ghost",
@@ -2288,9 +2604,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Grain Ghost",
    "download": {
-    "url": "plugins/grain-ghost/grain-ghost-1.0.1-mpc.zip",
-    "size": 1145413,
-    "sha256": "e009eb74d4b1e2c6cbec3ad9c599cf2d710cf8498d33ac2367e3560dd093aca5",
+    "url": "plugins/grain-ghost/grain-ghost-1.0.2-mpc.zip",
+    "size": 1145448,
+    "sha256": "1eda4f67c281bd8db599d6a9640e0cff20dfbe29b9052779ff2fa7026851bd1b",
     "files": 15
    },
    "builds": [
@@ -2300,13 +2616,13 @@
    "userData": [],
    "name": "Grain Ghost",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
+   "version": "1.0.2",
    "kind": "effect",
    "category": "Fx",
    "uid": "EtN4",
    "summary": "Realtime granular effect in the Graindad style: loop capture (continuous, host-synced, transient or MIDI), up to 64 grains in Freeze / Stutter / Glitch / Texturize modes, 12 main controls driven by the Harvester with Auto-Pilot, 16-step trigger sequencer, LFO and randomizer, filter, delay and reverb (hall, spring, shimmer). Haunted-night skin with BOO the grain ghost.",
    "released": "2026-12-25",
-   "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork.",
+   "changelog": "1.0.2: named knobs for the MPC Sample. Nothing else changed. 1.0.1: easier to read: every control sits on its own panel, clear of the artwork.",
    "tile": "plugins/grain-ghost/tile.png",
    "images": [
     "plugins/grain-ghost/shot1.jpg",
@@ -2317,7 +2633,20 @@
     "plugins/grain-ghost/shot6.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Mode",
+     "Mix",
+     "Loop"
+    ],
+    "shiftKnobs": [
+     "Pitch",
+     "Density",
+     "Output"
+    ]
+   }
   },
   {
    "id": "stutter-pop",
@@ -2356,7 +2685,20 @@
     "plugins/stutter-pop/shot2.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Gesture",
+     "Morph X",
+     "Morph Y"
+    ],
+    "shiftKnobs": [
+     "Bank",
+     "Intens",
+     "Mix"
+    ]
+   }
   },
   {
    "id": "glitter-bomb",
@@ -2368,9 +2710,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Glitter Bomb",
    "download": {
-    "url": "plugins/glitter-bomb/glitter-bomb-1.1.1-mpc.zip",
-    "size": 2133329,
-    "sha256": "b0e26a77a252f1fd48a8867106cf83d4c1a00697fb9e7303eace18352c889e8c",
+    "url": "plugins/glitter-bomb/glitter-bomb-1.1.2-mpc.zip",
+    "size": 2133436,
+    "sha256": "3ef77980429fb6b23020cc8cd917c37dd516a909d33873a6504dd2d848086b62",
     "files": 95
    },
    "builds": [
@@ -2382,13 +2724,13 @@
    ],
    "name": "Glitter Bomb",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.1.1",
+   "version": "1.1.2",
    "kind": "effect",
    "category": "Effect",
    "uid": "EgBm",
    "summary": "A lane-sequenced glitch multi-effect that plays Glitch 2 presets (.g2prg / .g2bnk).",
    "released": "2026-12-25",
-   "changelog": "1.1.1: new page design.",
+   "changelog": "1.1.2: named knobs for the MPC Sample. Nothing else changed. 1.1.1: new page design.",
    "tile": "plugins/glitter-bomb/tile.png",
    "images": [
     "plugins/glitter-bomb/shot1.jpg",
@@ -2399,7 +2741,20 @@
     "plugins/glitter-bomb/shot6.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Program",
+     "Mix",
+     "Hold"
+    ],
+    "shiftKnobs": [
+     "Beats",
+     "Pan",
+     "Output"
+    ]
+   }
   },
   {
    "id": "loop-kaiten",
@@ -2442,7 +2797,20 @@
     "plugins/loop-kaiten/shot6.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Mix",
+     "Chaos",
+     "Loop Amt"
+    ],
+    "shiftKnobs": [
+     "Swing",
+     "Length",
+     "Gain"
+    ]
+   }
   },
   {
    "id": "overdrive-kizuna",
@@ -2485,7 +2853,20 @@
     "plugins/overdrive-kizuna/shot6.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Dictator",
+     "Knob 1",
+     "Dry/Wet"
+    ],
+    "shiftKnobs": [
+     "Knob 2",
+     "Knob 3",
+     "Gain"
+    ]
+   }
   },
   {
    "id": "prism-shift",
@@ -2498,9 +2879,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Prism Shift",
    "download": {
-    "url": "plugins/prism-shift/prism-shift-1.0.1-mpc.zip",
-    "size": 491372,
-    "sha256": "17367500b0802b4667434b737aa804a2aa8969c6687d55608436ce3258d4d389",
+    "url": "plugins/prism-shift/prism-shift-1.0.2-mpc.zip",
+    "size": 491397,
+    "sha256": "3c346623f054e1a0fc5664fe0f5430eda5956b8752dee42265b5aea32e748e8a",
     "files": 16
    },
    "builds": [
@@ -2512,13 +2893,13 @@
    ],
    "name": "Prism Shift",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
+   "version": "1.0.2",
    "kind": "effect",
    "category": "Fx",
    "uid": "Egh9",
    "summary": "Spectral / resynthesis sound-design effect in the Transfigure style: 8 STFT algorithms (freeze bloom, spectral delay, band isolate, shift/stretch, stereo scatter, robot/whisper, gate, crystallize), a peak-tracking resynth with scales, two FX slots, XY macros, Freeze, LFO and envelope modulation. Reads Transfigure .sbtr presets from Content. 16-bit action-game skin.",
    "released": "2026-12-25",
-   "changelog": "1.0.1: easier to read: every control sits on its own panel, clear of the artwork.",
+   "changelog": "1.0.2: named knobs for the MPC Sample. Nothing else changed. 1.0.1: easier to read: every control sits on its own panel, clear of the artwork.",
    "tile": "plugins/prism-shift/tile.png",
    "images": [
     "plugins/prism-shift/shot1.jpg",
@@ -2528,7 +2909,20 @@
     "plugins/prism-shift/shot5.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "X",
+     "Y",
+     "Mix"
+    ],
+    "shiftKnobs": [
+     "Algo",
+     "Freeze",
+     "Output"
+    ]
+   }
   },
   {
    "id": "spectra-phase",
@@ -2540,9 +2934,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Spectra Phase",
    "download": {
-    "url": "plugins/spectra-phase/spectra-phase-1.2.0-mpc.zip",
-    "size": 4572542,
-    "sha256": "92e270ef907e4b462a20221a430521c9a6da2e8f194b1e78c4957446cf519ace",
+    "url": "plugins/spectra-phase/spectra-phase-1.2.1-mpc.zip",
+    "size": 4572644,
+    "sha256": "0414f901ccd773c739e3ce5282f2b7eb24b95e6d141f1b93391446963fdb0d68",
     "files": 19
    },
    "builds": [
@@ -2552,20 +2946,33 @@
    "userData": [],
    "name": "Spectra Phase",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.2.0",
+   "version": "1.2.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "EZdh",
    "summary": "Frequency-domain phaser: a comb of notches in octave spacing that rises or falls forever (barber-pole) or sweeps, synced to tempo, with stereo spread and phase smear.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.2.1: named knobs for the MPC Sample. Nothing else changed.",
    "tile": "plugins/spectra-phase/tile.png",
    "images": [
     "plugins/spectra-phase/shot1.jpg",
     "plugins/spectra-phase/shot2.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Rate",
+     "Depth",
+     "Mix"
+    ],
+    "shiftKnobs": [
+     "Motion",
+     "Notches",
+     "Reso"
+    ]
+   }
   },
   {
    "id": "spectra-resynth",
@@ -2577,9 +2984,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Spectra Resynth",
    "download": {
-    "url": "plugins/spectra-resynth/spectra-resynth-1.2.0-mpc.zip",
-    "size": 3842718,
-    "sha256": "ac3ac34bb277d31427b3cd9ef01c12ef12345c16866f1f2a244ba1ac4e3e3ffe",
+    "url": "plugins/spectra-resynth/spectra-resynth-1.2.1-mpc.zip",
+    "size": 3842814,
+    "sha256": "7612d2ccbc7b5cf4d6e025bc21babefebbc515efabad4608e5e875874cfc12d0",
     "files": 14
    },
    "builds": [
@@ -2589,20 +2996,33 @@
    "userData": [],
    "name": "Spectra Resynth",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.2.0",
+   "version": "1.2.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "EnoA",
    "summary": "Spectral resynthesis: XY morph between envelope/structure and whisper/robot phase, formant-preserving pitch shift, formant shift, partials filter and freeze.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.2.1: named knobs for the MPC Sample. Nothing else changed.",
    "tile": "plugins/spectra-resynth/tile.png",
    "images": [
     "plugins/spectra-resynth/shot1.jpg",
     "plugins/spectra-resynth/shot2.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Morph X",
+     "Morph Y",
+     "Mix"
+    ],
+    "shiftKnobs": [
+     "Pitch",
+     "Formant",
+     "Freeze"
+    ]
+   }
   },
   {
    "id": "spectra-shape",
@@ -2614,9 +3034,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Spectra Shape",
    "download": {
-    "url": "plugins/spectra-shape/spectra-shape-1.2.0-mpc.zip",
-    "size": 3831762,
-    "sha256": "3e8fc299a35062ef94a0aedc0a0cace76b5c1125ad027e0b997c18cda6f3d461",
+    "url": "plugins/spectra-shape/spectra-shape-1.2.1-mpc.zip",
+    "size": 3831861,
+    "sha256": "8cc2406dc044ac5a2805130700b24f2337d4df700cb5b9b937a568da16ce458a",
     "files": 12
    },
    "builds": [
@@ -2626,20 +3046,33 @@
    "userData": [],
    "name": "Spectra Shape",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.2.0",
+   "version": "1.2.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "ELu0",
    "summary": "Spectral shaper: tilt, contrast, blur (time smear), spectral gate, tame, warp, frequency shift and brick-wall cuts.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.2.1: named knobs for the MPC Sample. Nothing else changed.",
    "tile": "plugins/spectra-shape/tile.png",
    "images": [
     "plugins/spectra-shape/shot1.jpg",
     "plugins/spectra-shape/shot2.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Tilt",
+     "Contrast",
+     "Mix"
+    ],
+    "shiftKnobs": [
+     "Blur",
+     "Warp",
+     "Shift"
+    ]
+   }
   },
   {
    "id": "spectra-verb",
@@ -2651,9 +3084,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Spectra Verb",
    "download": {
-    "url": "plugins/spectra-verb/spectra-verb-1.2.0-mpc.zip",
-    "size": 3773111,
-    "sha256": "6d3dfe3af0b264ac3b60ff47f86ec1f24ce0f4303cb60a352c93418e7717d310",
+    "url": "plugins/spectra-verb/spectra-verb-1.2.1-mpc.zip",
+    "size": 3773204,
+    "sha256": "f16a57f989b29a977060eb9e3141bfa9c0ab723cbe589c445a5ad2b181f813e3",
     "files": 14
    },
    "builds": [
@@ -2663,20 +3096,33 @@
    "userData": [],
    "name": "Spectra Verb",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.2.0",
+   "version": "1.2.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "EQ8Z",
    "summary": "Spectral reverb: per-frequency decay with damping, bloom, octave/fifth shimmer, freeze, tone, width and ducking.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.2.1: named knobs for the MPC Sample. Nothing else changed.",
    "tile": "plugins/spectra-verb/tile.png",
    "images": [
     "plugins/spectra-verb/shot1.jpg",
     "plugins/spectra-verb/shot2.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Decay",
+     "Mix",
+     "Shimmer"
+    ],
+    "shiftKnobs": [
+     "Tone",
+     "Duck",
+     "Freeze"
+    ]
+   }
   },
   {
    "id": "warp-zone",
@@ -2719,7 +3165,20 @@
     "plugins/warp-zone/shot6.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Amount",
+     "Dry/Wet",
+     "Mode"
+    ],
+    "shiftKnobs": [
+     "XY Strip",
+     "Range Hi",
+     "Preset"
+    ]
+   }
   },
   {
    "id": "infinite-warp",
@@ -2731,9 +3190,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Infinite Warp",
    "download": {
-    "url": "plugins/infinite-warp/infinite-warp-1.0.0-mpc.zip",
-    "size": 1316345,
-    "sha256": "f3274a9687dce3b21a729e67f740b13d176beb6df09d5f064e810091febc83a7",
+    "url": "plugins/infinite-warp/infinite-warp-1.0.1-mpc.zip",
+    "size": 1316445,
+    "sha256": "9fc8bd594dce12b211e3917184545f19a4a132b8b1ecaf2036a49f9e5feb43b0",
     "files": 34
    },
    "builds": [
@@ -2743,19 +3202,32 @@
    "userData": [],
    "name": "Infinite Warp",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "EJ1U",
    "summary": "Endless tempo-synced transitions: 999 recipes x 3 shapes of filter sweeps, pitch rises, stutters, washes, echo throws and tape stops.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: named knobs for the MPC Sample. Nothing else changed.",
    "tile": "plugins/infinite-warp/tile.png",
    "images": [
     "plugins/infinite-warp/shot1.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Warp",
+     "Recipe",
+     "Intense"
+    ],
+    "shiftKnobs": [
+     "Length",
+     "Shape",
+     "Mix"
+    ]
+   }
   },
   {
    "id": "lift-off",
@@ -2792,7 +3264,20 @@
     "plugins/lift-off/shot2.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Lift",
+     "Filter",
+     "Mix"
+    ],
+    "shiftKnobs": [
+     "Gate",
+     "Reverb",
+     "Noise"
+    ]
+   }
   },
   {
    "id": "sugar-rush",
@@ -2829,7 +3314,20 @@
     "plugins/sugar-rush/shot2.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Effect",
+     "Speed",
+     "Mix"
+    ],
+    "shiftKnobs": [
+     "Mode",
+     "Quant",
+     "Output"
+    ]
+   }
   },
   {
    "id": "aesthetica",
@@ -2841,9 +3339,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Aesthetica",
    "download": {
-    "url": "plugins/aesthetica/aesthetica-1.0.0-mpc.zip",
-    "size": 3893590,
-    "sha256": "aecaaa848eca817a760bd4f268fad642aa833d3cf1046718b3ddafa824de6280",
+    "url": "plugins/aesthetica/aesthetica-1.0.1-mpc.zip",
+    "size": 3893651,
+    "sha256": "d99504b6fe4d16c348a1743b7a8860483c473a91280d4bf26399278e7574408d",
     "files": 84
    },
    "builds": [
@@ -2853,20 +3351,29 @@
    "userData": [],
    "name": "Aesthetica",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "EhuG",
    "summary": "16 one-knob creative effects (mallsoft, cassette, VHS, glitch, dream shimmer...) with a Link mode to chain them.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: named knobs for the MPC Sample. Nothing else changed.",
    "tile": "plugins/aesthetica/tile.png",
    "images": [
     "plugins/aesthetica/shot1.jpg",
     "plugins/aesthetica/shot2.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Effect",
+     "Mix",
+     "Output"
+    ],
+    "shiftKnobs": []
+   }
   },
   {
    "id": "mall-verb",
@@ -2878,9 +3385,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Mall Verb",
    "download": {
-    "url": "plugins/mall-verb/mall-verb-1.0.0-mpc.zip",
-    "size": 3691008,
-    "sha256": "6c964845447daf3a4d9dfe93b603a33a20021af5fc0e5edeb346c8d3e28716c1",
+    "url": "plugins/mall-verb/mall-verb-1.0.1-mpc.zip",
+    "size": 3691069,
+    "sha256": "b0ad74b2eeba5f7ad9a3e5f0b08d7afecb29f92e198b4f5e83f308aeecf5b53c",
     "files": 84
    },
    "builds": [
@@ -2890,20 +3397,29 @@
    "userData": [],
    "name": "Mall Verb",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "E4o5",
    "summary": "16 one-knob reverbs (room, hall, plate, shimmer, reverse, gated, freeze, mallsoft...) with a Link mode to chain them.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: named knobs for the MPC Sample. Nothing else changed.",
    "tile": "plugins/mall-verb/tile.png",
    "images": [
     "plugins/mall-verb/shot1.jpg",
     "plugins/mall-verb/shot2.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Effect",
+     "Mix",
+     "Output"
+    ],
+    "shiftKnobs": []
+   }
   },
   {
    "id": "mixtape-95",
@@ -2915,9 +3431,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Mixtape 95",
    "download": {
-    "url": "plugins/mixtape-95/mixtape-95-1.0.0-mpc.zip",
-    "size": 3239106,
-    "sha256": "2fc6622a94eb2d88e051c411204acb668be20379955a7b6726842b7dc7acc38e",
+    "url": "plugins/mixtape-95/mixtape-95-1.0.1-mpc.zip",
+    "size": 3239168,
+    "sha256": "c299d5b947b0e1d319516af7c383f6afe725dda3b02a380e2007cb5a325f2e4a",
     "files": 84
    },
    "builds": [
@@ -2927,20 +3443,29 @@
    "userData": [],
    "name": "Mixtape 95",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "E8GP",
    "summary": "16 one-knob mixing helpers (widen, air, de-mud, de-harsh, glue, punch, OTT, pump, maximize, mix check...) with a Link mode to chain them.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: named knobs for the MPC Sample. Nothing else changed.",
    "tile": "plugins/mixtape-95/tile.png",
    "images": [
     "plugins/mixtape-95/shot1.jpg",
     "plugins/mixtape-95/shot2.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Effect",
+     "Mix",
+     "Output"
+    ],
+    "shiftKnobs": []
+   }
   },
   {
    "id": "vox-2000",
@@ -2952,9 +3477,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Vox 2000",
    "download": {
-    "url": "plugins/vox-2000/vox-2000-1.0.0-mpc.zip",
-    "size": 1496696,
-    "sha256": "7822207ea32c188d3462c5afd0ea986a69496abe9ac83a9552bd71ac01a99854",
+    "url": "plugins/vox-2000/vox-2000-1.0.1-mpc.zip",
+    "size": 1496796,
+    "sha256": "073ca1787f3ef973654c081498ef33c359f4c2ac12e015c8878baf19dec63247",
     "files": 9
    },
    "builds": [
@@ -2964,19 +3489,32 @@
    "userData": [],
    "name": "Vox 2000",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "kind": "effect",
    "category": "Effect",
    "uid": "EAYK",
    "summary": "One-screen vocal chain: gate, comp, enhance, brighten, de-ess, push, reverb and delay with ducking, plus genre presets.",
    "released": "2026-12-25",
-   "changelog": "",
+   "changelog": "1.0.1: named knobs for the MPC Sample. Nothing else changed.",
    "tile": "plugins/vox-2000/tile.png",
    "images": [
     "plugins/vox-2000/shot1.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Comp",
+     "Bright",
+     "Reverb"
+    ],
+    "shiftKnobs": [
+     "De-Ess",
+     "Push",
+     "Delay"
+    ]
+   }
   },
   {
    "id": "aurora-vox",
@@ -3020,7 +3558,20 @@
     "plugins/aurora-vox/shot6.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Preset",
+     "Blend",
+     "Formant"
+    ],
+    "shiftKnobs": [
+     "Key",
+     "Scale",
+     "Mix"
+    ]
+   }
   },
   {
    "id": "colorwheel",
@@ -3060,7 +3611,20 @@
     "plugins/colorwheel/shot5.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Color",
+     "Octave",
+     "Output"
+    ],
+    "shiftKnobs": [
+     "Preset",
+     "Key",
+     "Scale"
+    ]
+   }
   },
   {
    "id": "static-shock",
@@ -3072,9 +3636,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Static Shock",
    "download": {
-    "url": "plugins/static-shock/static-shock-1.2.1-mpc.zip",
-    "size": 2146720,
-    "sha256": "173da914b5ef8cb5085dc49b33d2e6a7d14a18d1beb17758f10a7e703f6bdc49",
+    "url": "plugins/static-shock/static-shock-1.2.2-mpc.zip",
+    "size": 2146818,
+    "sha256": "2ab2901e73e94ef1d685a9567ce9364dc20915b04dfe3a6fcbffd8636dc38198",
     "files": 29
    },
    "builds": [
@@ -3084,13 +3648,13 @@
    "userData": [],
    "name": "Static Shock",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.2.1",
+   "version": "1.2.2",
    "kind": "effect",
    "category": "Effect",
    "uid": "EAhD",
    "summary": "Scale-locked resonator with a morphing waveshaper: single, fifth, triad, seventh and stack voicings, and an XY pad for morph and chaos.",
    "released": "2026-12-25",
-   "changelog": "1.2.1: fixed knobs that were drawn cut in half, and new page design.",
+   "changelog": "1.2.2: named knobs for the MPC Sample. Nothing else changed. 1.2.1: fixed knobs that were drawn cut in half, and new page design.",
    "tile": "plugins/static-shock/tile.png",
    "images": [
     "plugins/static-shock/shot1.jpg",
@@ -3098,7 +3662,20 @@
     "plugins/static-shock/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Mix",
+     "Drive",
+     "Morph"
+    ],
+    "shiftKnobs": [
+     "Root",
+     "Chord",
+     "Cutoff"
+    ]
+   }
   },
   {
    "id": "brain-freeze",
@@ -3110,9 +3687,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Brain Freeze",
    "download": {
-    "url": "plugins/brain-freeze/brain-freeze-1.2.1-mpc.zip",
-    "size": 3257635,
-    "sha256": "d397d7d4a105500c01455c1b584b6924ec8d36c79bcf695beccebd7eee128461",
+    "url": "plugins/brain-freeze/brain-freeze-1.2.2-mpc.zip",
+    "size": 3257737,
+    "sha256": "0592bfc7eed2e4f793e390b7a9ef37e0442a52b7548abc65a760b9abaa96984a",
     "files": 36
    },
    "builds": [
@@ -3122,13 +3699,13 @@
    "userData": [],
    "name": "Brain Freeze",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.2.1",
+   "version": "1.2.2",
    "kind": "effect",
    "category": "Effect",
    "uid": "EoYV",
    "summary": "An FFT freeze texturizer with 4 rotating buffers, crystal, robot, frequency shift, 10 filters, chopper and space.",
    "released": "2026-12-25",
-   "changelog": "1.2.1: fixed knobs that were drawn cut in half, and new page design.",
+   "changelog": "1.2.2: named knobs for the MPC Sample. Nothing else changed. 1.2.1: fixed knobs that were drawn cut in half, and new page design.",
    "tile": "plugins/brain-freeze/tile.png",
    "images": [
     "plugins/brain-freeze/shot1.jpg",
@@ -3136,7 +3713,20 @@
     "plugins/brain-freeze/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Freeze",
+     "Space",
+     "Chop"
+    ],
+    "shiftKnobs": [
+     "Trigger",
+     "Hold",
+     "Crystal"
+    ]
+   }
   },
   {
    "id": "recoil",
@@ -3149,9 +3739,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Recoil",
    "download": {
-    "url": "plugins/recoil/recoil-1.0.1-mpc.zip",
-    "size": 2365172,
-    "sha256": "2ca953ffc9dc9e13929dde858b9e24f00b9062496b984bf77cecc5d56c1a95bb",
+    "url": "plugins/recoil/recoil-1.0.2-mpc.zip",
+    "size": 2365280,
+    "sha256": "0dd3637c7c19cfe8557f5b51dcf99d4d64c713694afb083d21677aa61efc9577",
     "files": 150
    },
    "builds": [
@@ -3163,13 +3753,13 @@
    ],
    "name": "Recoil",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
+   "version": "1.0.2",
    "kind": "effect",
    "category": "Effect",
    "uid": "ERcl",
    "summary": "Drum layering. Detects every hit and adds a Transient layer on it and a Snapback layer that ends on it. 32 built-in layers, your WAVs, and your saved projects' sample pools.",
    "released": "2026-12-25",
-   "changelog": "1.0.1: new page design.",
+   "changelog": "1.0.2: named knobs for the MPC Sample. Nothing else changed. 1.0.1: new page design.",
    "tile": "plugins/recoil/tile.png",
    "images": [
     "plugins/recoil/shot1.jpg",
@@ -3179,7 +3769,20 @@
     "plugins/recoil/shot5.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Layers",
+     "Dry",
+     "Thresh"
+    ],
+    "shiftKnobs": [
+     "T Pitch",
+     "S Pitch",
+     "Output"
+    ]
+   }
   },
   {
    "id": "abyss",
@@ -3191,9 +3794,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Abyss",
    "download": {
-    "url": "plugins/abyss/abyss-1.0.1-mpc.zip",
-    "size": 706188,
-    "sha256": "34d853226ca6da393b9c89f73ec75da77f1b9e4adfed2b9e5611975828612911",
+    "url": "plugins/abyss/abyss-1.0.2-mpc.zip",
+    "size": 706294,
+    "sha256": "c6cb9dc0d4f90761c15a999ace7b0dc1365b71ed086f937a6d368e180be95108",
     "files": 21
    },
    "builds": [
@@ -3203,13 +3806,13 @@
    "userData": [],
    "name": "Abyss",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
+   "version": "1.0.2",
    "kind": "effect",
    "category": "Effect",
    "uid": "EAbs",
    "summary": "A subharmonic generator. Pitch-tracked subs one and two octaves down plus a rebuilt fundamental, shape, harmonics, Lo Boost, and Stereo, Mono, Mono Lows or Sub Only output.",
    "released": "2026-12-25",
-   "changelog": "1.0.1: new page design.",
+   "changelog": "1.0.2: named knobs for the MPC Sample. Nothing else changed. 1.0.1: new page design.",
    "tile": "plugins/abyss/tile.png",
    "images": [
     "plugins/abyss/shot1.jpg",
@@ -3217,7 +3820,20 @@
     "plugins/abyss/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Sub Mix",
+     "1 Oct",
+     "2 Oct"
+    ],
+    "shiftKnobs": [
+     "Harmonic",
+     "Dry",
+     "Output"
+    ]
+   }
   },
   {
    "id": "squeaky-clean",
@@ -3229,9 +3845,9 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Squeaky Clean",
    "download": {
-    "url": "plugins/squeaky-clean/squeaky-clean-1.2.1-mpc.zip",
-    "size": 2216836,
-    "sha256": "f134d2199936618b34fda4a314b48445d94dc8526054d6688637b9945b517fb7",
+    "url": "plugins/squeaky-clean/squeaky-clean-1.2.2-mpc.zip",
+    "size": 2216937,
+    "sha256": "10dc0b9d6d85889a70c672ed37423e67bdcda6ea99549292ada9ccc63a2af452",
     "files": 44
    },
    "builds": [
@@ -3241,13 +3857,13 @@
    "userData": [],
    "name": "Squeaky Clean",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.2.1",
+   "version": "1.2.2",
    "kind": "effect",
    "category": "Effect",
    "uid": "EZ4S",
    "summary": "An 8-band look-ahead gate with auto thresholds, band solo, invert and keep.",
    "released": "2026-12-25",
-   "changelog": "1.2.1: fixed knobs that were drawn cut in half, and new page design.",
+   "changelog": "1.2.2: named knobs for the MPC Sample. Nothing else changed. 1.2.1: fixed knobs that were drawn cut in half, and new page design.",
    "tile": "plugins/squeaky-clean/tile.png",
    "images": [
     "plugins/squeaky-clean/shot1.jpg",
@@ -3255,7 +3871,20 @@
     "plugins/squeaky-clean/shot3.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Mode",
+     "Thresh",
+     "Range"
+    ],
+    "shiftKnobs": [
+     "Release",
+     "Hold",
+     "Output"
+    ]
+   }
   },
   {
    "id": "bloom",
@@ -3293,7 +3922,20 @@
     "plugins/bloom/shot1.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Bloom X",
+     "Bloom Y",
+     "Mix"
+    ],
+    "shiftKnobs": [
+     "Input",
+     "Output",
+     "Layer A"
+    ]
+   }
   },
   {
    "id": "guitar2synth",
@@ -3340,7 +3982,20 @@
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic",
    "badge": "NEW",
-   "source": "https://github.com/Echoscape/GUITAR2SYNTH-MPC-VST"
+   "source": "https://github.com/Echoscape/GUITAR2SYNTH-MPC-VST",
+   "mpcSample": {
+    "ready": true,
+    "knobs": [
+     "Cutoff",
+     "Synth",
+     "Guitar"
+    ],
+    "shiftKnobs": [
+     "Env Amt",
+     "Delay",
+     "Reverb"
+    ]
+   }
   }
  ],
  "skins": [
