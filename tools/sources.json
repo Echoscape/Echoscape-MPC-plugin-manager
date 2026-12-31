@@ -13,8 +13,8 @@
         "chopper",
         "flip"
       ],
-      "released": "2026-12-30",
-      "changelog": "2.8: new touch pages that show your loop as coloured chops and the 16 steps they are rearranged into. Tap a chop, then a step, to place it; repeat, pitch or reverse steps; see what each recipe does before you pick it. The flip can play without holding a note. 2.7: edit where each chop starts, 2,100 Recipes in 21 packs (hold the Flip note to play one), and touch pages on the MPC screen: CHOP, RECIPES and SOUND. 2.0: new native plugin. Tempo, key and transient detection, 7 chop modes, 8 banks of 16 pads, Flip rearranger, lo-fi FX."
+      "released": "2026-12-31",
+      "changelog": "2.9: MP3 import, and a FIND page that opens any folder on your SSD, SD card, USB drive or internal drive. Longer songs load 32 seconds at a time. Save Chops writes every chop as its own WAV into the folder you have open. 2.8: new touch pages that show your loop as coloured chops and the 16 steps they are rearranged into. Tap a chop, then a step, to place it; repeat, pitch or reverse steps; see what each recipe does before you pick it. The flip can play without holding a note. 2.7: edit where each chop starts, 2,100 Recipes in 21 packs (hold the Flip note to play one), and touch pages on the MPC screen: CHOP, RECIPES and SOUND. 2.0: new native plugin. Tempo, key and transient detection, 7 chop modes, 8 banks of 16 pads, Flip rearranger, lo-fi FX."
     },
     {
       "id": "plugin-store",
