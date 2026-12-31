@@ -150,6 +150,7 @@ public:
         store::Ui ui; ui.setValue = [this](int i, float v) { vals_[i] = (int)std::lround(v); dirty_ = true; };
         store::Options opt; opt.cacheFile = self_ + "/catalog-cache.json"; opt.whenShown = "It is in the plugin list when you go back to MPC.";
         opt.skinShown = "It shows when you go back to MPC.";
+        opt.scriptShown = "";
         opt.hint = "Pick a plugin, then INSTALL. New plugins are in the plugin list when you go back to MPC.";
         // Never destroyed: the program ends with _exit once no file is being written, so a slow server can't hold up MPC's return.
         store::Store* s = store_ = new store::Store; s->start(vst2, "ECHOSCAPE - VST - Plugin Store", ui, opt);

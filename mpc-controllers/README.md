@@ -24,7 +24,7 @@ Behringer are likely spellings, not confirmed ones. Add the real name when someo
 
 ```sh
 pip install lupa && python3 mpc-controllers/test.py   # runs the scripts against a stand-in for MPC
-node mpc-controllers/art.js                           # only if the pictures change
+node mpc-controllers/art.js                           # only if the pictures change (<id>.png: what controls do, <id>-device.png: thumbnail)
 python3 mpc-controllers/build.py                      # zips, into mpc-controllers/dist
 python3 tools/build_downloads.py <folder with the plugin repos>
 ```

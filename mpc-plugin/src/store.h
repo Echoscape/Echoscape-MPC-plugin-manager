@@ -47,6 +47,11 @@ extern "C" {
 #include "puff.h"
 }
 
+// Where the catalog and every download come from. Test builds can name another copy (mpc-launcher/build.sh, STORE_BASE).
+#ifndef ECHOSCAPE_STORE_BASE
+#define ECHOSCAPE_STORE_BASE "https://raw.githubusercontent.com/Echoscape/Echoscape-MPC-plugin-manager/main/"
+#endif
+
 namespace store {
 
 // ---------------------------------------------------------------------------------------------
@@ -61,7 +66,7 @@ enum : int {
     kNumParams
 };
 // Views (the View parameter)
-enum : int { vDiscover = 0, vInstalled, vUpdates, vSkins, vPresets, kNumViews };
+enum : int { vDiscover = 0, vInstalled, vUpdates, vSkins, vPresets, vControllers, kNumViews };
 // Button looks (film-strip frames of the action buttons)
 enum : int { stHidden = 0, stInstall, stUpdate, stInstalled, stWorking, stSoon, stGet, kNumStates };
 
@@ -72,7 +77,8 @@ inline bool isTextParam(int i)
 
 struct Item {
     std::string id, name, kind, category, version, summary, status, folder, url, sha256, price, buy;
-    // skins and preset packs: type "skin" / "preset"; target mode "folder" (located by name), "plugin" or "drive"
+    // skins, preset packs, MIDI controller scripts: type "skin" / "preset" / "controller"; target mode "folder" (located by name),
+    // "plugin", "drive" or "devices" (the documents folder on the MPC's internal drive)
     std::string type = "plugin", tMode, tFolder, tPath, tPlugin, instrument, where;   // where: the folder found on this MPC
     std::string factory;                      // skins: the MPC's own folder, when "where" is (or will be) our copy of it on a writable drive
     bool writable = true, hasBackup = false;
@@ -90,6 +96,8 @@ struct Item {
     }
 };
 
+constexpr const char* kScriptPrefs = "In MPC's Preferences > Enhancements, turn on Enable Enhancements and Unverified Controller Scripts.";
+
 // What the wrapper provides: set a parameter's value (and tell the host), and refresh text.
 struct Ui {
     std::function<void(int, float)> setValue;        // plain value; the wrapper notifies the host
@@ -101,6 +109,7 @@ struct Options {
     std::string cacheFile;                           // where the last catalog is kept; empty: this plugin's Content folder
     std::string whenShown = "Restart the MPC to see it in the plugin list.";
     std::string skinShown = "Restart the MPC to see it.";     // the MPC remembers which skin folder it found until it restarts
+    std::string scriptShown = "Restart the MPC to use it. ";
     std::string hint = "Pick a plugin, then INSTALL. New plugins appear after the MPC restarts.";
 };
 
@@ -217,7 +226,7 @@ public:
         opt_ = std::move(opt);
         vst2_ = vst2Dir; own_ = ownFolder; ui_ = std::move(ui);
         const char* u = std::getenv("ECHOSCAPE_STORE_URL");
-        base_ = u && *u ? u : "https://raw.githubusercontent.com/Echoscape/Echoscape-MPC-plugin-manager/main/";
+        base_ = u && *u ? u : ECHOSCAPE_STORE_BASE;
         if (base_.back() != '/') base_ += '/';
         run_ = true; thread_ = std::thread([this] { loop(); });
     }
@@ -293,6 +302,14 @@ private:
                 }
                 items.push_back(it);
             }
+        }
+        if (cat["controllers"].t == J::Arr) for (auto& p : cat["controllers"].a) {
+            Item it; it.id = p["id"].str(); it.name = p["name"].str(it.id); it.type = it.kind = "controller"; it.tMode = "devices";
+            it.version = p["version"].str("1.0.0"); it.summary = p["summary"].str(); it.status = p["status"].str("available");
+            it.url = p["download"]["url"].str(); it.sha256 = p["download"]["sha256"].str(); it.size = (size_t)p["download"]["size"].num();
+            it.category = cmpBeta(it.version) ? "Beta" : "";
+            for (int k = 0; k < kNumThumbs; ++k) if (it.id == kThumbIds[k]) it.thumb = k + 2;
+            items.push_back(it);
         }
         if (items.empty()) return false;
         std::lock_guard<std::mutex> lk(dm_); items_ = std::move(items); return true;
@@ -508,13 +525,33 @@ private:
             for (auto& p : findAll(it.tFolder)) o += "  found: " + p + (access(p.c_str(), W_OK) == 0 ? "" : "  (read-only)") + (isFile(p + "/" + kCopyMark) ? "  (store's copy)" : "") + (isFile(p + "/Plugin Skins/TUI.json") ? "" : "  (no TUI.json)") + "\n";
             o += it.where.empty() ? "  -> not found\n" : "  -> skins go to: " + it.where + (it.writable ? "\n" : "  (read-only)\n");
         }
+        { const std::string d = documents(); o += "\nMIDI controller scripts\n  " + (d.empty() ? std::string("-> no MPC Documents folder found on the internal drive") : "-> go to: " + d + "/Devices") + "\n"; }
         const std::string f = (opt_.cacheFile.empty() ? vst2_ + "/" + own_ + "/Content" : dirName(opt_.cacheFile)) + "/skins-report.txt";
         std::string old; if (!readFile(f, old) || old != o) writeFileAtomic(f, (const uint8_t*)o.data(), o.size());
+    }
+    static bool cmpBeta(const std::string& version) { return Item::cmpVer(version, "1.0.0") < 0; }
+    // MPC reads controller scripts only from Devices in the documents folder on its INTERNAL drive, never from an SD card or USB
+    // drive. The internal drive is /nvme on the Live III and XL, /storage on the One+, One G2 and Key 37 G2, and below /data or
+    // /sdcard on others. ECHOSCAPE_INTERNAL (":"-separated) replaces the list in tests.
+    std::string documents()
+    {
+        std::vector<std::string> roots; const char* e = std::getenv("ECHOSCAPE_INTERNAL");
+        if (e) { std::string s = e, cur; for (char c : s + ":") { if (c == ':') { if (!cur.empty()) roots.push_back(cur); cur.clear(); } else cur += c; } }
+        else if (!std::getenv("ECHOSCAPE_MEDIA")) roots = { "/nvme", "/storage", "/data/UserData", "/data", "/sdcard" };
+        std::string first;
+        for (auto& r : roots) for (const char* n : { "/MPC Documents", "/Force Documents" }) {
+            const std::string p = r + n; if (!isDir(p)) continue;
+            const std::string d = p + "/Devices";
+            if (access((isDir(d) ? d : p).c_str(), W_OK) == 0) return p;
+            if (first.empty()) first = p;
+        }
+        return first;
     }
     // the folder a pack's files go into
     std::string packDest(const Item& it)
     {
         if (it.tMode == "folder") return it.where.empty() ? "" : it.where + (it.tPath.empty() ? "" : "/" + it.tPath);
+        if (it.tMode == "devices") return it.where;
         if (it.tMode == "plugin") {
             std::string folder; { std::lock_guard<std::mutex> lk(dm_); for (auto& p : items_) if (p.id == it.tPlugin) folder = p.folder; }
             return folder.empty() ? "" : vst2_ + "/" + folder + (it.tPath.empty() ? "" : "/" + it.tPath);
@@ -524,12 +561,17 @@ private:
     std::string markerOf(const Item& it)
     {
         if (it.type == "skin") return it.where + "/" + (it.factory.empty() ? std::string(kBackup) + "/skin.json" : std::string(kCopyMark));
-        const std::string d = packDest(it); return d.empty() ? "" : d + "/.echoscape-" + it.id + ".json";
+        const std::string d = packDest(it); if (d.empty()) return "";
+        return d + (it.type == "controller" ? "/Devices/ECHOSCAPE/" + it.id : std::string()) + "/.echoscape-" + it.id + ".json";
     }
     void locatePack(Item& it)
     {
         it.installed = false; it.instVersion.clear(); it.hasBackup = false; it.writable = true;
         if (it.type == "skin" && it.tMode == "folder") locateSkin(it);
+        else if (it.type == "controller") {
+            it.where = documents(); const std::string d = it.where + "/Devices";
+            it.writable = access((isDir(d) ? d : it.where).c_str(), W_OK) == 0;
+        }
         else { it.where = it.tMode == "folder" ? findFolder(it.tFolder) : packDest(it); it.writable = access(it.where.c_str(), W_OK) == 0; }
         if (it.where.empty()) return;
         if (it.type == "skin") it.hasBackup = isFile(it.where + "/" + (it.factory.empty() ? std::string(kBackup) + "/backup.json" : std::string(kCopyMark)));
@@ -579,7 +621,12 @@ private:
     {
         std::vector<ZipEntry> es; std::string err;
         if (!readZip(zip, es, err)) return err;
-        const bool skin = it.type == "skin";
+        const bool skin = it.type == "skin", ctl = it.type == "controller";
+        const std::string mine = "Devices/ECHOSCAPE/" + it.id + "/";
+        if (ctl) {   // INSTALL.txt is for people who copy the files by hand
+            es.erase(std::remove_if(es.begin(), es.end(), [](const ZipEntry& e) { return e.name == "INSTALL.txt"; }), es.end());
+            if (es.empty()) return "The zip was empty.";
+        }
         const std::string prefix = skin ? "Plugin Skins/" : ""; std::string dest = packDest(it);
         const bool copy = skin && !it.factory.empty();
         if (dest.empty()) return "Could not find where this goes.";
@@ -589,6 +636,7 @@ private:
             if (e.name.compare(0, prefix.size(), prefix) != 0) return "Unexpected file in the zip: " + e.name;
             std::string rel = e.name.substr(prefix.size());
             if (rel.find("..") != std::string::npos || rel.empty() || rel[0] == '/' || rel.find('\\') != std::string::npos) return "Unsafe path in the zip.";
+            if (ctl && rel.compare(0, mine.size(), mine) != 0) return "Unexpected file in the zip: " + rel;
             rels.push_back(rel);
         }
         if (copy) { size_t extra = 0; for (auto& e : es) extra += e.size; const std::string e = startCopy(it, dest, extra); if (!e.empty()) return e; }
@@ -598,12 +646,16 @@ private:
             if (e.name.back() == '/') continue;
             const std::string& rel = rels[k++];
             if (!unzipEntry(zip, e, data)) { if (copy) dropNew(it, dest); return "Could not unpack " + rel; }
+            if (ctl && rel.size() > 4 && rel.compare(rel.size() - 4, 4, ".ini") == 0) {   // people edit the port name in the .ini: keep theirs
+                std::string had; const std::string f = dest + "/" + rel;
+                if (readFile(f, had) && had != std::string(data.begin(), data.end())) { if (!copyFile(f, f + ".old")) return "Could not write to the drive (is it full?)"; list += std::string(list.empty() ? "" : ",") + "\"" + jsonEsc(rel + ".old") + "\""; }
+            }
             if (!writeFileAtomic(dest + "/" + rel, data.data(), data.size())) { if (copy) dropNew(it, dest); return "Could not write to " + (skin ? it.instrument : std::string("the drive")) + " (is it full or read-only?)"; }
             if (!skin) list += std::string(list.empty() ? "" : ",") + "\"" + jsonEsc(rel) + "\"";
         }
         const std::string mk = "{\"id\":\"" + jsonEsc(it.id) + "\",\"version\":\"" + jsonEsc(it.version) + "\",\"files\":[" + list + "]}";
         if (copy) { const std::string e = finishCopy(it, dest, mk); if (!e.empty()) return e; }
-        else writeFileAtomic(markerOf(it), (const uint8_t*)mk.data(), mk.size());
+        else if (!writeFileAtomic(markerOf(it), (const uint8_t*)mk.data(), mk.size()) && ctl) return "Could not write to the drive (is it full?)";
         sync();
         return "";
     }
@@ -621,6 +673,7 @@ private:
             if (!readFile(markerOf(it), m) || !parseJson(m, j)) return "This pack is not on the drive.";
             for (auto& r : j["files"].a) std::remove((d + "/" + r.str()).c_str());
             std::remove(markerOf(it).c_str());
+            if (it.type == "controller") { rmdir((d + "/Devices/ECHOSCAPE/" + it.id).c_str()); rmdir((d + "/Devices/ECHOSCAPE").c_str()); }   // only if empty
         }
         sync(); return "";
     }
@@ -650,6 +703,7 @@ private:
             if (view == vDiscover && it.type != "plugin") continue;
             if (view == vSkins && it.type != "skin") continue;
             if (view == vPresets && it.type != "preset") continue;
+            if (view == vControllers && it.type != "controller") continue;
             if (view == vInstalled && !it.installed) continue;
             if (view == vUpdates && !it.update()) continue;
             if (it.id == "plugin-store" && view == vDiscover && it.installed && !it.update()) continue;   // don't sell the store to itself
@@ -704,10 +758,11 @@ private:
         std::snprintf(b, sizeof b, "%d / %d", page + 1, pages); setText(pPageTxt, b);
         int updates = 0; { std::lock_guard<std::mutex> lk(dm_); for (auto& it : items_) if (it.update()) ++updates; }
         setText(pUpdTxt, updates ? std::to_string(updates) : "");
-        int avail = 0, nsk = 0, npk = 0; { std::lock_guard<std::mutex> lk(dm_); for (auto& it : items_) if (it.available()) { if (it.type == "skin") ++nsk; else if (it.type == "preset") ++npk; else ++avail; } }
+        int avail = 0, nsk = 0, npk = 0, nct = 0; { std::lock_guard<std::mutex> lk(dm_); for (auto& it : items_) if (it.available()) { if (it.type == "skin") ++nsk; else if (it.type == "preset") ++npk; else if (it.type == "controller") ++nct; else ++avail; } }
         const int vw = view_.load();
         if (vw == vSkins) std::snprintf(b, sizeof b, "%s · %d SKINS", online_ ? "ONLINE" : "OFFLINE", nsk);
         else if (vw == vPresets) std::snprintf(b, sizeof b, "%s · %d PACKS", online_ ? "ONLINE" : "OFFLINE", npk);
+        else if (vw == vControllers) std::snprintf(b, sizeof b, "%s · %d SCRIPTS", online_ ? "ONLINE" : "OFFLINE", nct);
         else std::snprintf(b, sizeof b, "%s · %d PLUGINS", online_ ? "ONLINE" : "OFFLINE", avail);
         setText(pStatus, b);
         setVal(pOnline, online_ ? 1.f : 0.f);
@@ -718,7 +773,7 @@ private:
             std::string kind = it.kind.empty() ? "" : (char)std::toupper((unsigned char)it.kind[0]) + it.kind.substr(1);
             std::string info = kind + "  ·  v" + (it.installed && it.update() ? it.instVersion + " > " + it.version : it.version);
             if (it.size) info += "  ·  " + fmtSize(it.size);
-            if (it.type == "plugin" && !it.category.empty() && upper(it.category) != upper(it.kind)) info += "  ·  " + it.category;
+            if ((it.type == "plugin" || it.type == "controller") && !it.category.empty() && upper(it.category) != upper(it.kind)) info += "  ·  " + it.category;
             setText(pRowName0 + r, it.name); setText(pRowInfo0 + r, info); setText(pRowAct0 + r, caption(it, st));
             setVal(pRowState0 + r, (float)st); setVal(pRowThumb0 + r, (float)it.thumb);
         }
@@ -738,6 +793,9 @@ private:
                 sum = it.where.empty() ? "Install " + it.instrument + " first, or install this skin from a computer with the ECHOSCAPE store."
                     : !it.factory.empty() ? "The factory skin is on a locked drive and stays as it is. The skin goes on a copy, and RESTORE removes it. Restart the MPC to see changes."
                     : "! Only install if your factory " + it.instrument + " skin is backed up. Replaced files are also saved in '" + kBackup + "'.";
+            } else if (it.type == "controller") {
+                meta = it.where.empty() ? "MPC's internal drive was not found" : !it.writable ? "MPC's internal drive is read-only"
+                     : it.installed ? "On this MPC: v" + it.instVersion + "   ·   Latest: v" + it.version : "Goes on MPC's internal drive";
             } else if (it.type == "preset") {
                 if (it.where.empty()) meta = "Needs " + (it.tPlugin.empty() ? std::string("its plugin") : it.tPlugin) + " on this drive";
             }
@@ -758,6 +816,7 @@ private:
         }
         const int vw3 = view_.load();
         setText(pMessage, !note_.empty() ? note_ : vw3 == vSkins ? std::string("Back up an instrument's factory skin before installing one. RESTORE puts the factory files back.")
+                          : vw3 == vControllers ? std::string(kScriptPrefs)
                           : opt_.hint);
     }
 
@@ -766,7 +825,7 @@ private:
     void act(const Item& it)
     {
         int st = stateOf(it);
-        if (it.type == "skin" && st == stInstalled) st = stInstall;               // REINSTALL
+        if ((it.type == "skin" || it.type == "controller") && st == stInstalled) st = stInstall;               // REINSTALL
         if (it.type != "plugin" && (st == stInstall || st == stUpdate) && it.type == "skin" && !(armId_ == it.id && std::chrono::steady_clock::now() - armTime_ < std::chrono::seconds(8))) {
             armId_ = it.id; armTime_ = std::chrono::steady_clock::now();
             note_ = !it.factory.empty() ? "Tap again to install. The factory " + it.instrument + " skin stays as it is, RESTORE brings it back."
@@ -782,6 +841,7 @@ private:
         }
         else if (st == stGet) note_ = it.name + " is paid: buy it at " + (it.buy.empty() ? "ko-fi.com/jamiestarrmusic" : it.buy) + ", then copy its folder to VST2 Plugins.";
         else if (st == stSoon && it.type == "skin") note_ = it.where.empty() ? "Could not find the " + it.instrument + " folder (" + it.tFolder + ") on this MPC." : it.instrument + "'s folder is read-only, and no writable drive was found for a copy.";
+        else if (st == stSoon && it.type == "controller") note_ = it.where.empty() ? "Could not find the MPC Documents folder on MPC's internal drive." : "MPC's internal drive is read-only.";
         else if (st == stSoon && it.type == "preset") note_ = "Install what " + it.name + " is for first.";
         else if (st == stSoon) note_ = it.name + " is still in the lab. Check back soon!";
         else if (st == stInstalled) note_ = it.name + " " + it.instVersion + " is installed and up to date.";
@@ -813,6 +873,7 @@ private:
         if (!err.empty()) note_ = it.name + ": " + err;
         else if (it.type == "skin") note_ = it.name + " skin installed. " + opt_.skinShown + " RESTORE puts the factory skin back.";
         else if (it.type == "preset") note_ = it.name + " installed.";
+        else if (it.type == "controller") note_ = "Installed. " + opt_.scriptShown + "In MPC, turn on Preferences > Enhancements > Unverified Controller Scripts.";
         else note_ = it.name + " " + it.version + " installed. " + opt_.whenShown;
     }
     std::string writePlugin(const std::vector<uint8_t>& zip, const std::string& folder)

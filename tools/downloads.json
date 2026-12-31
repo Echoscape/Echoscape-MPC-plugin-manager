@@ -441,7 +441,8 @@
    "images": [
     "mpc-controllers/art/nektar-impact-lx.png"
    ],
-   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-controllers/nektar-impact-lx"
+   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-controllers/nektar-impact-lx",
+   "tile": "mpc-controllers/art/nektar-impact-lx-device.png"
   },
   {
    "id": "nanokey-studio",
@@ -465,7 +466,8 @@
    "images": [
     "mpc-controllers/art/nanokey-studio.png"
    ],
-   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-controllers/nanokey-studio"
+   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-controllers/nanokey-studio",
+   "tile": "mpc-controllers/art/nanokey-studio-device.png"
   },
   {
    "id": "apc-mini",
@@ -493,7 +495,8 @@
    "images": [
     "mpc-controllers/art/apc-mini.png"
    ],
-   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-controllers/apc-mini"
+   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-controllers/apc-mini",
+   "tile": "mpc-controllers/art/apc-mini-device.png"
   },
   {
    "id": "apc-mini-mk2",
@@ -522,7 +525,8 @@
    "images": [
     "mpc-controllers/art/apc-mini-mk2.png"
    ],
-   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-controllers/apc-mini"
+   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-controllers/apc-mini",
+   "tile": "mpc-controllers/art/apc-mini-mk2-device.png"
   },
   {
    "id": "lm-drum",
@@ -549,7 +553,8 @@
    "images": [
     "mpc-controllers/art/lm-drum.png"
    ],
-   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-controllers/lm-drum"
+   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-controllers/lm-drum",
+   "tile": "mpc-controllers/art/lm-drum-device.png"
   },
   {
    "id": "tr-8",
@@ -577,7 +582,8 @@
    "images": [
     "mpc-controllers/art/tr-8.png"
    ],
-   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-controllers/tr-8"
+   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-controllers/tr-8",
+   "tile": "mpc-controllers/art/tr-8-device.png"
   }
  ]
 }

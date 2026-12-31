@@ -12453,7 +12453,8 @@
    },
    "images": [
     "controllers/nektar-impact-lx/shot1.jpg"
-   ]
+   ],
+   "tile": "controllers/nektar-impact-lx/tile.png"
   },
   {
    "id": "nanokey-studio",
@@ -12480,7 +12481,8 @@
    },
    "images": [
     "controllers/nanokey-studio/shot1.jpg"
-   ]
+   ],
+   "tile": "controllers/nanokey-studio/tile.png"
   },
   {
    "id": "apc-mini",
@@ -12511,7 +12513,8 @@
    },
    "images": [
     "controllers/apc-mini/shot1.jpg"
-   ]
+   ],
+   "tile": "controllers/apc-mini/tile.png"
   },
   {
    "id": "apc-mini-mk2",
@@ -12543,7 +12546,8 @@
    },
    "images": [
     "controllers/apc-mini-mk2/shot1.jpg"
-   ]
+   ],
+   "tile": "controllers/apc-mini-mk2/tile.png"
   },
   {
    "id": "lm-drum",
@@ -12573,7 +12577,8 @@
    },
    "images": [
     "controllers/lm-drum/shot1.jpg"
-   ]
+   ],
+   "tile": "controllers/lm-drum/tile.png"
   },
   {
    "id": "tr-8",
@@ -12604,7 +12609,8 @@
    },
    "images": [
     "controllers/tr-8/shot1.jpg"
-   ]
+   ],
+   "tile": "controllers/tr-8/tile.png"
   }
  ]
 }

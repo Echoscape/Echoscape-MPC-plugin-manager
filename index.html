@@ -903,7 +903,7 @@ const CONTROLLER_DESKTOP = `With the MPC 3 desktop software, copy the <code>ECHO
 const CONTROLLER_NAMES = `MPC only starts a script when the controller's port name matches one in the <code>.ini</code> file exactly. If nothing happens, look up the name in <b>Preferences → MIDI/Sync</b> and send it to us with <b>Report a bug</b>, or add it to the file yourself.`;
 function controllerCard(c) {
   return `<article class="card" data-open="${esc(c.id)}">
-    <div class="art">${c.images && c.images.length ? `<img src="${esc(url(c.images[0]))}" alt="" loading="lazy">` : ''}<span class="badge NEW">BETA</span></div>
+    <div class="art"><img src="${esc(url(c.tile || c.images[0]))}" alt="${esc(c.name)}" loading="lazy"><span class="badge NEW">BETA</span></div>
     <div class="body">
       <h3>${esc(c.name)} <span class="v">v${esc(c.version)}</span></h3>
       <div class="chips"><span class="chip k-skin">Controller script</span><span class="chip">MPC OS 3.11</span></div>

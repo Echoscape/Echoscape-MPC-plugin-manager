@@ -125,8 +125,14 @@ def build_files(cfg, src, old, kind, key, ext):
             open(p, "wb").write(b.getvalue())
             kept.append(p)
             images.append(os.path.relpath(p, ROOT).replace(os.sep, "/"))
+        extra = {}
+        if e.get("tile"):   # wide picture for the cards, also the thumbnail in the MPC store and launcher
+            p = os.path.join(dest, "tile.png")
+            Image.open(os.path.join(src, e["tile"])).convert("RGB").quantize(256, method=Image.Quantize.MEDIANCUT).save(p, optimize=True)
+            kept.append(p)
+            extra["tile"] = os.path.relpath(p, ROOT).replace(os.sep, "/")
         clean(dest, kept)
-        out.append({**{k: v for k, v in e.items() if k not in (key, "images", "script")}, "download": info(dst), "images": images})
+        out.append({**{k: v for k, v in e.items() if k not in (key, "images", "script", "tile")}, "download": info(dst), "images": images, **extra})
         print(f"{e['id']:18s} {kind} v{e['version']}")
     return out
 

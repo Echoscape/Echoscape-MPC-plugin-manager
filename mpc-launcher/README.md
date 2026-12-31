@@ -9,6 +9,12 @@ pictures, and 1.0.1 and 1.0.2 only add missing thumbnails. No other model has be
 
 ![The store](screens/store.png)
 
+**1.0.4 (test version, not on a real MPC yet)** adds the CONTROLLERS page: MIDI controller scripts from the store's
+`controllers` list. They go straight to `MPC Documents/Devices/ECHOSCAPE/<id>` on the MPC's internal drive, because MPC does
+not read them from a card. REINSTALL and UPDATE keep an edited `.ini` as `.ini.old`; REMOVE deletes only the store's files.
+
+![The controllers page](screens/controllers.png)
+
 ## How it works
 
 - MPC starts `tile/launch.sh` with no question asked, and gives it no way to show anything while MPC runs. So the first press
