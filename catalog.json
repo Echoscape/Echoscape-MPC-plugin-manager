@@ -277,10 +277,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Seedbank",
    "download": {
-    "url": "plugins/seedbank/seedbank-1.0.1-mpc.zip",
-    "size": 891390,
-    "sha256": "3ff3012a7be4b3bf2b550c1066cdcdb23b5127b8b457d2bfbd4307fd053e9d47",
-    "files": 51
+    "url": "plugins/seedbank/seedbank-1.1.0-mpc.zip",
+    "size": 8692346,
+    "sha256": "e58b0bb5c31fb115080228d8c1c65dfb45c77d6b7cbcd81d97f5d7ac47976b3b",
+    "files": 86
    },
    "builds": [
     "mpc-arm32",
@@ -289,13 +289,13 @@
    "userData": [],
    "name": "Seedbank",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
+   "version": "1.1.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "EzfE",
-   "summary": "One-button generative synth. ROLL invents a genre-shaped idea (key, chords, lead, chords, bass, texture, drums, FX) that plays in sync with the MPC. Pads transpose. Pixel-screen visuals.",
+   "summary": "One-button generative synth. ROLL invents a genre-shaped idea (key, chords, lead, chords, bass, texture, drums, FX) that starts and stops with the MPC. Pads transpose. Pixel-screen visuals.",
    "released": "2026-12-08",
-   "changelog": "1.0.1: replaces the screen parts that probably kept the interface from showing on the MPC. The pages look the same and the sound is unchanged.",
+   "changelog": "1.1.0: starts and stops with the MPC instead of playing by itself. While the MPC is stopped, hold a pad to hear the idea. Every box and knob now has its name on it, in bigger text. Five pages: Idea, Parts, Sends, Effects and Setup. Saved projects keep their old play setting: tap WITH THE MPC on the Idea page to change it. 1.0.1: replaces the screen parts that probably kept the interface from showing on the MPC. The pages look the same and the sound is unchanged.",
    "tile": "plugins/seedbank/tile.png",
    "images": [
     "plugins/seedbank/shot1.jpg",

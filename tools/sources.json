@@ -94,13 +94,16 @@
     {
       "id": "seedbank",
       "repo": "Echoscape/SEEDBANK-MPC-VST",
-      "zip": "download/*.zip",
+      "zip": [
+        "releases/Seedbank-1.1.0-MPC-Gen1.zip",
+        "releases/Seedbank-1.1.0-MPC-Gen2.zip"
+      ],
       "images": [
-        "images/seedbank.png",
+        "images/idea.png",
         "images/parts.png",
-        "images/fx.png",
-        "images/setup.png",
-        "images/sends.png"
+        "images/sends.png",
+        "images/effects.png",
+        "images/setup.png"
       ],
       "tags": [
         "generative",
@@ -108,7 +111,7 @@
         "one button"
       ],
       "released": "2026-12-08",
-      "changelog": "1.0.1: replaces the screen parts that probably kept the interface from showing on the MPC. The pages look the same and the sound is unchanged."
+      "changelog": "1.1.0: starts and stops with the MPC instead of playing by itself. While the MPC is stopped, hold a pad to hear the idea. Every box and knob now has its name on it, in bigger text. Five pages: Idea, Parts, Sends, Effects and Setup. Saved projects keep their old play setting: tap WITH THE MPC on the Idea page to change it. 1.0.1: replaces the screen parts that probably kept the interface from showing on the MPC. The pages look the same and the sound is unchanged."
     },
     {
       "id": "pixel-pop",
