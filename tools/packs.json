@@ -300,6 +300,110 @@
         "odyssey"
       ],
       "repo": "Echoscape/ECHOSCAPE-MPC-PRESETS"
+    },
+    {
+      "id": "presets-mini-d",
+      "name": "Mini D Banks",
+      "version": "1.0.0",
+      "for": "Mini D",
+      "instrument": "Mini D",
+      "vendor": "AIR Music Technology",
+      "summary": "64 ECHOSCAPE presets for Mini D in 4 banks with cover art: Basement Voltage, Solo Flight, Velvet Circuits, Candy Static. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+      "source": "MPC-Presets/AIR Music Technology - MPC - Mini D/Preset Banks",
+      "target": {
+        "mode": "folder",
+        "folder": "AIR Music Technology - MPC - Mini D",
+        "path": "Preset Banks"
+      },
+      "tags": [
+        "presets",
+        "mini d"
+      ],
+      "repo": "Echoscape/MPC-Presets"
+    },
+    {
+      "id": "presets-tubesynth",
+      "name": "TubeSynth Banks",
+      "version": "1.0.0",
+      "for": "TubeSynth",
+      "instrument": "TubeSynth",
+      "vendor": "AIR Music Technology",
+      "summary": "64 ECHOSCAPE presets for TubeSynth in 4 banks with cover art: Copper Bottom, Wired Hearts, Satin Static, Jump Cables. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+      "source": "MPC-Presets/AIR Music Technology - MPC - TubeSynth/Preset Banks",
+      "target": {
+        "mode": "folder",
+        "folder": "AIR Music Technology - MPC - TubeSynth",
+        "path": "Preset Banks"
+      },
+      "tags": [
+        "presets",
+        "tubesynth"
+      ],
+      "repo": "Echoscape/MPC-Presets"
+    },
+    {
+      "id": "presets-opx-4",
+      "name": "OPx-4 Banks",
+      "version": "1.0.0",
+      "for": "OPx-4",
+      "instrument": "OPx-4",
+      "vendor": "AIR Music Technology",
+      "summary": "64 ECHOSCAPE presets for OPx-4 in 4 banks with cover art: Glass Bones, Tine Garden, Neon Origami, Slow Comets. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+      "source": "MPC-Presets/AIR Music Technology - MPC - OPx-4/Preset Banks",
+      "target": {
+        "mode": "folder",
+        "folder": "AIR Music Technology - MPC - OPx-4",
+        "path": "Preset Banks"
+      },
+      "tags": [
+        "presets",
+        "opx-4"
+      ],
+      "repo": "Echoscape/MPC-Presets"
+    },
+    {
+      "id": "fx-racks",
+      "name": "FX Racks",
+      "version": "1.0.0",
+      "for": "MPC 3.11 insert effects",
+      "vendor": "ECHOSCAPE",
+      "summary": "48 effect chains built from the MPC's own effects, with named Q-Links: Drums, Bass, Synths, Vocals, Lo-Fi, Transform, Returns and Master. Needs MPC 3.11. Afterwards, use the MPC's browser to copy the eight ECHOSCAPE folders from FX Racks on your drive into MPC Documents > FX Racks. They show in the User list when you load an FX rack.",
+      "source": "MPC-Presets",
+      "only": [
+        "FX Racks"
+      ],
+      "target": {
+        "mode": "drive",
+        "path": ""
+      },
+      "tags": [
+        "fx racks",
+        "effects",
+        "presets"
+      ],
+      "repo": "Echoscape/MPC-Presets"
+    },
+    {
+      "id": "chord-progressions",
+      "name": "Chord Progressions",
+      "version": "1.0.0",
+      "for": "MPC 3.11 pads",
+      "vendor": "ECHOSCAPE",
+      "summary": "120 sets of 16 chords for the pads in 12 genres: 90s RnB, Modern RnB, Neo Soul, Gospel, Hip-Hop, Trap, Lo-Fi, Pop, Synth Pop, Hyperpop, Indie and House. Main loop, variation, chorus and bridge in each. Needs MPC 3.11. Restart the MPC, choose Progressions in the pad note layout settings, then a name starting with ES.",
+      "source": "MPC-Presets",
+      "only": [
+        "Progressions"
+      ],
+      "target": {
+        "mode": "drive",
+        "path": ""
+      },
+      "tags": [
+        "chords",
+        "progressions",
+        "midi"
+      ],
+      "repo": "Echoscape/MPC-Presets"
     }
   ]
 }

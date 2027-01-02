@@ -11,7 +11,7 @@
   "issues": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/issues",
   "feedbackEmail": "ThumperMusic86@gmail.com"
  },
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "plugins": [
   {
    "id": "chop-lab",
@@ -277,10 +277,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Seedbank",
    "download": {
-    "url": "plugins/seedbank/seedbank-1.0.1-mpc.zip",
-    "size": 891390,
-    "sha256": "3ff3012a7be4b3bf2b550c1066cdcdb23b5127b8b457d2bfbd4307fd053e9d47",
-    "files": 51
+    "url": "plugins/seedbank/seedbank-1.1.0-mpc.zip",
+    "size": 8692346,
+    "sha256": "e58b0bb5c31fb115080228d8c1c65dfb45c77d6b7cbcd81d97f5d7ac47976b3b",
+    "files": 86
    },
    "builds": [
     "mpc-arm32",
@@ -289,13 +289,13 @@
    "userData": [],
    "name": "Seedbank",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
+   "version": "1.1.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "EzfE",
-   "summary": "One-button generative synth. ROLL invents a genre-shaped idea (key, chords, lead, chords, bass, texture, drums, FX) that plays in sync with the MPC. Pads transpose. Pixel-screen visuals.",
+   "summary": "One-button generative synth. ROLL invents a genre-shaped idea (key, chords, lead, chords, bass, texture, drums, FX) that starts and stops with the MPC. Pads transpose. Pixel-screen visuals.",
    "released": "2026-12-08",
-   "changelog": "1.0.1: replaces the screen parts that probably kept the interface from showing on the MPC. The pages look the same and the sound is unchanged.",
+   "changelog": "1.1.0: starts and stops with the MPC; before, a new Seedbank played by itself. Hold a pad to hear the idea while the MPC is stopped. Every box and knob has its name on it, in bigger writing, and the IDEA page shows the notes each part plays. Projects made with 1.0 open with the same sound and settings. 1.0.1: replaces the screen parts that probably kept the interface from showing on the MPC. The pages look the same and the sound is unchanged.",
    "tile": "plugins/seedbank/tile.png",
    "images": [
     "plugins/seedbank/shot1.jpg",
@@ -306,7 +306,8 @@
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic",
-   "source": "https://github.com/Echoscape/SEEDBANK-MPC-VST"
+   "source": "https://github.com/Echoscape/SEEDBANK-MPC-VST",
+   "badge": "UPDATED"
   },
   {
    "id": "pixel-pop",
@@ -826,10 +827,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Synthetic Muse",
    "download": {
-    "url": "plugins/synthetic-muse/synthetic-muse-1.2.1-mpc.zip",
-    "size": 4284819,
-    "sha256": "c89986a746e1a212cfd944e43e0f21bcc748974b1c5a0c5b453e22c77141a1a2",
-    "files": 41
+    "url": "plugins/synthetic-muse/synthetic-muse-1.3.0-mpc.zip",
+    "size": 8173383,
+    "sha256": "0d8edfc80d91d935f7944395203f4eb1da917024a0a8b0ab303205bbbdd90c26",
+    "files": 424
    },
    "builds": [
     "mpc-arm32",
@@ -840,13 +841,13 @@
    ],
    "name": "Synthetic Muse",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.2.1",
+   "version": "1.3.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "EmLG",
-   "summary": "A singing synth with a built-in English lyric generator. Play notes and it sings the next syllable, with the built-in Muse voice or your own UTAU voicebanks (ARPAsing, CVVC, VCCV, Japanese kana or romaji).",
+   "summary": "A singing synth that writes its own lyrics. Play a key and she sings the next syllable, with the built-in Muse voice or your own UTAU voicebanks. 32 presets, tap-to-place step effects, a melody sequencer, choir voices and an arpeggiator.",
    "released": "2026-12-25",
-   "changelog": "1.2.1: replaces the screen parts that probably kept the interface from showing on the MPC. The pages look the same and the sound is unchanged. Step bars now move by dragging up or down.",
+   "changelog": "1.3.0: 32 presets, 16 of them new, all at an even, clean level. The words she sings light up, and New Lyrics shows the new verse straight away. Place step effects by tapping, draw a melody, add choir voices and an arpeggiator. Clear on and off buttons. Projects made with 1.2 open with their settings. 1.2.1: replaces the screen parts that probably kept the interface from showing on the MPC. The pages look the same and the sound is unchanged. Step bars now move by dragging up or down.",
    "tile": "plugins/synthetic-muse/tile.png",
    "images": [
     "plugins/synthetic-muse/shot1.jpg",
@@ -857,7 +858,8 @@
     "plugins/synthetic-muse/shot6.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "badge": "UPDATED"
   },
   {
    "id": "wave-lanes",
@@ -998,10 +1000,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Scrawl",
    "download": {
-    "url": "plugins/scrawl/scrawl-1.1.1-mpc.zip",
-    "size": 2215759,
-    "sha256": "a0df1d4b108f776b749fc6f678f7ba1db286022ac9f5a317d8399f4879b9c598",
-    "files": 27
+    "url": "plugins/scrawl/scrawl-2.0.0-mpc.zip",
+    "size": 2441922,
+    "sha256": "94f5294e162c1282bedf23ba61090a38b6f7c54326b70cf173fb9c217c6a55b3",
+    "files": 158
    },
    "builds": [
     "mpc-arm32",
@@ -1010,23 +1012,25 @@
    "userData": [],
    "name": "Scrawl",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.1.1",
+   "version": "2.0.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "ERGg",
-   "summary": "Chords on every key. A chord sample layer plus a root-note layer, key / scale snapping, pad chords, filters, LFOs and chorus / delay / reverb / boost, with a library browser that reads your own .patch presets and WAV packs from Scrawl_Library.",
+   "summary": "Chords on every pad, on torn cardboard and marker pen. A chord sound with one low note under it, kept in key, with 32 built-in sounds, 64 presets, a gate with 12 rhythms, filters, chorus, delay and reverb. Plays your own WAV files too.",
    "released": "2026-12-25",
-   "changelog": "1.1.1: replaces the screen parts that probably kept the interface from showing on the MPC. The pages look the same and the sound is unchanged.",
+   "changelog": "2.0.0: rebuilt from the ground up, with 32 built-in sounds and 64 presets. Every preset now plays on every pad; the old chord presets were silent on most of them. New gate with 12 rhythms. Bigger words and a name on every knob. Songs made with 1.x open and play, but do not sound identical. 1.1.1: replaces the screen parts that probably kept the interface from showing on the MPC. The pages look the same and the sound is unchanged.",
    "tile": "plugins/scrawl/tile.png",
    "images": [
     "plugins/scrawl/shot1.jpg",
     "plugins/scrawl/shot2.jpg",
     "plugins/scrawl/shot3.jpg",
     "plugins/scrawl/shot4.jpg",
-    "plugins/scrawl/shot5.jpg"
+    "plugins/scrawl/shot5.jpg",
+    "plugins/scrawl/shot6.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "badge": "UPDATED"
   },
   {
    "id": "starline",
@@ -1039,10 +1043,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Starline",
    "download": {
-    "url": "plugins/starline/starline-1.1.0-mpc.zip",
-    "size": 2636453,
-    "sha256": "c01df1d98c58117de44661c698c4e9a602ab6a30b836a819546abdb0549f1e5d",
-    "files": 31
+    "url": "plugins/starline/starline-1.2.0-mpc.zip",
+    "size": 2645158,
+    "sha256": "ba56145dd5edc2d0fa01e4945f1f95af572c92f9b75a6cf9109c2231d0f6aa2d",
+    "files": 98
    },
    "builds": [
     "mpc-arm32",
@@ -1051,24 +1055,24 @@
    "userData": [],
    "name": "Starline",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.1.0",
+   "version": "1.2.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "EmJg",
-   "summary": "Lead-melody pads. Each pad plays a sequenced lead line or arp from its own scale degree, MPCe quadrants pick 4 variations, 12 genres x 8 pattern presets with editable step lanes, an analog-style synth that reads Diva .h2p presets.",
+   "summary": "Lead-melody pads. Each pad plays a sequenced lead line or arp that starts on its own note of the scale, and four buttons pick the line. 12 genres with 8 patterns each, editable steps, and an analog-style synth that also reads your own Diva .h2p presets.",
    "released": "2026-12-25",
-   "changelog": "1.1.0: the lines now follow each pad's chord, so notes on the beat and long notes fit. Harmony on the Play page turns this on or off. Four presets are steadier in pitch. Fixed: using several Starlines in one project could crash. New knobs and step bars, in case the old ones left the screen blank on some units. Existing projects sound the same.",
+   "changelog": "1.2.0: every pad plays, including quick taps and lines held across a song loop. Pads 1 to 16 are 16 different starting notes. New buttons pick the line, and the sequencer can be switched off. Key, Scale and In Tune are on the Play page and every step page. Step pages show 16 large steps that light up as they play. Bigger words everywhere. Older projects keep their sound and settings. 1.1.0: the lines now follow each pad's chord, so notes on the beat and long notes fit. Harmony on the Play page turns this on or off. Four presets are steadier in pitch. Fixed: using several Starlines in one project could crash. New knobs and step bars, in case the old ones left the screen blank on some units. Existing projects sound the same.",
    "tile": "plugins/starline/tile.png",
    "images": [
     "plugins/starline/shot1.jpg",
     "plugins/starline/shot2.jpg",
     "plugins/starline/shot3.jpg",
     "plugins/starline/shot4.jpg",
-    "plugins/starline/shot5.jpg",
-    "plugins/starline/shot6.jpg"
+    "plugins/starline/shot5.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "badge": "UPDATED"
   },
   {
    "id": "chrome-horizon",
@@ -1209,10 +1213,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Step Shrine",
    "download": {
-    "url": "plugins/step-shrine/step-shrine-1.1.0-mpc.zip",
-    "size": 2024312,
-    "sha256": "7dc76d026f8f30b196a0175d4b5734f32074fa1b4f7c63e6e109276ce85b8ae6",
-    "files": 24
+    "url": "plugins/step-shrine/step-shrine-1.2.0-mpc.zip",
+    "size": 7185338,
+    "sha256": "10e6780f03882f85aa6e855b40360379b843e647b0fd277a9d67ea2b3faaf6f7",
+    "files": 196
    },
    "builds": [
     "mpc-arm32",
@@ -1223,13 +1227,13 @@
    ],
    "name": "Step Shrine",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.1.0",
+   "version": "1.2.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "Efqw",
-   "summary": "Polymetric step-sequencer synth in the Thesys style: 32-step Pitch, Velocity, Gate, Chord and Mod lanes with their own length and direction, scale quantise, 6-voice synth (6 waves, sub, filter, ADSR, glide, drive), delay and reverb. Reads Thesys .sbe presets from Content. Retro diner neon skin.",
+   "summary": "Step-sequencer synth in retro diner neon. Pitch, velocity, gate, chord and mod lanes of up to 32 steps, each with its own length and direction, 24 scales, and a six-voice synth with filter, six patch cables, delay and reverb. Reads your own Thesys .sbe presets.",
    "released": "2026-12-28",
-   "changelog": "1.1.0: the sequence can follow a chord progression, chords are always built from the scale, and pads stay in key.",
+   "changelog": "1.2.0: new pages where you draw notes, loudness, lengths and chords straight on the steps and watch each lane play. 24 scales, 14 of them new. Mod matrix with six patch cables and two LFOs. Velocity and gate share a page. Six new presets. Projects made with 1.1 sound the same. 1.1.0: the sequence can follow a chord progression, chords are always built from the scale, and pads stay in key.",
    "tile": "plugins/step-shrine/tile.png",
    "images": [
     "plugins/step-shrine/shot1.jpg",
@@ -1240,7 +1244,8 @@
     "plugins/step-shrine/shot6.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "badge": "UPDATED"
   },
   {
    "id": "overgrowth",
@@ -1642,10 +1647,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Splinter",
    "download": {
-    "url": "plugins/splinter/splinter-1.1.0-mpc.zip",
-    "size": 2461748,
-    "sha256": "1903bb8427832dfb8ea9b41f8f4fd222dbff3317b2b72c6413fc8837ed05436d",
-    "files": 133
+    "url": "plugins/splinter/splinter-1.2.0-mpc.zip",
+    "size": 3207622,
+    "sha256": "1eaa4c3f8be9dd90c1ec778ce8509a46858b9b38ec95e7b8ef4a8cfba582feea",
+    "files": 92
    },
    "builds": [
     "mpc-arm32",
@@ -1654,13 +1659,13 @@
    "userData": [],
    "name": "Splinter",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.1.0",
+   "version": "1.2.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "ESpl",
-   "summary": "Slice sequencer. Up to four loops (built-in or WAVs from the drive) are sliced, then ROLL builds new patterns that stay in time and in key. Per-step editing, two FX buses, plays .splinter presets from the desktop version. MPCe pad corners roll, reverse or pitch the slice you hold, and six patch cables form a mod matrix.",
+   "summary": "Slice sequencer. Up to four loops (26 built-in ones, or any WAV or MP3 on your drives) are sliced, then ROLL builds new patterns that stay in time and in key. Per-step editing, two FX buses, plays .splinter presets from the desktop version. MPCe pad corners roll, reverse or pitch the slice you hold, and six patch cables form a mod matrix.",
    "released": "2026-12-25",
-   "changelog": "1.1.0: the corner of the MPCe pad you hit plays the slice straight, rolled, reversed or an octave up, and on the pads that run the sequence it changes every step. One switch turns it on or off (MPC Live III and XL, with MPE on for the track). New mod matrix with six patch cables. Existing projects sound the same. 1.0.1: new page design.",
+   "changelog": "1.2.0: 49 presets (37 new), and all of them show in the MPC's preset browser. 20 more built-in loops, 26 in all. The new LOAD page opens your own WAV and MP3 loops from any folder on any drive. Choose what the XY pad controls on PERFORM, which has bigger, labelled text. Projects keep your edits when they open again, and rolled melodic loops stay in key. 1.1.0: the corner of the MPCe pad you hit plays the slice straight, rolled, reversed or an octave up, and on the pads that run the sequence it changes every step. One switch turns it on or off (MPC Live III and XL, with MPE on for the track). New mod matrix with six patch cables. Existing projects sound the same. 1.0.1: new page design.",
    "tile": "plugins/splinter/tile.png",
    "images": [
     "plugins/splinter/shot1.jpg",
@@ -1684,27 +1689,25 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Supernova",
    "download": {
-    "url": "plugins/supernova/supernova-1.0.1-mpc.zip",
-    "size": 2680151,
-    "sha256": "6b6e1de6589583543bbac7b4db6ff85a8e56a30fd782eb15ef7d60675c5c6531",
-    "files": 264
+    "url": "plugins/supernova/supernova-1.1.0-mpc.zip",
+    "size": 5570770,
+    "sha256": "2a10276d338128d4260cb22a012c41d401645078dcf708cf2fbdd40c93ba896a",
+    "files": 298
    },
    "builds": [
     "mpc-arm32",
     "mpc-arm64"
    ],
-   "userData": [
-    "Content"
-   ],
+   "userData": [],
    "name": "Supernova",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.0.1",
+   "version": "1.1.0",
    "kind": "instrument",
    "category": "Synth",
    "uid": "ESnv",
-   "summary": "Riser / drop / impact instrument. Sweep, noise and chord generators with 17 Start-to-End curves over a tempo-synced length, a 23-type filter, drive, LFOs, pumper, delay, reverb, an end-of-rise HIT (sub boom + crash) and a FALL. Also plays The Riser presets (.tfx).",
+   "summary": "Risers, drops and impacts. Sweep, noise, chord and drum roll run along 17 curves over a length in time with the song, then a hit and a fall. 80 presets built in. Also plays presets from your own copy of AIR's The Riser (not included).",
    "released": "2026-12-25",
-   "changelog": "1.0.1: new page design.",
+   "changelog": "1.1.0: 80 presets in eight banks, a page to bend all 17 curves, and buttons for lengths from 1 beat to 32 bars. More waves, noises and hits, and a drum roll that speeds up. Fixed: the level meters stayed up after a hit. Projects made with 1.0 keep their settings. 1.0.1: new page design.",
    "tile": "plugins/supernova/tile.png",
    "images": [
     "plugins/supernova/shot1.jpg",
@@ -1715,7 +1718,190 @@
     "plugins/supernova/shot6.jpg"
    ],
    "price": "free",
-   "tip": "https://ko-fi.com/jamiestarrmusic"
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "badge": "UPDATED"
+  },
+  {
+   "id": "luma-8",
+   "repo": "Echoscape/Luma---Handeld-Gaming-DAW-MPC-Launcher",
+   "tags": [
+    "groovebox",
+    "sequencer",
+    "synth",
+    "sampler"
+   ],
+   "status": "available",
+   "folder": "ECHOSCAPE - VST - Luma 8",
+   "download": {
+    "url": "plugins/luma-8/luma-8-1.0.0-mpc.zip",
+    "size": 4191344,
+    "sha256": "05a50c435133c544a3384356f09db12826c2989c729161b847a0e9f161b5183b",
+    "files": 265
+   },
+   "builds": [
+    "mpc-arm32",
+    "mpc-arm64",
+    "mac-arm64",
+    "mac-intel64",
+    "windows-x64"
+   ],
+   "userData": [],
+   "downloadFull": {
+    "url": "plugins/luma-8/luma-8-1.0.0-all.zip",
+    "size": 5128837,
+    "sha256": "428abd2b60a328d131825cdfc6010061eae5d5d013b1dd59b2b251c568fd059f",
+    "files": 272
+   },
+   "name": "Luma 8",
+   "manufacturer": "ECHOSCAPE",
+   "version": "1.0.0",
+   "kind": "instrument",
+   "category": "Synth",
+   "uid": "EcLu",
+   "summary": "A pocket groovebox on one track: eight lanes, nine sound engines, 68 sounds, 2,100 chop recipes and a step sequencer that plays in time with the MPC. Starts empty: tap a starter song on the SONG page, then press PLAY. Also comes as a full-screen launcher.",
+   "released": "2027-01-01",
+   "changelog": "1.0.0: first release.",
+   "tile": "plugins/luma-8/tile.png",
+   "images": [
+    "plugins/luma-8/shot1.jpg",
+    "plugins/luma-8/shot2.jpg",
+    "plugins/luma-8/shot3.jpg"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "badge": "NEW",
+   "source": "https://github.com/Echoscape/Luma---Handeld-Gaming-DAW-MPC-Launcher"
+  },
+  {
+   "id": "shuffler",
+   "repo": "Echoscape/Echoscape-MPC-plugin-manager",
+   "tags": [
+    "sampler",
+    "random",
+    "drums"
+   ],
+   "status": "available",
+   "folder": "ECHOSCAPE - VST - Shuffler",
+   "download": {
+    "url": "plugins/shuffler/shuffler-1.1.0-mpc.zip",
+    "size": 12867711,
+    "sha256": "190642574e60b00ad4835fd791ba84e93136d3fa2fe60aee2d5a900fc675d5cf",
+    "files": 156
+   },
+   "builds": [
+    "mpc-arm32",
+    "mpc-arm64"
+   ],
+   "userData": [
+    "Content"
+   ],
+   "name": "Shuffler",
+   "manufacturer": "ECHOSCAPE",
+   "version": "1.1.0",
+   "kind": "instrument",
+   "category": "Synth",
+   "uid": "EXED",
+   "summary": "Every note deals a different sound. Seven decks of sounds are included, shown as playing cards, or load your own WAVs. Choose how cards are dealt, when a new one comes, and how much pitch, start, pan and tone vary.",
+   "released": "2027-01-01",
+   "changelog": "1.1.0: first store release. Seven decks with 64 sounds and a playing-card interface.",
+   "tile": "plugins/shuffler/tile.png",
+   "images": [
+    "plugins/shuffler/shot1.jpg",
+    "plugins/shuffler/shot2.jpg",
+    "plugins/shuffler/shot3.jpg",
+    "plugins/shuffler/shot4.jpg",
+    "plugins/shuffler/shot5.jpg"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "badge": "NEW"
+  },
+  {
+   "id": "wavebloom",
+   "repo": "Echoscape/Echoscape-MPC-plugin-manager",
+   "tags": [
+    "wavetable",
+    "synth"
+   ],
+   "status": "available",
+   "folder": "ECHOSCAPE - VST - Wavebloom",
+   "download": {
+    "url": "plugins/wavebloom/wavebloom-1.1.0-mpc.zip",
+    "size": 18349404,
+    "sha256": "e9c56e016eab56a49df58b8dd18371f0f9a59a4b2d17e3841ae60d2b4c53ef94",
+    "files": 55
+   },
+   "builds": [
+    "mpc-arm32",
+    "mpc-arm64"
+   ],
+   "userData": [
+    "Content"
+   ],
+   "name": "Wavebloom",
+   "manufacturer": "ECHOSCAPE",
+   "version": "1.1.0",
+   "kind": "instrument",
+   "category": "Synth",
+   "uid": "EECE",
+   "summary": "A three-oscillator wavetable synth drawn as a flower that changes with the sound. 12 presets of its own, four macros, and it also loads .vital presets you already own.",
+   "released": "2027-01-01",
+   "changelog": "1.1.0: first store release. 12 original presets and a flower interface.",
+   "tile": "plugins/wavebloom/tile.png",
+   "images": [
+    "plugins/wavebloom/shot1.jpg",
+    "plugins/wavebloom/shot2.jpg",
+    "plugins/wavebloom/shot3.jpg",
+    "plugins/wavebloom/shot4.jpg",
+    "plugins/wavebloom/shot5.jpg"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "badge": "NEW"
+  },
+  {
+   "id": "fm1-remote",
+   "repo": "Echoscape/Echoscape-MPC-plugin-manager",
+   "tags": [
+    "firmware",
+    "synth",
+    "open source"
+   ],
+   "status": "available",
+   "folder": "ECHOSCAPE - VST - FM1 Remote",
+   "download": {
+    "url": "plugins/fm1-remote/fm1-remote-1.2.0-mpc.zip",
+    "size": 2288065,
+    "sha256": "e51ea07ae612ec63bbcce3b3c757e78e11eeacc8a7ccd8532c38097e2e7b5db8",
+    "files": 20
+   },
+   "builds": [
+    "mpc-arm32",
+    "mpc-arm64"
+   ],
+   "userData": [
+    "Content"
+   ],
+   "name": "FM1 Remote",
+   "manufacturer": "ECHOSCAPE",
+   "version": "1.2.0",
+   "kind": "instrument",
+   "category": "Synth",
+   "uid": "E4JL",
+   "summary": "Runs FM-1 synth firmwares (.rfm1) on the MPC as an instrument, played from the pads or keys. Comes with three open-source ones: Felucca, ChoralRoot and Chipbox. Copy in more to add them. Free software (GPL-3.0) with its source code.",
+   "released": "2027-01-01",
+   "changelog": "1.2.0: first store release.",
+   "tile": "plugins/fm1-remote/tile.png",
+   "images": [
+    "plugins/fm1-remote/shot1.jpg",
+    "plugins/fm1-remote/shot2.jpg",
+    "plugins/fm1-remote/shot3.jpg",
+    "plugins/fm1-remote/shot4.jpg"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "badge": "NEW",
+   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/sources/fm1-remote"
   },
   {
    "id": "glee-club",
@@ -3996,6 +4182,59 @@
      "Reverb"
     ]
    }
+  },
+  {
+   "id": "stutterbox",
+   "repo": "Echoscape/Echoscape-MPC-plugin-manager",
+   "tags": [
+    "stutter",
+    "gate",
+    "lo-fi"
+   ],
+   "status": "available",
+   "folder": "ECHOSCAPE - VST - Stutterbox",
+   "download": {
+    "url": "plugins/stutterbox/stutterbox-1.0.0-mpc.zip",
+    "size": 337916,
+    "sha256": "1f9392a83aadd524fa4848c8522017850449b08bf466a22ac029ccaf9551e07d",
+    "files": 13
+   },
+   "builds": [
+    "mpc-arm32",
+    "mpc-arm64"
+   ],
+   "userData": [],
+   "mpcSample": {
+    "ready": false,
+    "params": [
+     "Output",
+     "Mix",
+     "Repeat",
+     "Repeat Rate",
+     "Decay",
+     "Pitch"
+    ]
+   },
+   "name": "Stutterbox",
+   "manufacturer": "ECHOSCAPE",
+   "version": "1.0.0",
+   "kind": "effect",
+   "category": "Effect",
+   "uid": "Eud8",
+   "summary": "Tempo-synced glitch effect: stutter, reverse, tape stop, gater and lo-fi.",
+   "released": "2027-01-01",
+   "changelog": "1.0.0: first release.",
+   "tile": "plugins/stutterbox/tile.png",
+   "images": [
+    "plugins/stutterbox/shot1.jpg",
+    "plugins/stutterbox/shot2.jpg",
+    "plugins/stutterbox/shot3.jpg",
+    "plugins/stutterbox/shot4.jpg",
+    "plugins/stutterbox/shot5.jpg"
+   ],
+   "price": "free",
+   "tip": "https://ko-fi.com/jamiestarrmusic",
+   "badge": "NEW"
   }
  ],
  "skins": [
@@ -11352,6 +11591,175 @@
     "packs/presets-odyssey/shot4.jpg",
     "packs/presets-odyssey/shot5.jpg"
    ]
+  },
+  {
+   "id": "presets-mini-d",
+   "name": "Mini D Banks",
+   "version": "1.0.0",
+   "for": "Mini D",
+   "instrument": "Mini D",
+   "vendor": "AIR Music Technology",
+   "summary": "64 ECHOSCAPE presets for Mini D in 4 banks with cover art: Basement Voltage, Solo Flight, Velvet Circuits, Candy Static. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+   "target": {
+    "mode": "folder",
+    "folder": "AIR Music Technology - MPC - Mini D",
+    "path": "Preset Banks"
+   },
+   "tags": [
+    "presets",
+    "mini d"
+   ],
+   "repo": "Echoscape/MPC-Presets",
+   "type": "preset",
+   "status": "available",
+   "download": {
+    "url": "packs/presets-mini-d/presets-mini-d-1.0.0.zip",
+    "size": 4034809,
+    "sha256": "44ec2c1ba98452176ec32173863b11c31623cda388d81c3d19bcc21410f21a2c",
+    "files": 68
+   },
+   "tile": "packs/presets-mini-d/tile.png",
+   "images": [
+    "packs/presets-mini-d/shot1.jpg",
+    "packs/presets-mini-d/shot2.jpg",
+    "packs/presets-mini-d/shot3.jpg",
+    "packs/presets-mini-d/shot4.jpg"
+   ],
+   "price": "free"
+  },
+  {
+   "id": "presets-tubesynth",
+   "name": "TubeSynth Banks",
+   "version": "1.0.0",
+   "for": "TubeSynth",
+   "instrument": "TubeSynth",
+   "vendor": "AIR Music Technology",
+   "summary": "64 ECHOSCAPE presets for TubeSynth in 4 banks with cover art: Copper Bottom, Wired Hearts, Satin Static, Jump Cables. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+   "target": {
+    "mode": "folder",
+    "folder": "AIR Music Technology - MPC - TubeSynth",
+    "path": "Preset Banks"
+   },
+   "tags": [
+    "presets",
+    "tubesynth"
+   ],
+   "repo": "Echoscape/MPC-Presets",
+   "type": "preset",
+   "status": "available",
+   "download": {
+    "url": "packs/presets-tubesynth/presets-tubesynth-1.0.0.zip",
+    "size": 4187176,
+    "sha256": "a6c8da981081e80a4f9ecdb3305fb3487f35938414420a4dcae54c80aa0a9f27",
+    "files": 68
+   },
+   "tile": "packs/presets-tubesynth/tile.png",
+   "images": [
+    "packs/presets-tubesynth/shot1.jpg",
+    "packs/presets-tubesynth/shot2.jpg",
+    "packs/presets-tubesynth/shot3.jpg",
+    "packs/presets-tubesynth/shot4.jpg"
+   ],
+   "price": "free"
+  },
+  {
+   "id": "presets-opx-4",
+   "name": "OPx-4 Banks",
+   "version": "1.0.0",
+   "for": "OPx-4",
+   "instrument": "OPx-4",
+   "vendor": "AIR Music Technology",
+   "summary": "64 ECHOSCAPE presets for OPx-4 in 4 banks with cover art: Glass Bones, Tine Garden, Neon Origami, Slow Comets. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+   "target": {
+    "mode": "folder",
+    "folder": "AIR Music Technology - MPC - OPx-4",
+    "path": "Preset Banks"
+   },
+   "tags": [
+    "presets",
+    "opx-4"
+   ],
+   "repo": "Echoscape/MPC-Presets",
+   "type": "preset",
+   "status": "available",
+   "download": {
+    "url": "packs/presets-opx-4/presets-opx-4-1.0.0.zip",
+    "size": 4131060,
+    "sha256": "cd5b32abfc52c675cba59817ebf59835d666242f953dea64ce0154cab1275048",
+    "files": 68
+   },
+   "tile": "packs/presets-opx-4/tile.png",
+   "images": [
+    "packs/presets-opx-4/shot1.jpg",
+    "packs/presets-opx-4/shot2.jpg",
+    "packs/presets-opx-4/shot3.jpg",
+    "packs/presets-opx-4/shot4.jpg"
+   ],
+   "price": "free"
+  },
+  {
+   "id": "fx-racks",
+   "name": "FX Racks",
+   "version": "1.0.0",
+   "for": "MPC 3.11 insert effects",
+   "vendor": "ECHOSCAPE",
+   "summary": "48 effect chains built from the MPC's own effects, with named Q-Links: Drums, Bass, Synths, Vocals, Lo-Fi, Transform, Returns and Master. Needs MPC 3.11. Afterwards, use the MPC's browser to copy the eight ECHOSCAPE folders from FX Racks on your drive into MPC Documents > FX Racks. They show in the User list when you load an FX rack.",
+   "target": {
+    "mode": "drive",
+    "path": ""
+   },
+   "tags": [
+    "fx racks",
+    "effects",
+    "presets"
+   ],
+   "repo": "Echoscape/MPC-Presets",
+   "type": "preset",
+   "status": "available",
+   "download": {
+    "url": "packs/fx-racks/fx-racks-1.0.0.zip",
+    "size": 77894,
+    "sha256": "4aa7535d2edeae5c6f558a2cdd9be1e061fe5830eceb1c3e324932c05f31a843",
+    "files": 49
+   },
+   "tile": "packs/fx-racks/tile.png",
+   "images": [
+    "packs/fx-racks/shot1.jpg",
+    "packs/fx-racks/shot2.jpg"
+   ],
+   "price": "free"
+  },
+  {
+   "id": "chord-progressions",
+   "name": "Chord Progressions",
+   "version": "1.0.0",
+   "for": "MPC 3.11 pads",
+   "vendor": "ECHOSCAPE",
+   "summary": "120 sets of 16 chords for the pads in 12 genres: 90s RnB, Modern RnB, Neo Soul, Gospel, Hip-Hop, Trap, Lo-Fi, Pop, Synth Pop, Hyperpop, Indie and House. Main loop, variation, chorus and bridge in each. Needs MPC 3.11. Restart the MPC, choose Progressions in the pad note layout settings, then a name starting with ES.",
+   "target": {
+    "mode": "drive",
+    "path": ""
+   },
+   "tags": [
+    "chords",
+    "progressions",
+    "midi"
+   ],
+   "repo": "Echoscape/MPC-Presets",
+   "type": "preset",
+   "status": "available",
+   "download": {
+    "url": "packs/chord-progressions/chord-progressions-1.0.0.zip",
+    "size": 71340,
+    "sha256": "96eb4a2d8b8092f141a34384684f1d26eed2a766c776230bb222e0c5e98bba3d",
+    "files": 121
+   },
+   "tile": "packs/chord-progressions/tile.png",
+   "images": [
+    "packs/chord-progressions/shot1.jpg",
+    "packs/chord-progressions/shot2.jpg"
+   ],
+   "price": "free"
   }
  ],
  "windows": [
@@ -12418,6 +12826,31 @@
     "launchers/store-launcher/shot1.jpg",
     "launchers/store-launcher/shot2.jpg"
    ]
+  },
+  {
+   "id": "luma-8-launcher",
+   "name": "Luma 8 launcher",
+   "version": "0.1.0",
+   "requires": "MPC OS 3.11 or later, standalone",
+   "tested": "MPC Live III. Other models have not been tried yet.",
+   "released": "2027-01-01",
+   "summary": "The Luma 8 groovebox on the whole MPC screen: eight lanes, pads, Q-Links, a step sequencer and effects. Songs save themselves, and Save as WAV puts the song and every lane on your drive to use in MPC.",
+   "changelog": "0.1.0: first release.",
+   "tile": "Luma 8: tap twice",
+   "notes": [
+    "The first time, tap the circle on the screen. That lines up the touchscreen.",
+    "Back to MPC, top right, closes Luma and starts MPC again.",
+    "If something goes wrong, send the file luma.log from the Luma 8 folder with your report."
+   ],
+   "source": "https://github.com/Echoscape/Luma---Handeld-Gaming-DAW-MPC-Launcher/tree/main/mpc",
+   "download": {
+    "url": "launchers/luma-8-launcher/luma-8-launcher-0.1.0.zip",
+    "size": 1048740,
+    "sha256": "c2704d45ae7a82285c1e1194eb150546e98030e079014d7cd3c621c6aefa4d99"
+   },
+   "images": [
+    "launchers/luma-8-launcher/shot1.jpg"
+   ]
   }
  ],
  "controllers": [
@@ -12445,7 +12878,8 @@
     "In preset 1, fader 9 and knob 8 move the volume and pan of track 1. Use preset 4 rather than 5"
    ],
    "changelog": "0.9.0: first test version.",
-   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-controllers/nektar-impact-lx",
+   "source": "https://github.com/Echoscape/MPC---Controller-Scripts/tree/main/nektar-impact-lx",
+   "tile": "controllers/nektar-impact-lx/tile.png",
    "download": {
     "url": "controllers/nektar-impact-lx/nektar-impact-lx-0.9.0.zip",
     "size": 3596,
@@ -12453,8 +12887,7 @@
    },
    "images": [
     "controllers/nektar-impact-lx/shot1.jpg"
-   ],
-   "tile": "controllers/nektar-impact-lx/tile.png"
+   ]
   },
   {
    "id": "nanokey-studio",
@@ -12473,7 +12906,8 @@
     "Uses the factory knob setup (CC 20-27, channel 1). If you changed it in KORG KONTROL Editor, edit the numbers at the top of the .lua file"
    ],
    "changelog": "0.9.0: first test version.",
-   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-controllers/nanokey-studio",
+   "source": "https://github.com/Echoscape/MPC---Controller-Scripts/tree/main/nanokey-studio",
+   "tile": "controllers/nanokey-studio/tile.png",
    "download": {
     "url": "controllers/nanokey-studio/nanokey-studio-0.9.0.zip",
     "size": 2468,
@@ -12481,8 +12915,7 @@
    },
    "images": [
     "controllers/nanokey-studio/shot1.jpg"
-   ],
-   "tile": "controllers/nanokey-studio/tile.png"
+   ]
   },
   {
    "id": "apc-mini",
@@ -12505,7 +12938,8 @@
     "The top row at the very start of the grid is the arrangement. Shift + Down moves past it"
    ],
    "changelog": "0.9.0: first test version.",
-   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-controllers/apc-mini",
+   "source": "https://github.com/Echoscape/MPC---Controller-Scripts/tree/main/apc-mini",
+   "tile": "controllers/apc-mini/tile.png",
    "download": {
     "url": "controllers/apc-mini/apc-mini-0.9.0.zip",
     "size": 4839,
@@ -12513,8 +12947,7 @@
    },
    "images": [
     "controllers/apc-mini/shot1.jpg"
-   ],
-   "tile": "controllers/apc-mini/tile.png"
+   ]
   },
   {
    "id": "apc-mini-mk2",
@@ -12538,7 +12971,8 @@
     "The top row at the very start of the grid is the arrangement. Shift + Down moves past it"
    ],
    "changelog": "0.9.0: first test version.",
-   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-controllers/apc-mini",
+   "source": "https://github.com/Echoscape/MPC---Controller-Scripts/tree/main/apc-mini",
+   "tile": "controllers/apc-mini-mk2/tile.png",
    "download": {
     "url": "controllers/apc-mini-mk2/apc-mini-mk2-0.9.0.zip",
     "size": 4988,
@@ -12546,8 +12980,7 @@
    },
    "images": [
     "controllers/apc-mini-mk2/shot1.jpg"
-   ],
-   "tile": "controllers/apc-mini-mk2/tile.png"
+   ]
   },
   {
    "id": "lm-drum",
@@ -12569,7 +13002,8 @@
     "Its knobs can't control MPC, because the LM DRUM doesn't send them over MIDI"
    ],
    "changelog": "0.9.0: first test version.",
-   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-controllers/lm-drum",
+   "source": "https://github.com/Echoscape/MPC---Controller-Scripts/tree/main/lm-drum",
+   "tile": "controllers/lm-drum/tile.png",
    "download": {
     "url": "controllers/lm-drum/lm-drum-0.9.0.zip",
     "size": 2581,
@@ -12577,8 +13011,7 @@
    },
    "images": [
     "controllers/lm-drum/shot1.jpg"
-   ],
-   "tile": "controllers/lm-drum/tile.png"
+   ]
   },
   {
    "id": "tr-8",
@@ -12601,7 +13034,8 @@
     "Each part can be switched off at the top of the .lua file. The TR-8's own sound still moves with its knobs and faders"
    ],
    "changelog": "0.9.0: first test version.",
-   "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-controllers/tr-8",
+   "source": "https://github.com/Echoscape/MPC---Controller-Scripts/tree/main/tr-8",
+   "tile": "controllers/tr-8/tile.png",
    "download": {
     "url": "controllers/tr-8/tr-8-0.9.0.zip",
     "size": 3252,
@@ -12609,8 +13043,7 @@
    },
    "images": [
     "controllers/tr-8/shot1.jpg"
-   ],
-   "tile": "controllers/tr-8/tile.png"
+   ]
   }
  ]
 }

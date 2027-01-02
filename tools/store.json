@@ -28,7 +28,8 @@
       "badge": "UPDATED"
     },
     "seedbank": {
-      "source": "https://github.com/Echoscape/SEEDBANK-MPC-VST"
+      "source": "https://github.com/Echoscape/SEEDBANK-MPC-VST",
+      "badge": "UPDATED"
     },
     "pixel-pop": {
       "source": "https://github.com/Echoscape/PIXEL-POP-MPC-VST"
@@ -47,6 +48,38 @@
     "constellation": {
       "badge": "UPDATED",
       "source": "https://github.com/Echoscape/CONSTELLATION-MPC-VST"
+    },
+    "starline": {
+      "badge": "UPDATED"
+    },
+    "step-shrine": {
+      "badge": "UPDATED"
+    },
+    "supernova": {
+      "badge": "UPDATED"
+    },
+    "scrawl": {
+      "badge": "UPDATED"
+    },
+    "synthetic-muse": {
+      "badge": "UPDATED"
+    },
+    "luma-8": {
+      "badge": "NEW",
+      "source": "https://github.com/Echoscape/Luma---Handeld-Gaming-DAW-MPC-Launcher"
+    },
+    "shuffler": {
+      "badge": "NEW"
+    },
+    "wavebloom": {
+      "badge": "NEW"
+    },
+    "stutterbox": {
+      "badge": "NEW"
+    },
+    "fm1-remote": {
+      "badge": "NEW",
+      "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/sources/fm1-remote"
     }
   },
   "_comment_feedback": "Feedback goes to GitHub Issues (forms in .github/ISSUE_TEMPLATE). Put an address in store.feedbackEmail to also offer 'Send by email' for people without a GitHub account."

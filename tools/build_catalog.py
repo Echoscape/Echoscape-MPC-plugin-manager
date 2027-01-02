@@ -218,7 +218,7 @@ def build_skins(cfg, store):
 
 def build_packs(store):
     """tools/packs.json: [{id, name, summary, version, for, target: {mode, plugin|folder, path}, source: folder (relative to
-    the repo or plugsrc) , tags, images}]. mode: "plugin" = inside an ECHOSCAPE plugin's folder in VST2 Plugins,
+    the repo or plugsrc), only: [subfolders to take from source, with their names], tags, images}]. mode: "plugin" = inside an ECHOSCAPE plugin's folder in VST2 Plugins,
     "drive" = a path from the drive's top folder, "folder" = a folder the user locates (named target.folder)."""
     path = os.path.join(HERE, "packs.json")
     if not os.path.exists(path):
@@ -227,7 +227,7 @@ def build_packs(store):
     for p in json.load(open(path)).get("packs", []):
         src = p.get("source", "")
         base = src if os.path.isabs(src) else (os.path.join(ROOT, src) if os.path.exists(os.path.join(ROOT, src)) else os.path.join(SRC, src))
-        entry = {k: v for k, v in p.items() if k != "source"}
+        entry = {k: v for k, v in p.items() if k not in ("source", "only")}
         entry.update({"type": "preset", "status": "available" if os.path.isdir(base) else "coming-soon"})
         entry.setdefault("version", "1.0.0")
         if os.path.isdir(base):
@@ -236,7 +236,8 @@ def build_packs(store):
             for f in glob.glob(os.path.join(dest, "*.zip")):
                 if os.path.basename(f) != f"{p['id']}-{entry['version']}.zip":
                     os.remove(f)
-            files = [os.path.join(dp, f) for dp, _, fs in os.walk(base) for f in fs if not f.startswith(".")]
+            tops = [os.path.join(base, s) for s in p.get("only", [""])]
+            files = [os.path.join(dp, f) for top in tops for dp, _, fs in os.walk(top) for f in fs if not f.startswith(".")]
             z = os.path.join(dest, f"{p['id']}-{entry['version']}.zip")
             entry["download"] = {"url": f"packs/{p['id']}/{os.path.basename(z)}", **pack_zip(z, files, base, "")}
         # the pack's artwork is committed in packs/<id>/ (tile.png, shot1.jpg...); packs.json can name others
