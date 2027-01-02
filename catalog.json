@@ -11,7 +11,7 @@
   "issues": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/issues",
   "feedbackEmail": "ThumperMusic86@gmail.com"
  },
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "plugins": [
   {
    "id": "chop-lab",
@@ -11694,6 +11694,76 @@
     "packs/presets-opx-4/shot2.jpg",
     "packs/presets-opx-4/shot3.jpg",
     "packs/presets-opx-4/shot4.jpg"
+   ],
+   "price": "free"
+  },
+  {
+   "id": "presets-hype-2",
+   "name": "Hype Banks 2",
+   "version": "1.0.0",
+   "for": "Hype",
+   "instrument": "Hype",
+   "vendor": "AIR Music Technology",
+   "summary": "48 more ECHOSCAPE presets for Hype in 3 banks with cover art: Digital Sky, Chop Machine, Pixel Rave. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+   "target": {
+    "mode": "folder",
+    "folder": "AIR Music Technology - MPC - Hype",
+    "path": "Preset Banks"
+   },
+   "tags": [
+    "presets",
+    "hype"
+   ],
+   "repo": "Echoscape/MPC-Presets",
+   "type": "preset",
+   "status": "available",
+   "download": {
+    "url": "packs/presets-hype-2/presets-hype-2-1.0.0.zip",
+    "size": 3107500,
+    "sha256": "6a7573472ada772f7d9f4f4f1c4ed629051ce20cd4f94e65ddf8f54efd412e64",
+    "files": 51
+   },
+   "tile": "packs/presets-hype-2/tile.png",
+   "images": [
+    "packs/presets-hype-2/shot1.jpg",
+    "packs/presets-hype-2/shot2.jpg",
+    "packs/presets-hype-2/shot3.jpg"
+   ],
+   "price": "free"
+  },
+  {
+   "id": "presets-reverb-pro-80s",
+   "name": "Reverb Pro 80s Banks",
+   "version": "1.0.0",
+   "for": "AIR Reverb Pro",
+   "instrument": "AIR Reverb Pro",
+   "vendor": "AIR Music Technology",
+   "summary": "60 eighties-style reverbs for AIR Reverb Pro in 5 banks: Gated Drums, Silver Plates, Neon Halls, Mirror Rooms, Midnight Chorus. In Reverb Pro, use Load Preset and open a bank in the folder AIR Music Technology - MPC - AIR Reverb Pro on your drive. You need AIR Reverb Pro.",
+   "target": {
+    "mode": "drive",
+    "path": ""
+   },
+   "tags": [
+    "presets",
+    "reverb",
+    "effects"
+   ],
+   "repo": "Echoscape/MPC-Presets",
+   "type": "preset",
+   "status": "available",
+   "download": {
+    "url": "packs/presets-reverb-pro-80s/presets-reverb-pro-80s-1.0.0.zip",
+    "size": 5494622,
+    "sha256": "0549e91592b65dc8745cf18894ccb1ea4791b741c39bc2344f8ceb9ec732d747",
+    "files": 67
+   },
+   "tile": "packs/presets-reverb-pro-80s/tile.png",
+   "images": [
+    "packs/presets-reverb-pro-80s/shot1.jpg",
+    "packs/presets-reverb-pro-80s/shot2.jpg",
+    "packs/presets-reverb-pro-80s/shot3.jpg",
+    "packs/presets-reverb-pro-80s/shot4.jpg",
+    "packs/presets-reverb-pro-80s/shot5.jpg"
    ],
    "price": "free"
   },

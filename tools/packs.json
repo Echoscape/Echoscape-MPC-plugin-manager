@@ -362,6 +362,49 @@
       "repo": "Echoscape/MPC-Presets"
     },
     {
+      "id": "presets-hype-2",
+      "name": "Hype Banks 2",
+      "version": "1.0.0",
+      "for": "Hype",
+      "instrument": "Hype",
+      "vendor": "AIR Music Technology",
+      "summary": "48 more ECHOSCAPE presets for Hype in 3 banks with cover art: Digital Sky, Chop Machine, Pixel Rave. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+      "source": "MPC-Presets/AIR Music Technology - MPC - Hype/Preset Banks",
+      "target": {
+        "mode": "folder",
+        "folder": "AIR Music Technology - MPC - Hype",
+        "path": "Preset Banks"
+      },
+      "tags": [
+        "presets",
+        "hype"
+      ],
+      "repo": "Echoscape/MPC-Presets"
+    },
+    {
+      "id": "presets-reverb-pro-80s",
+      "name": "Reverb Pro 80s Banks",
+      "version": "1.0.0",
+      "for": "AIR Reverb Pro",
+      "instrument": "AIR Reverb Pro",
+      "vendor": "AIR Music Technology",
+      "summary": "60 eighties-style reverbs for AIR Reverb Pro in 5 banks: Gated Drums, Silver Plates, Neon Halls, Mirror Rooms, Midnight Chorus. In Reverb Pro, use Load Preset and open a bank in the folder AIR Music Technology - MPC - AIR Reverb Pro on your drive. You need AIR Reverb Pro.",
+      "source": "MPC-Presets",
+      "only": [
+        "AIR Music Technology - MPC - AIR Reverb Pro"
+      ],
+      "target": {
+        "mode": "drive",
+        "path": ""
+      },
+      "tags": [
+        "presets",
+        "reverb",
+        "effects"
+      ],
+      "repo": "Echoscape/MPC-Presets"
+    },
+    {
       "id": "fx-racks",
       "name": "FX Racks",
       "version": "1.0.0",
