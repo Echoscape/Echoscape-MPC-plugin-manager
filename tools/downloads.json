@@ -374,15 +374,16 @@
   {
    "id": "store-launcher",
    "name": "Plugin Store launcher",
-   "version": "1.0.2",
-   "zip": "mpc-launcher/dist/ECHOSCAPE-Store-Launcher-1.0.2.zip",
+   "version": "1.0.4",
+   "zip": "mpc-launcher/dist/ECHOSCAPE-Store-Launcher-1.0.4.zip",
    "requires": "MPC OS 3.11 or later, standalone, on Wi-Fi",
-   "tested": "MPC Live III. Other models have not been tried yet.",
-   "released": "2026-12-29",
-   "summary": "The Plugin Store as a tile in the MPC's mode menu. It opens full screen, without using up an insert slot, to install, update and remove ECHOSCAPE plugins over Wi-Fi.",
-   "changelog": "1.0.2: the Ether and Flex Beat preset packs show their own pictures. 1.0.1: the Flavor Pro and Sprite preset packs and Guitar2Synth show their own pictures. 1.0.0: first release.",
+   "tested": "Earlier versions on an MPC Live III; the CONTROLLERS page in an emulator. Other models have not been tried yet.",
+   "released": "2027-01-02",
+   "summary": "The Plugin Store as a tile in the MPC's mode menu. It opens full screen, without using up an insert slot, to install, update and remove ECHOSCAPE plugins, skins, presets and MIDI controller scripts over Wi-Fi.",
+   "changelog": "1.0.4: a CONTROLLERS page that puts MIDI controller scripts straight on the MPC's internal drive, and pictures for the newest plugins and packs. 1.0.3: skins work when an instrument is on another or a locked drive, as on the MPC Live III. 1.0.2: the Ether and Flex Beat preset packs show their own pictures. 1.0.1: the Flavor Pro and Sprite preset packs and Guitar2Synth show their own pictures. 1.0.0: first release.",
    "images": [
     "mpc-launcher/screens/store.png",
+    "mpc-launcher/screens/controllers.png",
     "mpc-launcher/screens/downloading.png"
    ],
    "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-launcher"

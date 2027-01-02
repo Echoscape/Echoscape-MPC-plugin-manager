@@ -1,13 +1,14 @@
 #!/bin/sh
 # Builds the ECHOSCAPE Store launcher for MPC OS 3.11.
 #   sh build.sh            -> dist/Launchers/ECHOSCAPE Store/ and dist/ECHOSCAPE-Store-Launcher-<version>.zip
+#   STORE_BASE=<https address ending in /> VERSION=1.0.4-test sh build.sh   a trial build that reads another copy of the store
 #   sh build.sh --test     also builds the x86-64 program that test/run.py uses (never in the zip)
 # Needs: zig 0.13 (pip install ziglang==0.13.0), python3 with cairocffi and Pillow, git (fetches mbedTLS once).
 # One static program per processor: arm64 (Live III, XL, One G2, Key 37 G2) and arm32 (the other models).
 set -e
 cd "$(dirname "$0")"
 ZIG=${ZIG:-python3 -m ziglang}
-VERSION=1.0.2
+VERSION=${VERSION:-1.0.4}
 P=../mpc-plugin; MB=$P/third_party/mbedtls; G=build/gen
 OUT="dist/Launchers/ECHOSCAPE Store"
 [ -d $MB/library ] || {
@@ -26,7 +27,7 @@ build() {   # $1 target  $2 cpu  $3 output
     [ "$o" -nt "$f" ] || echo "$f $o"
   done | xargs -r -n 2 -P "$(nproc)" sh -c "$ZIG cc -target $1 -mcpu=$2 -O2 -ffunction-sections -fdata-sections -I$MB/include -c \"\$0\" -o \"\$1\""
   $ZIG cc -target "$1" -mcpu="$2" -O2 -c $P/third_party/puff/puff.c -o "$obj/puff.o"
-  $ZIG c++ -target "$1" -mcpu="$2" -std=c++17 -O2 -static -ffunction-sections -fdata-sections -Wall -DVERSION="\"$VERSION\"" -DECHOSCAPE_THUMBS_H='"store_thumbs.h"' \
+  $ZIG c++ -target "$1" -mcpu="$2" -std=c++17 ${STORE_BASE:+-DECHOSCAPE_STORE_BASE="\"$STORE_BASE\""} -O2 -static -ffunction-sections -fdata-sections -Wall -DVERSION="\"$VERSION\"" -DECHOSCAPE_THUMBS_H='"store_thumbs.h"' \
     -I$G -Isrc -I$P/src -I$P/third_party/puff -I$MB/include src/app.cpp "$obj"/*.o -o "$3" -Wl,--gc-sections -Wl,-s -pthread
 }
 build arm-linux-musleabihf cortex_a17 "$OUT/bin/store-arm32"

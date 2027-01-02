@@ -11,7 +11,7 @@
   "issues": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/issues",
   "feedbackEmail": "ThumperMusic86@gmail.com"
  },
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "plugins": [
   {
    "id": "chop-lab",
@@ -79,10 +79,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Plugin Store",
    "download": {
-    "url": "plugins/plugin-store/plugin-store-1.1.3-mpc.zip",
-    "size": 10906568,
-    "sha256": "994b5a45011539adcd41236e745565031a93ecf02dabdb4b17582f1beab8d16d",
-    "files": 35
+    "url": "plugins/plugin-store/plugin-store-1.1.5-mpc.zip",
+    "size": 12178401,
+    "sha256": "27b9f3bc0eb90bd16130fcf8ae1f5ba5d3c87920f2089fec2b841d5d1b1c2efc",
+    "files": 37
    },
    "builds": [
     "mpc-arm32",
@@ -91,19 +91,20 @@
    "userData": [],
    "name": "Plugin Store",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.1.3",
+   "version": "1.1.5",
    "kind": "effect",
    "category": "Utility",
    "uid": "EcPS",
-   "summary": "Browse ECHOSCAPE plugins, MPC instrument skins and preset packs, and install, update or remove them over Wi-Fi, right on the MPC. Skins keep a backup of the factory files they replace and can restore them. Its CONTACT page has a QR code for feedback and bug reports.",
-   "released": "2026-12-30",
-   "changelog": "1.1.3: changing a skin's style puts the factory files back first and adds every newly replaced file to the backup, so RESTORE always brings back the exact factory look. SKINS lists the instruments and effects found on your MPC first. A picture for every plugin. 1.1.2: one tap counts once. An MPC sends a tap as two presses, so NEXT could turn two pages and one tap on REMOVE could confirm itself. 1.1.1: every preset pack shows a thumbnail. A pack uses its instrument's skin thumbnail (one per device); Sprite and Flavor Pro have their own. 1.1: SKINS and PRESETS views. Finds an MPC instrument's folder by name, warns you to back up the factory skin, keeps a copy of every file a skin replaces and can RESTORE them. Plugins install the MPC build only.",
+   "summary": "Browse ECHOSCAPE plugins, MPC instrument skins, preset packs and MIDI controller scripts, and install, update or remove them over Wi-Fi, right on the MPC. Skins keep a backup of the factory files they replace and can restore them. Its CONTACT page has a QR code for feedback and bug reports.",
+   "released": "2027-01-02",
+   "changelog": "1.1.5: a CONTROLLERS page that puts MIDI controller scripts straight on the MPC's internal drive, and pictures for the newest plugins and packs. 1.1.4: skins work when an instrument is on another or a locked drive, as on the MPC Live III. 1.1.3: changing a skin's style puts the factory files back first and adds every newly replaced file to the backup, so RESTORE always brings back the exact factory look. SKINS lists the instruments and effects found on your MPC first. A picture for every plugin. 1.1.2: one tap counts once. An MPC sends a tap as two presses, so NEXT could turn two pages and one tap on REMOVE could confirm itself. 1.1.1: every preset pack shows a thumbnail. A pack uses its instrument's skin thumbnail (one per device); Sprite and Flavor Pro have their own. 1.1: SKINS and PRESETS views. Finds an MPC instrument's folder by name, warns you to back up the factory skin, keeps a copy of every file a skin replaces and can RESTORE them. Plugins install the MPC build only.",
    "tile": "plugins/plugin-store/tile.png",
    "images": [
     "plugins/plugin-store/shot1.jpg",
     "plugins/plugin-store/shot2.jpg",
     "plugins/plugin-store/shot3.jpg",
-    "plugins/plugin-store/shot4.jpg"
+    "plugins/plugin-store/shot4.jpg",
+    "plugins/plugin-store/shot5.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic",
@@ -11698,6 +11699,76 @@
    "price": "free"
   },
   {
+   "id": "presets-hype-2",
+   "name": "Hype Banks 2",
+   "version": "1.0.0",
+   "for": "Hype",
+   "instrument": "Hype",
+   "vendor": "AIR Music Technology",
+   "summary": "48 more ECHOSCAPE presets for Hype in 3 banks with cover art: Digital Sky, Chop Machine, Pixel Rave. Adds new banks to the instrument's Preset Banks folder; factory presets are untouched.",
+   "target": {
+    "mode": "folder",
+    "folder": "AIR Music Technology - MPC - Hype",
+    "path": "Preset Banks"
+   },
+   "tags": [
+    "presets",
+    "hype"
+   ],
+   "repo": "Echoscape/MPC-Presets",
+   "type": "preset",
+   "status": "available",
+   "download": {
+    "url": "packs/presets-hype-2/presets-hype-2-1.0.0.zip",
+    "size": 3107500,
+    "sha256": "6a7573472ada772f7d9f4f4f1c4ed629051ce20cd4f94e65ddf8f54efd412e64",
+    "files": 51
+   },
+   "tile": "packs/presets-hype-2/tile.png",
+   "images": [
+    "packs/presets-hype-2/shot1.jpg",
+    "packs/presets-hype-2/shot2.jpg",
+    "packs/presets-hype-2/shot3.jpg"
+   ],
+   "price": "free"
+  },
+  {
+   "id": "presets-reverb-pro-80s",
+   "name": "Reverb Pro 80s Banks",
+   "version": "1.0.0",
+   "for": "AIR Reverb Pro",
+   "instrument": "AIR Reverb Pro",
+   "vendor": "AIR Music Technology",
+   "summary": "60 eighties-style reverbs for AIR Reverb Pro in 5 banks: Gated Drums, Silver Plates, Neon Halls, Mirror Rooms, Midnight Chorus. In Reverb Pro, use Load Preset and open a bank in the folder AIR Music Technology - MPC - AIR Reverb Pro on your drive. You need AIR Reverb Pro.",
+   "target": {
+    "mode": "drive",
+    "path": ""
+   },
+   "tags": [
+    "presets",
+    "reverb",
+    "effects"
+   ],
+   "repo": "Echoscape/MPC-Presets",
+   "type": "preset",
+   "status": "available",
+   "download": {
+    "url": "packs/presets-reverb-pro-80s/presets-reverb-pro-80s-1.0.0.zip",
+    "size": 5494622,
+    "sha256": "0549e91592b65dc8745cf18894ccb1ea4791b741c39bc2344f8ceb9ec732d747",
+    "files": 67
+   },
+   "tile": "packs/presets-reverb-pro-80s/tile.png",
+   "images": [
+    "packs/presets-reverb-pro-80s/shot1.jpg",
+    "packs/presets-reverb-pro-80s/shot2.jpg",
+    "packs/presets-reverb-pro-80s/shot3.jpg",
+    "packs/presets-reverb-pro-80s/shot4.jpg",
+    "packs/presets-reverb-pro-80s/shot5.jpg"
+   ],
+   "price": "free"
+  },
+  {
    "id": "fx-racks",
    "name": "FX Racks",
    "version": "1.0.0",
@@ -12810,21 +12881,22 @@
   {
    "id": "store-launcher",
    "name": "Plugin Store launcher",
-   "version": "1.0.2",
+   "version": "1.0.4",
    "requires": "MPC OS 3.11 or later, standalone, on Wi-Fi",
-   "tested": "MPC Live III. Other models have not been tried yet.",
-   "released": "2026-12-29",
-   "summary": "The Plugin Store as a tile in the MPC's mode menu. It opens full screen, without using up an insert slot, to install, update and remove ECHOSCAPE plugins over Wi-Fi.",
-   "changelog": "1.0.2: the Ether and Flex Beat preset packs show their own pictures. 1.0.1: the Flavor Pro and Sprite preset packs and Guitar2Synth show their own pictures. 1.0.0: first release.",
+   "tested": "Earlier versions on an MPC Live III; the CONTROLLERS page in an emulator. Other models have not been tried yet.",
+   "released": "2027-01-02",
+   "summary": "The Plugin Store as a tile in the MPC's mode menu. It opens full screen, without using up an insert slot, to install, update and remove ECHOSCAPE plugins, skins, presets and MIDI controller scripts over Wi-Fi.",
+   "changelog": "1.0.4: a CONTROLLERS page that puts MIDI controller scripts straight on the MPC's internal drive, and pictures for the newest plugins and packs. 1.0.3: skins work when an instrument is on another or a locked drive, as on the MPC Live III. 1.0.2: the Ether and Flex Beat preset packs show their own pictures. 1.0.1: the Flavor Pro and Sprite preset packs and Guitar2Synth show their own pictures. 1.0.0: first release.",
    "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-launcher",
    "download": {
-    "url": "launchers/store-launcher/store-launcher-1.0.2.zip",
-    "size": 13019648,
-    "sha256": "288d4e8b2af818296c85e313a05177fbc6d0616f1850ed046d319dbae3eed91b"
+    "url": "launchers/store-launcher/store-launcher-1.0.4.zip",
+    "size": 14400578,
+    "sha256": "e9100871f6280c9db740e27f607f5e04529d56b4b5c512ec8dbb729c018ee210"
    },
    "images": [
     "launchers/store-launcher/shot1.jpg",
-    "launchers/store-launcher/shot2.jpg"
+    "launchers/store-launcher/shot2.jpg",
+    "launchers/store-launcher/shot3.jpg"
    ]
   },
   {
@@ -12850,6 +12922,199 @@
    },
    "images": [
     "launchers/luma-8-launcher/shot1.jpg"
+   ]
+  }
+ ],
+ "controllers": [
+  {
+   "id": "nektar-impact-lx",
+   "name": "Nektar Impact LX49 / LX61",
+   "version": "0.9.0",
+   "models": [
+    "LX49",
+    "LX61",
+    "LX49+",
+    "LX61+"
+   ],
+   "requires": "MPC OS 3.11 (standalone) or the MPC 3 desktop software",
+   "tested": "Checked against a simulated MPC only. The MPC may show the keyboard under a name we haven't listed.",
+   "released": "2026-12-31",
+   "summary": "Q-Links, transport and a 16-track mixer from the keyboard's own factory presets. Nothing to program on the Nektar.",
+   "controls": [
+    "Preset 4: knobs 1-8 are Q-Links 1-8 and faders 1-8 are Q-Links 9-16",
+    "Preset 4: buttons 1-8 are play/stop, record, overdub, loop, metronome, undo, previous track, next track",
+    "Preset 2: faders, buttons and knobs are volume, mute and pan of tracks 1-8. Preset 3: tracks 9-16. Fader 9 moves the first track too",
+    "Button 9: play/stop in every preset",
+    "Keys and pads play MPC as usual",
+    "Not mapped yet: the six transport buttons, because Nektar doesn't document what they send",
+    "In preset 1, fader 9 and knob 8 move the volume and pan of track 1. Use preset 4 rather than 5"
+   ],
+   "changelog": "0.9.0: first test version.",
+   "source": "https://github.com/Echoscape/MPC---Controller-Scripts/tree/main/nektar-impact-lx",
+   "tile": "controllers/nektar-impact-lx/tile.png",
+   "download": {
+    "url": "controllers/nektar-impact-lx/nektar-impact-lx-0.9.0.zip",
+    "size": 3596,
+    "sha256": "76f4b29f2baae7c30716eaf90ff4b60cdf788b83151381d201f382681b547dd0"
+   },
+   "images": [
+    "controllers/nektar-impact-lx/shot1.jpg"
+   ]
+  },
+  {
+   "id": "nanokey-studio",
+   "name": "KORG nanoKEY Studio",
+   "version": "0.9.0",
+   "models": [
+    "nanoKEY Studio"
+   ],
+   "requires": "MPC OS 3.11 (standalone) or the MPC 3 desktop software",
+   "tested": "Checked against a simulated MPC only. The MPC may show the keyboard under a name we haven't listed.",
+   "released": "2026-12-31",
+   "summary": "The eight knobs become Q-Links 1-8, while the keys, pads and X-Y pad keep playing your tracks.",
+   "controls": [
+    "Knobs 1-8: Q-Links 1-8",
+    "Keys, trigger pads and X-Y pad play MPC as usual",
+    "Uses the factory knob setup (CC 20-27, channel 1). If you changed it in KORG KONTROL Editor, edit the numbers at the top of the .lua file"
+   ],
+   "changelog": "0.9.0: first test version.",
+   "source": "https://github.com/Echoscape/MPC---Controller-Scripts/tree/main/nanokey-studio",
+   "tile": "controllers/nanokey-studio/tile.png",
+   "download": {
+    "url": "controllers/nanokey-studio/nanokey-studio-0.9.0.zip",
+    "size": 2468,
+    "sha256": "cb304cc8abce6028fe9fe862dced3fd26e0389fb83f80dc39abf2992323a77ae"
+   },
+   "images": [
+    "controllers/nanokey-studio/shot1.jpg"
+   ]
+  },
+  {
+   "id": "apc-mini",
+   "name": "Akai APC mini",
+   "version": "0.9.0",
+   "models": [
+    "APC mini (first generation)"
+   ],
+   "requires": "MPC OS 3.11 (standalone) or the MPC 3 desktop software",
+   "tested": "Checked against a simulated MPC only.",
+   "released": "2026-12-31",
+   "summary": "Clip launching with lights, plus a nine-fader mixer, for the first APC mini.",
+   "controls": [
+    "8 x 8 pads: launch clips. Green is playing, yellow is ready, red is recording",
+    "Right buttons: launch a whole row",
+    "Bottom buttons: stop clip, solo, mute, arm or select on the eight tracks",
+    "Faders 1-8: volume, pan, send 1 or send 2 of the eight tracks. Fader 9: main volume",
+    "Shift + bottom buttons: arrows move around the clip grid, Volume / Pan / Send / Device choose what the faders do (Device is send 2)",
+    "Shift + right buttons: choose what the bottom row does, play, record, stop all clips",
+    "The top row at the very start of the grid is the arrangement. Shift + Down moves past it"
+   ],
+   "changelog": "0.9.0: first test version.",
+   "source": "https://github.com/Echoscape/MPC---Controller-Scripts/tree/main/apc-mini",
+   "tile": "controllers/apc-mini/tile.png",
+   "download": {
+    "url": "controllers/apc-mini/apc-mini-0.9.0.zip",
+    "size": 4839,
+    "sha256": "5d32085844d8fae5c6eb1cca87a6d417f29cc6151af0c311ae97d843b2ca8766"
+   },
+   "images": [
+    "controllers/apc-mini/shot1.jpg"
+   ]
+  },
+  {
+   "id": "apc-mini-mk2",
+   "name": "Akai APC mini mk2",
+   "version": "0.9.0",
+   "models": [
+    "APC mini mk2"
+   ],
+   "requires": "MPC OS 3.11 (standalone) or the MPC 3 desktop software",
+   "tested": "Checked against a simulated MPC only.",
+   "released": "2026-12-31",
+   "summary": "Clip launching with coloured lights, plus a nine-fader mixer, for the APC mini mk2.",
+   "controls": [
+    "8 x 8 pads: launch clips. Green is playing, orange is ready, red is recording",
+    "Right buttons: launch a whole row",
+    "Bottom buttons: stop clip, solo, mute, arm or select on the eight tracks",
+    "Faders 1-8: volume, pan, send 1 or send 2 of the eight tracks. Fader 9: main volume",
+    "Shift + bottom buttons: arrows move around the clip grid, Volume / Pan / Send / Device choose what the faders do (Device is send 2)",
+    "Shift + right buttons: choose what the bottom row does, stop all clips",
+    "The mk2's own Drum and Note modes still play MPC",
+    "The top row at the very start of the grid is the arrangement. Shift + Down moves past it"
+   ],
+   "changelog": "0.9.0: first test version.",
+   "source": "https://github.com/Echoscape/MPC---Controller-Scripts/tree/main/apc-mini",
+   "tile": "controllers/apc-mini-mk2/tile.png",
+   "download": {
+    "url": "controllers/apc-mini-mk2/apc-mini-mk2-0.9.0.zip",
+    "size": 4988,
+    "sha256": "88e81961f0103bc77d532d409d324d604bc27cb69a1b4c26f2869324e1e04286"
+   },
+   "images": [
+    "controllers/apc-mini-mk2/shot1.jpg"
+   ]
+  },
+  {
+   "id": "lm-drum",
+   "name": "Behringer LM DRUM",
+   "version": "0.9.0",
+   "models": [
+    "LM DRUM"
+   ],
+   "requires": "MPC OS 3.11 (standalone) or the MPC 3 desktop software",
+   "tested": "Checked against a simulated MPC only. The MPC may show the drum machine under a name we haven't listed.",
+   "released": "2026-12-31",
+   "summary": "Its 16 drums play MPC pads A01-A16, so you can use it to play and record your own drum kits.",
+   "controls": [
+    "Pads A01-A04: bass drum, snare, closed hi-hat, open hi-hat",
+    "Pads A05-A08: low tom, mid tom, high tom, sidestick",
+    "Pads A09-A12: claps, crash, ride, cowbell",
+    "Pads A13-A16: cabasa, tambourine, low conga, high conga",
+    "Works on MIDI channel 1 or 10. For another one, edit the list at the top of the .lua file",
+    "Its knobs can't control MPC, because the LM DRUM doesn't send them over MIDI"
+   ],
+   "changelog": "0.9.0: first test version.",
+   "source": "https://github.com/Echoscape/MPC---Controller-Scripts/tree/main/lm-drum",
+   "tile": "controllers/lm-drum/tile.png",
+   "download": {
+    "url": "controllers/lm-drum/lm-drum-0.9.0.zip",
+    "size": 2581,
+    "sha256": "2da68bb1127192e877047461ef38724edee2f79b16b18ca4baed2479d5f0b12c"
+   },
+   "images": [
+    "controllers/lm-drum/shot1.jpg"
+   ]
+  },
+  {
+   "id": "tr-8",
+   "name": "Roland TR-8 / TR-8S",
+   "version": "0.9.0",
+   "models": [
+    "TR-8",
+    "TR-8S"
+   ],
+   "requires": "MPC OS 3.11 (standalone) or the MPC 3 desktop software",
+   "tested": "Checked against a simulated MPC only.",
+   "released": "2026-12-31",
+   "summary": "Its 11 instruments play MPC pads, its faders mix 11 tracks and its tune knobs are Q-Links.",
+   "controls": [
+    "Pads A01-A11: bass drum, snare, closed and open hi-hat, low, mid and high tom, rim shot, clap, crash, ride",
+    "Level faders, in that same order: volume of MPC tracks 1-11",
+    "Tune knobs, in that same order: Q-Links 1-11",
+    "Accent, delay level, delay time, delay feedback and reverb level: Q-Links 12-16",
+    "Its other knobs pass through, ready for MIDI Learn",
+    "Each part can be switched off at the top of the .lua file. The TR-8's own sound still moves with its knobs and faders"
+   ],
+   "changelog": "0.9.0: first test version.",
+   "source": "https://github.com/Echoscape/MPC---Controller-Scripts/tree/main/tr-8",
+   "tile": "controllers/tr-8/tile.png",
+   "download": {
+    "url": "controllers/tr-8/tr-8-0.9.0.zip",
+    "size": 3252,
+    "sha256": "494cf8e4bbbffd6010b0048e4f9b1257f798645bb6eabf89fa07fc7c46b39b8b"
+   },
+   "images": [
+    "controllers/tr-8/shot1.jpg"
    ]
   }
  ]

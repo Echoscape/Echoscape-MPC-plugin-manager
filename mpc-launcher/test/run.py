@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Runs the launcher the way MPC does, on a computer: launch.sh with stand-ins for systemctl and az0x-splashctl, and a pipe
 in place of the touchscreen. Needs `sh build.sh --test` first and internet (it installs a real plugin from the store).
-usage: run.py store|safety [out folder for the screen pictures]    (the two parts can run side by side)"""
+usage: run.py store|safety|controllers [out folder for the screen pictures]    (the parts can run side by side)
+"controllers" serves this copy of the repository from this computer, so it tests scripts that are not published yet."""
 import json, os, shutil, struct, subprocess, sys, tempfile, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent.parent
@@ -38,6 +39,7 @@ def ev(*l): os.write(pen, b''.join(struct.pack('IIHHi' if os.environ.get('QEMU')
 def tap(x, y, hold=.12):      # the panel as measured on a Force: turned, 0..1280 by 0..720
     rx, ry = round(y * 1.6), round(720 - x * .5625)
     ev((3, 57, 5), (3, 53, rx), (3, 54, ry), (1, 330, 1), (0, 0, 0)); time.sleep(hold); ev((3, 57, -1), (1, 330, 0), (0, 0, 0)); time.sleep(.4)
+def view(k): tap(340 + 108 * k, 86 + 33)     # DISCOVER, INSTALLED, UPDATES, SKINS, PRESETS, CONTROLLERS
 def log(): p = app / 'store.log'; return p.read_text(errors='replace') if p.exists() else ''
 def shot(n): time.sleep(.5); shutil.copy(T / 'now.png', SHOTS / f'{n}.png')
 def opened(**e):
@@ -57,10 +59,10 @@ if PART == 'store':
     tap(700, 86 + 76 + 42)                             # INSTALL on the first card
     check(wait(lambda: list(vst.glob('*/plugin.json')), 60), 'INSTALL puts a plugin on the drive'); got = list(vst.glob('ECHOSCAPE*'))
     check(len(got) == 1 and any(got[0].glob('VST/*')) and not list(vst.rglob('*.part')), f'it is complete: {[g.name for g in got]}'); shot('3-installed')
-    tap(488, 86 + 33); shot('4-installed-tab')         # INSTALLED
+    view(1); shot('4-installed-tab')         # INSTALLED
     tap(700, 86 + 590); tap(1175, 86 + 76 + 420); check(bool(list(vst.glob('*/plugin.json'))), 'REMOVE asks first'); shot('5-remove'); tap(1175, 86 + 76 + 420)
     check(wait(lambda: not list(vst.glob('*/plugin.json'))), 'the second REMOVE removes it')
-    tap(622 + 140, 86 + 33); shot('6-skins'); tap(340, 757); shot('7-contact'); tap(120, 757)
+    view(3); shot('6-skins'); tap(340, 757); shot('7-contact'); tap(120, 757)
     tap(1137, 43); check(b.wait(30) == 0, 'BACK TO MPC ends it'); cs = calls.read_text()
     check(state.read_text().strip() == 'active' and cs.index('stop acvs') < cs.index('start acvs'), 'MPC runs again'); check('DREW OVER' not in cs, 'never drew while MPC ran'); check(not (T / 'ram/store').exists(), 'RAM copy is gone')
     a.wait(12)
@@ -74,6 +76,41 @@ if PART == 'store':
     check(not list(vst.rglob('*.part')) and (not files or ((left / 'plugin.json').exists() and len(files) >= cat['plugins'][i]['download']['files'])), 'nothing half installed'); a.wait(12)
     fresh(); a, b = opened(HTTPS_PROXY='http://10.255.255.1:9', https_proxy=''); wait(lambda: 'plugins:' in log()); time.sleep(1); t = time.time(); tap(1137, 43); b.wait(30); check(time.time() - t < 4, f'left while the network hangs in {time.time() - t:.1f} s'); a.wait(12)
     fresh(); a, b = opened(HTTPS_PROXY='http://127.0.0.1:9', https_proxy=''); wait(lambda: 'plugins:' in log()); time.sleep(2); shot('9-offline'); tap(1137, 43); b.wait(30); a.wait(12)
+elif PART == 'controllers':
+    # MIDI controller scripts go to MPC Documents/Devices on the internal drive, not to the card the launcher is on
+    import functools, http.server, ssl, threading, zipfile
+    crt, key = T / 'crt.pem', T / 'key.pem'
+    subprocess.run(['openssl', 'req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', key, '-out', crt, '-days', '2', '-subj', '/CN=localhost', '-addext', 'subjectAltName=DNS:localhost'], check=True, capture_output=True)
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=HERE.parent))
+    ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); ctx.load_cert_chain(crt, key); srv.socket = ctx.wrap_socket(srv.socket, server_side=True)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    for k in ('HTTPS_PROXY', 'https_proxy'): env.pop(k, None)
+    inside = T / 'internal'; docs = inside / 'MPC Documents'; docs.mkdir(parents=True); dev = docs / 'Devices'
+    env.update(ECHOSCAPE_STORE_URL=f'https://localhost:{srv.server_port}/', ECHOSCAPE_STORE_CA=str(crt), ECHOSCAPE_INTERNAL=f'{T}/none:{inside}')
+    cat = json.loads((HERE.parent / 'catalog.json').read_text())['controllers']; first = cat[0]
+    def files(): return sorted(str(p.relative_to(docs)) for p in docs.rglob('*') if p.is_file())
+    def want(c): return sorted(n for n in zipfile.ZipFile(HERE.parent / c['download']['url']).namelist() if n != 'INSTALL.txt')
+    def open_page(): fresh(); (app / 'touch.cal').write_text('3\n'); a, b = opened(); wait(lambda: (app / 'catalog-cache.json').exists() and 'plugins:' in log()); time.sleep(3); view(5); return a, b
+    def leave(a, b): tap(1137, 43); b.wait(30); a.wait(12)
+    a, b = open_page(); shot('c1-controllers'); row = lambda r: 86 + 76 + 42 + 93 * r
+    mark = lambda c: f"Devices/ECHOSCAPE/{c['id']}/.echoscape-{c['id']}.json"
+    tap(700, row(0)); check(wait(lambda: mark(first) in files()), 'INSTALL writes the script to the internal drive'); time.sleep(1); shot('c2-installed')
+    check([f for f in files() if '/.' not in f] == want(first), 'exactly the script and its .ini, no INSTALL.txt'); check(not (drive / 'MPC Documents').exists() and not (drive / 'Devices').exists(), 'nothing on the card')
+    ini = next(dev.rglob('*.ini')); good = ini.read_bytes(); ini.write_bytes(good + b'\n; my port\n')
+    tap(700, row(0)); check(wait(lambda: ini.read_bytes() == good), 'REINSTALL puts the published script back'); check(wait(lambda: ini.with_name(ini.name + '.old').exists()), 'an edited .ini is kept as .ini.old')
+    other = dev / 'Somebody/else.ini'; other.parent.mkdir(); other.write_text('x'); time.sleep(1)
+    tap(640, row(1)); check(wait(lambda: mark(cat[1]) in files()), 'a second script installs next to it'); time.sleep(1)
+    tap(300, row(0)); tap(1175, 86 + 76 + 420); check(mark(first) in files(), 'REMOVE asks first'); tap(1175, 86 + 76 + 420)
+    check(wait(lambda: not (dev / 'ECHOSCAPE' / first['id']).exists()), 'the second REMOVE deletes the script and its folder'); check([f for f in files() if '/.' not in f] == sorted(want(cat[1]) + ['Devices/Somebody/else.ini']), 'other scripts stay')
+    view(1); time.sleep(.5); shot('c3-installed-view'); view(5)
+    for r in range(len(cat)):
+        if r and r % 5 == 0: tap(220, 86 + 587); shot('c4-page2')
+        if r != 1: tap(700, row(r % 5)); check(wait(lambda: mark(cat[r]) in files()), f"{cat[r]['name']} installs"); time.sleep(1)
+    leave(a, b); print((app / 'skins-report.txt').read_text()[-300:])
+    env['ECHOSCAPE_INTERNAL'] = str(T / 'none'); before = files(); a, b = open_page(); tap(700, row(0)); time.sleep(1); shot('c5-no-drive'); check(files() == before, 'no internal drive found: nothing is written'); leave(a, b)
+    srv.shutdown()
 else:
     # 4. no touches: comes back by itself.  5. killed.  6. crash.  7. no splash, no display.  8. MPC refuses to start.
     fresh(); a, b = opened(ECHOSCAPE_IDLE='3'); check(b.wait(20) == 0 and state.read_text().strip() == 'active', 'no touches: MPC comes back by itself'); a.wait(12)

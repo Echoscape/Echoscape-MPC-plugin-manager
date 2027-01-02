@@ -3,12 +3,14 @@
 
 usage: python3 tools/build_downloads.py <folder with the plugin repos cloned side by side>
 
-Updates only the "windows", "android" and "launchers" lists in catalog.json and the files in windows/, android/ and
-launchers/, so it can run on its own. tools/build_catalog.py calls it too. The MPC's Plugin Store ignores all three.
+Updates only the "windows", "android", "launchers" and "controllers" lists in catalog.json and the files in the folders
+of the same names, so it can run on its own. tools/build_catalog.py calls it too. The MPC's Plugin Store ignores all four.
 
   windows/<id>/<id>-<version>-windows-<format>.zip   the release zip from the plugin's repo, unchanged
   android/<id>/<id>-<version>.apk                    the signed APK, unchanged, plus its screenshots
   launchers/<id>/<id>-<version>.zip                  a mode menu launcher built in this repo, plus its screenshots
+  controllers/<id>/<id>-<version>.zip                a MIDI controller script, plus its pictures, as listed in
+                                                     controllers.json of the MPC---Controller-Scripts repo
 
 If a source file is not on this computer, the entry already in catalog.json is kept. Windows zips may only hold content
 that is already public in the plugin's MPC zip (or fonts, pictures and text): anything else stops the build, so
@@ -100,7 +102,7 @@ def build_windows(cfg, src, old):
 
 
 def build_files(cfg, src, old, kind, key, ext):
-    """One download with screenshots per entry: APKs (key "apk") and MPC launchers (key "zip")."""
+    """One download with screenshots per entry: APKs (key "apk"), MPC launchers and controller scripts (key "zip")."""
     from PIL import Image
     out = []
     for e in cfg:
@@ -124,21 +126,34 @@ def build_files(cfg, src, old, kind, key, ext):
             open(p, "wb").write(b.getvalue())
             kept.append(p)
             images.append(os.path.relpath(p, ROOT).replace(os.sep, "/"))
+        extra = {}
+        if kind == "controllers":   # wide picture for the cards, also the thumbnail in the MPC store and launcher
+            p = os.path.join(dest, "tile.png")
+            Image.open(os.path.join(src, e["tile"])).convert("RGB").quantize(256, method=Image.Quantize.MEDIANCUT).save(p, optimize=True)
+            kept.append(p)
+            extra["tile"] = os.path.relpath(p, ROOT).replace(os.sep, "/")
         clean(dest, kept)
-        out.append({**{k: v for k, v in e.items() if k not in (key, "images")}, "download": info(dst), "images": images})
+        out.append({**{k: v for k, v in e.items() if k not in (key, "images", "script")}, "download": info(dst), "images": images, **extra})
         print(f"{e['id']:18s} {kind} v{e['version']}")
     return out
 
 
 def build(src):
-    """Returns {"windows": [...], "android": [...], "launchers": [...]} for catalog.json."""
+    """Returns {"windows": [...], "android": [...], "launchers": [...], "controllers": [...]} for catalog.json."""
     cfg = json.load(open(os.path.join(HERE, "downloads.json"), encoding="utf-8"))
     path = os.path.join(ROOT, "catalog.json")
     cat = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
-    old = {k: {e["id"]: e for e in cat.get(k, [])} for k in ("windows", "android", "launchers")}
+    old = {k: {e["id"]: e for e in cat.get(k, [])} for k in ("windows", "android", "launchers", "controllers")}
+    scripts = os.path.join(src, "MPC---Controller-Scripts")
+    if os.path.exists(os.path.join(scripts, "controllers.json")):
+        controllers = build_files(json.load(open(os.path.join(scripts, "controllers.json"), encoding="utf-8"))["controllers"], scripts, old["controllers"], "controllers", "zip", "zip")
+    else:
+        print("  note: MPC---Controller-Scripts is not on this computer, keeping the published controller scripts")
+        controllers = list(old["controllers"].values())
     return {"windows": build_windows(cfg["windows"], src, old["windows"]),
             "android": build_files(cfg["android"], src, old["android"], "android", "apk", "apk"),
-            "launchers": build_files(cfg["launchers"], ROOT, old["launchers"], "launchers", "zip", "zip")}
+            "launchers": build_files(cfg["launchers"], ROOT, old["launchers"], "launchers", "zip", "zip"),
+            "controllers": controllers}
 
 
 if __name__ == "__main__":
@@ -150,4 +165,4 @@ if __name__ == "__main__":
     cat.update(result)
     cat["updated"] = datetime.date.today().isoformat()
     json.dump(cat, open(path, "w", encoding="utf-8"), indent=1)
-    print("catalog.json:", len(cat["windows"]), "Windows plugins,", len(cat["android"]), "Android apps,", len(cat["launchers"]), "MPC launchers")
+    print("catalog.json:", len(cat["windows"]), "Windows plugins,", len(cat["android"]), "Android apps,", len(cat["launchers"]), "MPC launchers,", len(cat["controllers"]), "controller scripts")

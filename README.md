@@ -6,12 +6,12 @@
 
 ## Downloads
 
-### Plugin Store 1.1.3: one zip per platform
+### Plugin Store 1.1.5: one zip per platform
 
 | File | For |
 |---|---|
-| [Plugin-Store-1.1.3-MPC-Gen1.zip](mpc-plugin/release/Plugin-Store-1.1.3-MPC-Gen1.zip) | MPC standalone, 32-bit models (Live, Live II, One, X, Key 61, Force) |
-| [Plugin-Store-1.1.3-MPC-Gen2.zip](mpc-plugin/release/Plugin-Store-1.1.3-MPC-Gen2.zip) | MPC standalone, 64-bit models (Live 3, One gen2 and newer) |
+| [Plugin-Store-1.1.5-MPC-Gen1.zip](mpc-plugin/release/Plugin-Store-1.1.5-MPC-Gen1.zip) | MPC standalone, 32-bit models (Live, Live II, One, X, Key 61, Force) |
+| [Plugin-Store-1.1.5-MPC-Gen2.zip](mpc-plugin/release/Plugin-Store-1.1.5-MPC-Gen2.zip) | MPC standalone, 64-bit models (Live 3, One gen2 and newer) |
 
 Each zip has an INSTALL.txt. Not sure which MPC zip you need? Install from the ECHOSCAPE Plugin Store, which works on every model.
 
@@ -110,7 +110,7 @@ stays small. Publish that repo first, then run `python3 tools/build_styles.py <i
 `drive` (a path from the top of the MPC drive) or `folder` (a folder the user locates, named `target.folder`).
 `source` is the folder whose contents go there.
 
-The Mini D, TubeSynth and OPx-4 banks, the FX racks and the chord progressions come from
+The Mini D, TubeSynth, OPx-4, Hype 2 and Reverb Pro 80s banks, the FX racks and the chord progressions come from
 [MPC-Presets](https://github.com/Echoscape/MPC-Presets) (clone it as `MPC-Presets`). `only` in `tools/packs.json` takes just the named folders from
 a source and keeps their names, which a `drive` pack needs.
 
@@ -164,7 +164,7 @@ plugins can be installed straight over the MPC's Wi-Fi, with no computer.
 
 ![Plugin Store on the MPC touch screen](mpc-plugin/screens/discover.png)
 
-- Download [`plugin-store-1.1.3-mpc.zip`](mpc-plugin/release/plugin-store-1.1.3-mpc.zip)
+- Download [`plugin-store-1.1.5-mpc.zip`](mpc-plugin/release/plugin-store-1.1.5-mpc.zip)
   and copy its `ECHOSCAPE - VST - Plugin Store` folder into `VST2 Plugins` on the MPC drive.
 - Turn on third-party plugins (Preferences > Enhancements), restart, and load
   **Plugin Store** as an insert effect on any track (audio passes through untouched).
@@ -187,6 +187,14 @@ without saving, so save your project first.** Source, build script and install s
 
 The [Luma 8 launcher](https://github.com/Echoscape/Luma---Handeld-Gaming-DAW-MPC-Launcher) has a card in the store as well. Launchers are listed in
 `tools/downloads.json`; `tile` is the name the tile shows and `notes` are extra steps for its page.
+
+## MIDI controller scripts (MPC OS 3.11)
+
+The **Controllers** tab has scripts that map MIDI controllers to MPC: Nektar Impact LX, KORG nanoKEY Studio, Akai APC mini
+and mk2, Behringer LM DRUM and Roland TR-8. The CONTROLLERS page of the store launcher (1.0.4) and the Plugin Store
+plugin (1.1.5) puts them on the MPC's internal drive, the only place MPC reads them from. The website has them as plain downloads.
+They have not been tried on hardware yet. Source, tests and zips:
+[MPC---Controller-Scripts](https://github.com/Echoscape/MPC---Controller-Scripts).
 
 ## Desktop app
 
