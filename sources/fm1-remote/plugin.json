@@ -1,0 +1,18 @@
+{
+  "name": "FM1 Remote",
+  "manufacturer": "ECHOSCAPE",
+  "version": "1.2.0",
+  "sdk-version": "1.2",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "E4JL",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Synth",
+  "file32": "VST/fm1-remote-arm32.so",
+  "file64": "VST/fm1-remote-arm64.so",
+  "description": "FM-1 firmwares (.rfm1) running on the MPC as an instrument: play them from the pads, keys, or an FM-1 or SMK-37 as a MIDI keyboard.",
+  "author": "ECHOSCAPE",
+  "url": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/sources/fm1-remote",
+  "license": "GPL-3.0-only"
+}
