@@ -1,0 +1,50 @@
+{
+  "kit": "violet",
+  "pages": [
+    { "name": "SCREEN",
+      "background": "screen_page.png",
+      "controls": [
+        "empty", "empty", { "param": "Select", "widget": "knob" }, { "param": "Algo", "widget": "knob" },
+        "empty", "empty", { "param": "Presets", "widget": "knob" }, { "param": "Master", "widget": "knob" },
+        "empty", "empty", { "param": "Knob 1", "widget": "knob" }, { "param": "Knob 2", "widget": "knob" },
+        "empty", "empty", { "param": "Knob 3", "widget": "knob" }, { "param": "Knob 4", "widget": "knob" }
+      ] },
+    { "name": "PANEL",
+      "controls": [
+        { "param": "Select", "widget": "knob" },
+        { "param": "Algo", "widget": "knob" },
+        { "param": "Presets", "widget": "knob" },
+        { "param": "Master", "widget": "knob" },
+        { "param": "Knob 1", "widget": "knob" },
+        { "param": "Knob 2", "widget": "knob" },
+        { "param": "Knob 3", "widget": "knob" },
+        { "param": "Knob 4", "widget": "knob" }
+      ] },
+    { "name": "BUTTONS",
+      "controls": [
+        { "param": "Oct -", "widget": "switch" },
+        { "param": "Oct +", "widget": "switch" },
+        { "param": "Sel", "widget": "switch" },
+        { "param": "FX", "widget": "switch" },
+        { "param": "Env", "widget": "switch" },
+        { "param": "LFO", "widget": "switch" },
+        { "param": "Edit", "widget": "switch" },
+        { "param": "Glo", "widget": "switch" },
+        { "param": "Home", "widget": "switch" },
+        { "param": "Save", "widget": "switch" },
+        { "param": "Arp", "widget": "switch" },
+        { "param": "Seq", "widget": "switch" },
+        { "param": "Play", "widget": "switch" },
+        { "param": "Rec", "widget": "switch" },
+        "empty",
+        "empty"
+      ] },
+    { "name": "SETUP",
+      "controls": [
+        { "param": "Firmware", "widget": "knob" },
+        { "param": "MIDI To", "widget": "knob", "overlay": "menu" },
+        { "param": "Volume", "widget": "fader" },
+        "empty"
+      ] }
+  ]
+}

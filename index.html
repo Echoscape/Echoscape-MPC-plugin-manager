@@ -875,14 +875,14 @@ function openLauncher(id) {
       <h2>${esc(l.name)}</h2>
       <div class="sum">${esc(l.summary)}</div>
       <dl class="specs"><dt>Version</dt><dd>${esc(l.version)}</dd><dt>Size</dt><dd>${fmtMB(l.download.size)}</dd><dt>Needs</dt><dd>${esc(l.requires)}</dd>${l.tested ? `<dt>Tested on</dt><dd>${esc(l.tested)}</dd>` : ''}${l.released ? `<dt>Released</dt><dd>${esc(l.released)}</dd>` : ''}</dl>
-      <div class="box" style="border-color:rgba(255,207,74,.5)"><h4>Save your project first</h4><div class="muted">Opening it closes the MPC software <b>without saving</b>. MPC starts again when you leave the store.</div></div>
+      <div class="box" style="border-color:rgba(255,207,74,.5)"><h4>Save your project first</h4><div class="muted">Opening it closes the MPC software <b>without saving</b>. MPC starts again when you leave it.</div></div>
       <div class="actions"><a class="btn pri" href="${esc(url(l.download.url))}" download>⤓ Download zip</a>${S.cat.store.kofi ? `<a class="btn sec" href="${esc(S.cat.store.kofi)}" target="_blank" rel="noopener">♥ Tip on Ko-fi</a>` : ''}${l.source ? `<a class="btn sec" href="${esc(l.source)}" target="_blank" rel="noopener">GitHub</a>` : ''}</div>
       <div class="box"><h4>Install and open it</h4><div class="muted guide"><ol>
         <li>Unzip it and copy the <code>Launchers</code> folder to the top level of the MPC's SD card or USB drive.</li>
-        <li>On the MPC: <b>Preferences → Enhancements</b>, turn on <b>Enable Enhancements</b> and <b>External Plugin Support</b>, and leave <b>Launchers</b> on.</li>
+        <li>On the MPC: <b>Preferences → Enhancements</b>, turn on <b>Enable Enhancements</b>${l.id === 'store-launcher' ? ' and <b>External Plugin Support</b>' : ''}, and leave <b>Launchers</b> on.</li>
         <li><b>Save your project.</b></li>
-        <li>Open the mode menu, go to the last page and tap <b>Echoscape Store: tap twice</b>. The menu just closes.</li>
-        <li>Open the mode menu again within two minutes. The tile now says <b>Saved? Tap to open</b>. Tap it.</li></ol></div></div>
+        <li>Open the mode menu, go to the last page and tap <b>${esc(l.tile || 'Echoscape Store: tap twice')}</b>. The menu just closes.</li>
+        <li>Open the mode menu again within two minutes. The tile now says <b>Saved? Tap to open</b>. Tap it.</li>${(l.notes || []).map(n => `<li>${esc(n)}</li>`).join('')}</ol></div></div>
       ${l.changelog ? `<div class="box"><h4>What's new</h4><div class="muted">${esc(l.changelog)}</div></div>` : ''}
       <div class="actions"><button class="btn ghost sm" data-fb="bug" data-id="${esc(l.id)}">🐞 Report a bug</button><button class="btn ghost sm" data-fb="feedback" data-id="${esc(l.id)}">💬 Feedback</button></div>
     </div></div>`;
