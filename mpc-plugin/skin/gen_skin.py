@@ -21,7 +21,7 @@ ASSETS = os.path.join(HERE, 'assets')
 
 # ---- parameter indices (must match src/store.h) ----
 R = 5
-VX, VW = 290, 128          # the five view buttons in the header
+VX, VW, VP, VL = 288, 104, 108, 124  # the six view buttons in the header: left, width, pitch, width of the last (longest) one
 pView, pPage, pPrev, pNext, pRefresh, pSelect = range(6)
 pRowName0 = 6; pRowInfo0 = pRowName0 + R; pRowAct0 = pRowInfo0 + R; pRowState0 = pRowAct0 + R; pRowThumb0 = pRowState0 + R
 pDetThumb = pRowThumb0 + R
@@ -111,11 +111,11 @@ def outline_btn(w, h, name, col):
     s, c = surface(w, h); rr(c, 3, 3, w - 6, h - 6, 12); c.set_source_rgba(*col, .08); c.fill_preserve()
     c.set_source_rgba(*col, .75); c.set_line_width(2); c.stroke(); return save(s, name)
 
-def caption_btn(w, h, label, name, on, accent=CY):
+def caption_btn(w, h, label, name, on, accent=CY, size=19):
     s, c = surface(w, h); rr(c, 3, 3, w - 6, h - 6, 12)
     if on: c.set_source_rgba(*BL, .35); c.fill_preserve(); c.set_source_rgba(*accent, 1); c.set_line_width(2); c.stroke()
     else: c.set_source_rgba(1, 1, 1, .03); c.fill_preserve(); c.set_source_rgba(*LINE, 1); c.set_line_width(1.5); c.stroke()
-    text(c, label, 0, 0, w, h, 19, INK if on else DIM); return save(s, name)
+    text(c, label, 0, 0, w, h, size, INK if on else DIM); return save(s, name)
 
 def arrow_btn(w, h, name, direction):
     s, c = surface(w, h); rr(c, 3, 3, w - 6, h - 6, 12); c.set_source_rgba(1, 1, 1, .04); c.fill_preserve(); c.set_source_rgba(*LINE, 1); c.set_line_width(1.5); c.stroke()
@@ -132,7 +132,7 @@ def led(name):
 
 def transparent(name, w=8, h=8): s, _ = surface(w, h); return save(s, name)
 
-TILE_PATHS = {}   # id -> tile file, filled from the catalog (plugins, skins, preset packs)
+TILE_PATHS = {}   # id -> tile file, filled from the catalog (plugins, skins, preset packs, controller scripts)
 
 def thumbs(ids, w, h, name):
     """frame 0 blank, 1 generic ECHOSCAPE tile, then one frame per catalog plugin (cover-cropped tile)"""
@@ -221,6 +221,8 @@ def main():
         if p.get('style'): continue   # style skins are many and hosted elsewhere: they use the generic thumbnail
         ids.append(p['id'])
         if p.get('tile'): TILE_PATHS[p['id']] = os.path.join(repo, p['tile'])
+    for p in cat.get('controllers', []):
+        ids.append(p['id']); TILE_PATHS[p['id']] = os.path.join(repo, p.get('tile', ''))
     # assets
     store_bg = bg_page('page_store.png'); contact_bg = bg_page('page_contact.png', footer=False)
     row_bg = panel(796, 84, 'row.png'); row_hi = row_highlight(796, 84, 'row_selected.png')
@@ -229,9 +231,11 @@ def main():
     rm = outline_btn(150, 56, 'remove.png', hexc('ff5468'))
     hit = transparent('hit.png')
     views = []
-    VIEWS = ['DISCOVER', 'INSTALLED', 'UPDATES', 'SKINS', 'PRESETS']
+    VIEWS = ['DISCOVER', 'INSTALLED', 'UPDATES', 'SKINS', 'PRESETS', 'CONTROLLERS']
+    VS = 16
     for k, lab in enumerate(VIEWS):
-        views.append((caption_btn(VW, 46, lab, f'view{k}_on.png', True), caption_btn(VW, 46, lab, f'view{k}_off.png', False)))
+        w = VL if k == len(VIEWS) - 1 else VW
+        views.append((caption_btn(w, 46, lab, f'view{k}_on.png', True, size=VS), caption_btn(w, 46, lab, f'view{k}_off.png', False, size=VS)))
     prev = arrow_btn(64, 54, 'prev.png', -1); nxt = arrow_btn(64, 54, 'next.png', 1)
     refresh_on = caption_btn(150, 54, 'REFRESH', 'refresh.png', False)
     ledimg = led('led.png')
@@ -242,8 +246,8 @@ def main():
     # ---- STORE page ----
     kids = [image('bg', store_bg, 0, 0, 1280, 628)]
     for k in range(len(VIEWS)):
-        kids.append(button(f'view{k}', pView, VX + k * (VW + 6), 10, VW, 46, views[k][0], views[k][1], bid=k, n=len(VIEWS)))
-    kids.append(label('updates badge', pUpdTxt, VX + 2 * (VW + 6) + VW - 28, 8, 30, 24, 22, PINK, style='Bold', just='horizontallyCentred verticallyCentred'))
+        kids.append(button(f'view{k}', pView, VX + k * VP, 10, VL if k == len(VIEWS) - 1 else VW, 46, views[k][0], views[k][1], bid=k, n=len(VIEWS)))
+    kids.append(label('updates badge', pUpdTxt, VX + 2 * VP + VW - 24, 8, 30, 24, 22, PINK, style='Bold', just='horizontallyCentred verticallyCentred'))
     kids.append(strip('online', ledimg, 2, pOnline, 966, 25, 16, 16))
     kids.append(label('status', pStatus, 988, 10, 284, 46, 22, MUTED, style='SemiBold'))
     # rows
