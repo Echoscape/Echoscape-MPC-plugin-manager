@@ -110,7 +110,7 @@ stays small. Publish that repo first, then run `python3 tools/build_styles.py <i
 `drive` (a path from the top of the MPC drive) or `folder` (a folder the user locates, named `target.folder`).
 `source` is the folder whose contents go there.
 
-The Mini D, TubeSynth and OPx-4 banks, the FX racks and the chord progressions come from
+The Mini D, TubeSynth, OPx-4, Hype 2 and Reverb Pro 80s banks, the FX racks and the chord progressions come from
 [MPC-Presets](https://github.com/Echoscape/MPC-Presets) (clone it as `MPC-Presets`). `only` in `tools/packs.json` takes just the named folders from
 a source and keeps their names, which a `drive` pack needs.
 
