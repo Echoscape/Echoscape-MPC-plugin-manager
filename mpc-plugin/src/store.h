@@ -96,7 +96,7 @@ struct Item {
     }
 };
 
-constexpr const char* kScriptPrefs = "In MPC's Preferences > Enhancements, turn on Enable Enhancements and Unverified Controller Scripts.";
+constexpr const char* kScriptPrefs = "First turn on Unverified Controller Scripts in MPC's Preferences > Enhancements.";
 
 // What the wrapper provides: set a parameter's value (and tell the host), and refresh text.
 struct Ui {
@@ -109,7 +109,7 @@ struct Options {
     std::string cacheFile;                           // where the last catalog is kept; empty: this plugin's Content folder
     std::string whenShown = "Restart the MPC to see it in the plugin list.";
     std::string skinShown = "Restart the MPC to see it.";     // the MPC remembers which skin folder it found until it restarts
-    std::string scriptShown = "Restart the MPC to use it. ";
+    std::string scriptShown = "Installed. Turn on Unverified Controller Scripts in Preferences, then restart the MPC.";   // the MPC shows 95 characters
     std::string hint = "Pick a plugin, then INSTALL. New plugins appear after the MPC restarts.";
 };
 
@@ -873,7 +873,7 @@ private:
         if (!err.empty()) note_ = it.name + ": " + err;
         else if (it.type == "skin") note_ = it.name + " skin installed. " + opt_.skinShown + " RESTORE puts the factory skin back.";
         else if (it.type == "preset") note_ = it.name + " installed.";
-        else if (it.type == "controller") note_ = "Installed. " + opt_.scriptShown + "In MPC, turn on Preferences > Enhancements > Unverified Controller Scripts.";
+        else if (it.type == "controller") note_ = opt_.scriptShown;
         else note_ = it.name + " " + it.version + " installed. " + opt_.whenShown;
     }
     std::string writePlugin(const std::vector<uint8_t>& zip, const std::string& folder)
