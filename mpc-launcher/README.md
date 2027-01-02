@@ -9,7 +9,7 @@ pictures, and 1.0.1 and 1.0.2 only add missing thumbnails. No other model has be
 
 ![The store](screens/store.png)
 
-**1.0.4 (test version, not on a real MPC yet)** adds the CONTROLLERS page: MIDI controller scripts from the store's
+**1.0.3** makes skins work when an instrument is on another or a locked drive. **1.0.4** adds the CONTROLLERS page (tested in the emulator only): MIDI controller scripts from the store's
 `controllers` list. They go straight to `MPC Documents/Devices/ECHOSCAPE/<id>` on the MPC's internal drive, because MPC does
 not read them from a card. REINSTALL and UPDATE keep an edited `.ini` as `.ini.old`; REMOVE deletes only the store's files.
 

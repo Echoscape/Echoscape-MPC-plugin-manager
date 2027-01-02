@@ -35,7 +35,8 @@ static void snapshot(const char* path)
     }
     std::fprintf(f, "]}\n"); std::fclose(f);
 }
-static void press(int i) { fx->setParameter(fx, i, 1.f); std::this_thread::sleep_for(std::chrono::milliseconds(60)); fx->setParameter(fx, i, 0.f); }
+// one tap as the MPC sends it: finger down, then lift, both as a press
+static void press(int i) { for (int n = 0; n < 2; ++n) { fx->setParameter(fx, i, 1.f); std::this_thread::sleep_for(std::chrono::milliseconds(60)); fx->setParameter(fx, i, 0.f); } }
 static bool waitText(int i, const char* needle, int ms)
 {
     for (int t = 0; t < ms; t += 50) { if (disp(i).find(needle) != std::string::npos) return true; std::this_thread::sleep_for(std::chrono::milliseconds(50)); }
@@ -63,7 +64,7 @@ int main(int, char** argv)
     press(pRowAct0); CHECK(waitText(pMessage, "Installed.", 20000), "installs (%s)", disp(pMessage).c_str()); std::printf("%s\n", disp(pMessage).c_str());
     std::this_thread::sleep_for(std::chrono::milliseconds(400)); snapshot((out + "/controllers.json").c_str());
     const std::string ini = docs + "/Devices/ECHOSCAPE/nektar-impact-lx/echoNektarLx.ini"; CHECK(access(ini.c_str(), F_OK) == 0, "the script is on the internal drive");
-    press(pDetRemove); std::this_thread::sleep_for(std::chrono::milliseconds(1200));   // a quick second press counts as the same tap
+    press(pDetRemove); std::this_thread::sleep_for(std::chrono::milliseconds(900));
     CHECK(access(ini.c_str(), F_OK) == 0, "one tap does not remove");
     press(pDetRemove); CHECK(waitText(pMessage, "removed", 5000), "removes (%s)", disp(pMessage).c_str()); CHECK(access(ini.c_str(), F_OK) != 0, "the script is gone");
     D(effMainsChanged, 0, 0); D(effClose);

@@ -915,7 +915,8 @@ function renderControllers() {
   const list = controllersFiltered();
   $('#content').innerHTML = list.length ? `<div class="box guide" style="margin-bottom:16px"><h4>Use your MIDI controller with MPC</h4>
     <div class="muted">A controller script tells MPC what each knob, fader, button and pad of your controller should do. These are test versions: we have checked them against a simulated MPC, not on real hardware yet, so please tell us how they work.</div>
-    <details ${S.q ? '' : 'open'}><summary>How to install</summary>${CONTROLLER_STEPS}</details>
+    <div class="muted"><p><b>Easiest:</b> open the CONTROLLERS page of the <b>Plugin Store launcher</b> (1.0.4) or the <b>Plugin Store</b> plugin (1.1.5) on your MPC and tap INSTALL. It puts the script on the internal drive for you. Then do steps 3 to 5 below.</p></div>
+    <details ${S.q ? '' : 'open'}><summary>How to install from a computer</summary>${CONTROLLER_STEPS}</details>
     <div class="muted"><p>${CONTROLLER_DESKTOP}</p><p>${CONTROLLER_NAMES}</p></div></div>
     <div class="section-h">CONTROLLER SCRIPTS · ${list.length}</div><div class="grid">${list.map(controllerCard).join('')}</div>`
     : `<div class="loader"><img src="assets/rabbit-glitch.jpg" alt=""><div>Nothing here.</div></div>`;

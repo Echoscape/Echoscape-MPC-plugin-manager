@@ -79,10 +79,10 @@
    "status": "available",
    "folder": "ECHOSCAPE - VST - Plugin Store",
    "download": {
-    "url": "plugins/plugin-store/plugin-store-1.1.3-mpc.zip",
-    "size": 10906568,
-    "sha256": "994b5a45011539adcd41236e745565031a93ecf02dabdb4b17582f1beab8d16d",
-    "files": 35
+    "url": "plugins/plugin-store/plugin-store-1.1.5-mpc.zip",
+    "size": 12178401,
+    "sha256": "27b9f3bc0eb90bd16130fcf8ae1f5ba5d3c87920f2089fec2b841d5d1b1c2efc",
+    "files": 37
    },
    "builds": [
     "mpc-arm32",
@@ -91,19 +91,20 @@
    "userData": [],
    "name": "Plugin Store",
    "manufacturer": "ECHOSCAPE",
-   "version": "1.1.3",
+   "version": "1.1.5",
    "kind": "effect",
    "category": "Utility",
    "uid": "EcPS",
-   "summary": "Browse ECHOSCAPE plugins, MPC instrument skins and preset packs, and install, update or remove them over Wi-Fi, right on the MPC. Skins keep a backup of the factory files they replace and can restore them. Its CONTACT page has a QR code for feedback and bug reports.",
-   "released": "2026-12-30",
-   "changelog": "1.1.3: changing a skin's style puts the factory files back first and adds every newly replaced file to the backup, so RESTORE always brings back the exact factory look. SKINS lists the instruments and effects found on your MPC first. A picture for every plugin. 1.1.2: one tap counts once. An MPC sends a tap as two presses, so NEXT could turn two pages and one tap on REMOVE could confirm itself. 1.1.1: every preset pack shows a thumbnail. A pack uses its instrument's skin thumbnail (one per device); Sprite and Flavor Pro have their own. 1.1: SKINS and PRESETS views. Finds an MPC instrument's folder by name, warns you to back up the factory skin, keeps a copy of every file a skin replaces and can RESTORE them. Plugins install the MPC build only.",
+   "summary": "Browse ECHOSCAPE plugins, MPC instrument skins, preset packs and MIDI controller scripts, and install, update or remove them over Wi-Fi, right on the MPC. Skins keep a backup of the factory files they replace and can restore them. Its CONTACT page has a QR code for feedback and bug reports.",
+   "released": "2027-01-02",
+   "changelog": "1.1.5: a CONTROLLERS page that puts MIDI controller scripts straight on the MPC's internal drive, and pictures for the newest plugins and packs. 1.1.4: skins work when an instrument is on another or a locked drive, as on the MPC Live III. 1.1.3: changing a skin's style puts the factory files back first and adds every newly replaced file to the backup, so RESTORE always brings back the exact factory look. SKINS lists the instruments and effects found on your MPC first. A picture for every plugin. 1.1.2: one tap counts once. An MPC sends a tap as two presses, so NEXT could turn two pages and one tap on REMOVE could confirm itself. 1.1.1: every preset pack shows a thumbnail. A pack uses its instrument's skin thumbnail (one per device); Sprite and Flavor Pro have their own. 1.1: SKINS and PRESETS views. Finds an MPC instrument's folder by name, warns you to back up the factory skin, keeps a copy of every file a skin replaces and can RESTORE them. Plugins install the MPC build only.",
    "tile": "plugins/plugin-store/tile.png",
    "images": [
     "plugins/plugin-store/shot1.jpg",
     "plugins/plugin-store/shot2.jpg",
     "plugins/plugin-store/shot3.jpg",
-    "plugins/plugin-store/shot4.jpg"
+    "plugins/plugin-store/shot4.jpg",
+    "plugins/plugin-store/shot5.jpg"
    ],
    "price": "free",
    "tip": "https://ko-fi.com/jamiestarrmusic",
@@ -12880,21 +12881,22 @@
   {
    "id": "store-launcher",
    "name": "Plugin Store launcher",
-   "version": "1.0.2",
+   "version": "1.0.4",
    "requires": "MPC OS 3.11 or later, standalone, on Wi-Fi",
-   "tested": "MPC Live III. Other models have not been tried yet.",
-   "released": "2026-12-29",
-   "summary": "The Plugin Store as a tile in the MPC's mode menu. It opens full screen, without using up an insert slot, to install, update and remove ECHOSCAPE plugins over Wi-Fi.",
-   "changelog": "1.0.2: the Ether and Flex Beat preset packs show their own pictures. 1.0.1: the Flavor Pro and Sprite preset packs and Guitar2Synth show their own pictures. 1.0.0: first release.",
+   "tested": "Earlier versions on an MPC Live III; the CONTROLLERS page in an emulator. Other models have not been tried yet.",
+   "released": "2027-01-02",
+   "summary": "The Plugin Store as a tile in the MPC's mode menu. It opens full screen, without using up an insert slot, to install, update and remove ECHOSCAPE plugins, skins, presets and MIDI controller scripts over Wi-Fi.",
+   "changelog": "1.0.4: a CONTROLLERS page that puts MIDI controller scripts straight on the MPC's internal drive, and pictures for the newest plugins and packs. 1.0.3: skins work when an instrument is on another or a locked drive, as on the MPC Live III. 1.0.2: the Ether and Flex Beat preset packs show their own pictures. 1.0.1: the Flavor Pro and Sprite preset packs and Guitar2Synth show their own pictures. 1.0.0: first release.",
    "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-launcher",
    "download": {
-    "url": "launchers/store-launcher/store-launcher-1.0.2.zip",
-    "size": 13019648,
-    "sha256": "288d4e8b2af818296c85e313a05177fbc6d0616f1850ed046d319dbae3eed91b"
+    "url": "launchers/store-launcher/store-launcher-1.0.4.zip",
+    "size": 14400578,
+    "sha256": "e9100871f6280c9db740e27f607f5e04529d56b4b5c512ec8dbb729c018ee210"
    },
    "images": [
     "launchers/store-launcher/shot1.jpg",
-    "launchers/store-launcher/shot2.jpg"
+    "launchers/store-launcher/shot2.jpg",
+    "launchers/store-launcher/shot3.jpg"
    ]
   },
   {
