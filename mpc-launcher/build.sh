@@ -7,7 +7,7 @@
 set -e
 cd "$(dirname "$0")"
 ZIG=${ZIG:-python3 -m ziglang}
-VERSION=1.0.2
+VERSION=1.0.3
 P=../mpc-plugin; MB=$P/third_party/mbedtls; G=build/gen
 OUT="dist/Launchers/ECHOSCAPE Store"
 [ -d $MB/library ] || {
