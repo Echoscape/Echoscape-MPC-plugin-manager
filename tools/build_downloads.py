@@ -18,7 +18,7 @@ import datetime, glob, hashlib, io, json, os, re, sys, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-HARMLESS = re.compile(r"(\.(vst3|clap|txt|md|png|ttf|svg)|plugin\.json|TUI\.json|\.keep)$", re.I)
+HARMLESS = re.compile(r"(\.(vst3|clap|txt|md|png|ttf|svg)|plugin\.json|TUI\.json|Q-Links\.json|\.keep)$", re.I)
 
 
 def info(path):

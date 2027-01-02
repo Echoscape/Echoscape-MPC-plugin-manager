@@ -38,10 +38,10 @@ Every plugin page, the drive panel and the 🐞 **Feedback** button open a short
 
 ## The catalog
 
-80 plugins, plus the Plugin Store itself. All of them have builds for both MPC generations.
+85 plugins, plus the Plugin Store itself. All of them have builds for both MPC generations.
 
-- **Instruments:** Alloy, Chop Lab, Chrome Horizon, Constellation, Crate Lab, Culture, Daydream, Drumline, Hive Mind, HoloVox, HyperDrum, Kage Groove, Kitsune Vox, Lantern Drums, Loop Shifter, Mono Eye, Neon Foundry, Overgrowth, Scrawl, Seedbank, Splinter, Starline, Step Shrine, Supernova, Synthetic Muse, Wave Lanes.
-- **Effects:** Abyss, Aesthetica, Akiba, Altiverse, Aurora Vox, Bloom, Brain Freeze, Capsule, Colorwheel, Contour, Cosmos Grain, Drop Zone, ERAs 1960s, ERAs 1970s, ERAs 1980s, ERAs 1990s, ERAs 2000s, ERAs 2010s, ERAs 2020s, Fatal Error, Ghost Echoes, Glaze, Glee Club, Glitch Grid, Glitter Bomb, Grain Ghost, Guitar2Synth, Infinite Warp, Lift Off, Loop Kaiten, Mall Verb, Meltdown, Meltdown Classic, Mixtape 95, Model 6, Multiverse, Overdrive Kizuna, Pixel Pop, Prism Shift, Recoil, Rift, Series 9, Shoegaze Board, Spectra Phase, Spectra Resynth, Spectra Shape, Spectra Verb, Squeaky Clean, Static Shock, Stutter Pop, SubSpace, Sugar Rush, Vox 2000, Warp Zone.
+- **Instruments:** Alloy, Chop Lab, Chrome Horizon, Constellation, Crate Lab, Culture, Daydream, Drumline, FM1 Remote, Hive Mind, HoloVox, HyperDrum, Kage Groove, Kitsune Vox, Lantern Drums, Loop Shifter, Luma 8, Mono Eye, Neon Foundry, Overgrowth, Scrawl, Seedbank, Shuffler, Splinter, Starline, Step Shrine, Supernova, Synthetic Muse, Wave Lanes, Wavebloom.
+- **Effects:** Abyss, Aesthetica, Akiba, Altiverse, Aurora Vox, Bloom, Brain Freeze, Capsule, Colorwheel, Contour, Cosmos Grain, Drop Zone, ERAs 1960s, ERAs 1970s, ERAs 1980s, ERAs 1990s, ERAs 2000s, ERAs 2010s, ERAs 2020s, Fatal Error, Ghost Echoes, Glaze, Glee Club, Glitch Grid, Glitter Bomb, Grain Ghost, Guitar2Synth, Infinite Warp, Lift Off, Loop Kaiten, Mall Verb, Meltdown, Meltdown Classic, Mixtape 95, Model 6, Multiverse, Overdrive Kizuna, Pixel Pop, Prism Shift, Recoil, Rift, Series 9, Shoegaze Board, Spectra Phase, Spectra Resynth, Spectra Shape, Spectra Verb, Squeaky Clean, Static Shock, Stutter Pop, Stutterbox, SubSpace, Sugar Rush, Vox 2000, Warp Zone.
 
 | File | What it is |
 |---|---|
@@ -58,6 +58,11 @@ python3 tools/build_catalog.py <folder with the plugin repos>
 ```
 
 **Personal-use presets and samples** must not go in the store. List them under `exclude` (with `keep` for exceptions) in `tools/sources.json` and the build leaves them out of the public zip.
+
+Shuffler, Wavebloom, Stutterbox and FM1 Remote have no repo of their own: their `sources.json` entry points at the zip in `plugins/<id>/`
+and the pictures in `tools/previews/<id>/`. To update one, put the new `<id>-<version>-mpc.zip` there and run the build. Clone this repo next to the
+plugin repos as `Echoscape-MPC-plugin-manager`. FM1 Remote is GPL-3.0, so its source is public too, in [`sources/fm1-remote/`](sources/fm1-remote/):
+update it together with the zip.
 
 A plugin whose release zip is not on your computer keeps the zip that is already in `plugins/<id>/`. A repo without screenshots gets pictures drawn from the plugin's skin (`tools/skin_preview.py`).
 
@@ -105,7 +110,11 @@ stays small. Publish that repo first, then run `python3 tools/build_styles.py <i
 `drive` (a path from the top of the MPC drive) or `folder` (a folder the user locates, named `target.folder`).
 `source` is the folder whose contents go there.
 
-The store's 15 preset packs (Hype, Sprite, Ether, Flex Beat Player, Jura, Iona, Flavor Pro, Odyssey, Sub Factory and the six Vintage synths)
+The Mini D, TubeSynth and OPx-4 banks, the FX racks and the chord progressions come from
+[MPC-Presets](https://github.com/Echoscape/MPC-Presets) (clone it as `MPC-Presets`). `only` in `tools/packs.json` takes just the named folders from
+a source and keeps their names, which a `drive` pack needs.
+
+The other 15 preset packs (Hype, Sprite, Ether, Flex Beat Player, Jura, Iona, Flavor Pro, Odyssey, Sub Factory and the six Vintage synths)
 come from [ECHOSCAPE-MPC-PRESETS](https://github.com/Echoscape/ECHOSCAPE-MPC-PRESETS): clone it next to the plugin
 repos (as `ECHOSCAPE-MPC-PRESETS`) before running `build_catalog.py`, or the packs show as coming soon. Each pack adds
 new `ECHOSCAPE …` banks to the instrument's `Preset Banks` folder, so factory presets are never touched. The Flex Beat pack goes
@@ -175,6 +184,9 @@ MPC hardware: please report anything odd through the CONTACT page.
 The store also comes as a launcher: a tile in the MPC's mode menu that opens it full screen, with the MPC software closed.
 Download it from its card in the store. It works on an MPC Live III; other models have not been tried. **It closes MPC
 without saving, so save your project first.** Source, build script and install steps: [`mpc-launcher/`](mpc-launcher/).
+
+The [Luma 8 launcher](https://github.com/Echoscape/Luma---Handeld-Gaming-DAW-MPC-Launcher) has a card in the store as well. Launchers are listed in
+`tools/downloads.json`; `tile` is the name the tile shows and `notes` are extra steps for its page.
 
 ## Desktop app
 

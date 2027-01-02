@@ -386,6 +386,27 @@
     "mpc-launcher/screens/downloading.png"
    ],
    "source": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/mpc-launcher"
+  },
+  {
+   "id": "luma-8-launcher",
+   "name": "Luma 8 launcher",
+   "version": "0.1.0",
+   "zip": "../Luma---Handeld-Gaming-DAW-MPC-Launcher/mpc/releases/Luma-8-Launcher-0.1.0.zip",
+   "requires": "MPC OS 3.11 or later, standalone",
+   "tested": "MPC Live III. Other models have not been tried yet.",
+   "released": "2027-01-01",
+   "summary": "The Luma 8 groovebox on the whole MPC screen: eight lanes, pads, Q-Links, a step sequencer and effects. Songs save themselves, and Save as WAV puts the song and every lane on your drive to use in MPC.",
+   "changelog": "0.1.0: first release.",
+   "tile": "Luma 8: tap twice",
+   "notes": [
+    "The first time, tap the circle on the screen. That lines up the touchscreen.",
+    "Back to MPC, top right, closes Luma and starts MPC again.",
+    "If something goes wrong, send the file luma.log from the Luma 8 folder with your report."
+   ],
+   "images": [
+    "tools/previews/luma-8-launcher/1.jpg"
+   ],
+   "source": "https://github.com/Echoscape/Luma---Handeld-Gaming-DAW-MPC-Launcher/tree/main/mpc"
   }
  ],
  "android": [

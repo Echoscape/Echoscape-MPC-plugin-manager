@@ -1,0 +1,21 @@
+FM1 REMOTE - LICENCE AND SOURCES
+================================
+FM1 Remote by ECHOSCAPE is free software under the GNU General Public License, version 3 only (see LICENSE).
+It comes with no warranty. The complete source code of this version is here:
+https://github.com/Echoscape/Echoscape-MPC-plugin-manager/tree/main/sources/fm1-remote
+
+What it is built from
+- RemoteFM1, browser engine (Quixotic7), GPL-3.0-only. src/rfm1_engine.h is a port of it.
+  https://github.com/Quixotic7/RemoteFM1
+- FM1EXXL, screen code (L'Cronx), GPL-3.0, with overlay code by XYZ and VADER (MIT). In src/screen/.
+- wasm3, commit 28ecb9af, MIT. In third_party/wasm3/ with its own LICENSE.  https://github.com/wasm3/wasm3
+- stb_image (Sean Barrett), public domain or MIT. In third_party/stb/.  https://github.com/nothings/stb
+- MPC Plugin SDK 1.2 (inMusic), MIT.  https://github.com/inmusic-software/mpc-plugin-builder-sdk
+
+The three firmwares in Content/firmware, each GPL-3.0-only, unchanged. Each file also carries its licence texts.
+- Felucca 1.8.4 (Leo Kuroshita, Hugelton Instruments)
+  https://github.com/hugelton/Felucca/tree/a099e112dafc1654127ad5c9e560257dd0d31159
+- ChoralRoot 0.46 (Quixotic7)
+  https://github.com/Quixotic7/ChoralRootFM1/tree/47a2d8048fb43b35a667135836bce46da7310ad9
+- Chipbox 1.5.5 (pbarilla)
+  https://github.com/pbarilla/chipbox/tree/a51c318a22bf30965322fa095d247eb90179ffaa
